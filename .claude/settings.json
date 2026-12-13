@@ -9,12 +9,24 @@
       "Bash(git reset --hard *)",
       "Bash(git clean *)",
       "Bash(git branch -D *)",
+      "Bash(git merge *)",
+      "Bash(git push origin main *)",
+      "Bash(git push -u origin main *)",
+      "Bash(git push origin HEAD:main *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh pr review *)",
       "PowerShell(git push --force *)",
       "PowerShell(git push -f *)",
       "PowerShell(git push --force-with-lease *)",
       "PowerShell(git reset --hard *)",
       "PowerShell(git clean *)",
       "PowerShell(git branch -D *)",
+      "PowerShell(git merge *)",
+      "PowerShell(git push origin main *)",
+      "PowerShell(git push -u origin main *)",
+      "PowerShell(git push origin HEAD:main *)",
+      "PowerShell(gh pr merge *)",
+      "PowerShell(gh pr review *)",
       "Read(.env)",
       "Read(.env.*)",
       "Read(**/*.pem)",
@@ -26,8 +38,16 @@
     "ask": [
       "Bash(git commit *)",
       "Bash(git push *)",
+      "Bash(git rebase *)",
+      "Bash(gh pr create *)",
+      "Bash(gh pr edit *)",
+      "Bash(gh pr close *)",
       "PowerShell(git commit *)",
-      "PowerShell(git push *)"
+      "PowerShell(git push *)",
+      "PowerShell(git rebase *)",
+      "PowerShell(gh pr create *)",
+      "PowerShell(gh pr edit *)",
+      "PowerShell(gh pr close *)"
     ],
     "allow": [
       "Bash(unity status *)",
@@ -43,6 +63,16 @@
       "Bash(unity command console status *)",
       "Bash(unity command script recompile *)",
       "Bash(unity command script recompile_status *)",
+      "Bash(unity command test run *)",
+      "Bash(unity command test list *)",
+      "Bash(unity command test status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(gh pr view *)",
+      "Bash(gh pr list *)",
+      "Bash(gh pr diff *)",
+      "Bash(gh pr checks *)",
       "PowerShell(unity status *)",
       "PowerShell(unity pipeline list *)",
       "PowerShell(unity command)",
@@ -55,7 +85,66 @@
       "PowerShell(unity command console get *)",
       "PowerShell(unity command console status *)",
       "PowerShell(unity command script recompile *)",
-      "PowerShell(unity command script recompile_status *)"
+      "PowerShell(unity command script recompile_status *)",
+      "PowerShell(unity command test run *)",
+      "PowerShell(unity command test list *)",
+      "PowerShell(unity command test status *)",
+      "PowerShell(git diff *)",
+      "PowerShell(git log *)",
+      "PowerShell(git show *)",
+      "PowerShell(gh pr view *)",
+      "PowerShell(gh pr list *)",
+      "PowerShell(gh pr diff *)",
+      "PowerShell(gh pr checks *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          { "type": "command", "command": "powershell.exe", "args": ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-unity-files.ps1"], "timeout": 15, "onFailure": "block" }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          { "type": "command", "if": "Bash(*.unity*)", "command": "powershell.exe", "args": ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-unity-files.ps1"], "timeout": 15, "onFailure": "block" },
+          { "type": "command", "if": "Bash(*.prefab*)", "command": "powershell.exe", "args": ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-unity-files.ps1"], "timeout": 15, "onFailure": "block" },
+          { "type": "command", "if": "Bash(*.asset*)", "command": "powershell.exe", "args": ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-unity-files.ps1"], "timeout": 15, "onFailure": "block" },
+          { "type": "command", "if": "Bash(*.meta*)", "command": "powershell.exe", "args": ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-unity-files.ps1"], "timeout": 15, "onFailure": "block" },
+          { "type": "command", "if": "Bash(*ClaudeHooks*)", "command": "powershell.exe", "args": ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-unity-files.ps1"], "timeout": 15, "onFailure": "block" },
+          { "type": "command", "if": "PowerShell(*.unity*)", "command": "powershell.exe", "args": ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-unity-files.ps1"], "timeout": 15, "onFailure": "block" },
+          { "type": "command", "if": "PowerShell(*.prefab*)", "command": "powershell.exe", "args": ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-unity-files.ps1"], "timeout": 15, "onFailure": "block" },
+          { "type": "command", "if": "PowerShell(*.asset*)", "command": "powershell.exe", "args": ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-unity-files.ps1"], "timeout": 15, "onFailure": "block" },
+          { "type": "command", "if": "PowerShell(*.meta*)", "command": "powershell.exe", "args": ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-unity-files.ps1"], "timeout": 15, "onFailure": "block" },
+          { "type": "command", "if": "PowerShell(*ClaudeHooks*)", "command": "powershell.exe", "args": ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-unity-files.ps1"], "timeout": 15, "onFailure": "block" },
+          { "type": "command", "if": "Bash(*git*commit*)", "command": "powershell.exe", "args": ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/gate-verification.ps1"], "timeout": 30, "onFailure": "block" },
+          { "type": "command", "if": "Bash(*git*push*)", "command": "powershell.exe", "args": ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/gate-verification.ps1"], "timeout": 30, "onFailure": "block" },
+          { "type": "command", "if": "Bash(*gh*pr*create*)", "command": "powershell.exe", "args": ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/gate-verification.ps1"], "timeout": 30, "onFailure": "block" },
+          { "type": "command", "if": "PowerShell(*git*commit*)", "command": "powershell.exe", "args": ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/gate-verification.ps1"], "timeout": 30, "onFailure": "block" },
+          { "type": "command", "if": "PowerShell(*git*push*)", "command": "powershell.exe", "args": ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/gate-verification.ps1"], "timeout": 30, "onFailure": "block" },
+          { "type": "command", "if": "PowerShell(*gh*pr*create*)", "command": "powershell.exe", "args": ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/gate-verification.ps1"], "timeout": 30, "onFailure": "block" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          { "type": "command", "if": "Edit(**/*.cs)", "command": "powershell.exe", "args": ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/check-compile.ps1"], "timeout": 180, "onFailure": "block" },
+          { "type": "command", "if": "Edit(**/*.asmdef)", "command": "powershell.exe", "args": ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/check-compile.ps1"], "timeout": 180, "onFailure": "block" },
+          { "type": "command", "if": "Write(**/*.cs)", "command": "powershell.exe", "args": ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/check-compile.ps1"], "timeout": 180, "onFailure": "block" },
+          { "type": "command", "if": "Write(**/*.asmdef)", "command": "powershell.exe", "args": ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/check-compile.ps1"], "timeout": 180, "onFailure": "block" }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "powershell.exe", "args": ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/run-tests.ps1"], "timeout": 480 }
+        ]
+      }
     ]
   }
 }

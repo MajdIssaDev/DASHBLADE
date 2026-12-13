@@ -19,7 +19,7 @@ Read → position → dash → chain. A kill readies the next dash; a miss requi
 
 ## Controls
 
-WASD: move. Mouse: aim. Left-click: dash and slash. Mouse clicks: operate menus.
+WASD: move. Mouse: aim. Left-click: dash and slash. Mouse clicks: operate menus. Esc: pause and resume a run in progress (F11).
 
 ## Must-have features
 
@@ -31,6 +31,7 @@ WASD: move. Mouse: aim. Left-click: dash and slash. Mouse clicks: operate menus.
 - **F06 Menus and endings:** Main menu with Play, control instructions and Quit; victory and defeat screens with Retry, Menu and Quit.
 - **F07 Basic HUD and Windows build:** Show hearts, wave and dash readiness; provide a playable Windows build.
 - **F08 AI-made visuals, music, SFX and UI:** Integrate a minimal set by Lesson 12; use placeholder shapes for the prototype.
+- **F11 Pause menu:** Esc pauses a run in progress; the pause panel offers Resume, Controls, Menu and Quit. Added on 2026-11-24, after the prototype was playable (spec: `Docs/Specs/F11-pause-menu.md`).
 
 ## Look and sound
 
@@ -38,4 +39,4 @@ Dark stone, warm lanterns, masked hero with red scarf, red machines and cyan das
 
 ## Out of scope this semester
 
-**F11 Excluded expansions:** Multiplayer, open world, procedural levels, bosses, extra weapons, upgrades, branching story, saved progression, extra arenas, enemy types or waves.
+**Excluded expansions:** Multiplayer, open world, procedural levels, bosses, extra weapons, upgrades, branching story, saved progression, extra arenas, enemy types or waves.

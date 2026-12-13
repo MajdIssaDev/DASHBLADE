@@ -253,3 +253,210 @@ Done means (output format):
   - F07 Windows build part (criteria 11–15): built by the AI through the open Editor (`unity command build run --target StandaloneWindows64 --output-path Builds/Windows/DASHBLADE.exe`). Build report: Succeeded, 0 errors, 0 warnings, about 98 MB, scenes `MainMenu` and `Arena`, Development Build off. The Player Settings the spec needs were already set (product name DASHBLADE, Fullscreen Window, native resolution), so the AI changed none. AI checks: 410 Edit Mode tests passed (re-run by the orchestrator); `Builds/Windows/DASHBLADE.exe` and `DASHBLADE_Data/` exist and git lists nothing under `Builds/`; the subagent ran the exe once headless (`-batchmode -nographics`) for 15 seconds and its log had no errors or exceptions. Not checked by the AI, left for me to test by hand in the real build: criterion 12 (fullscreen on the main menu), 13 (the whole loop), 14 (Quit closes it) and 15 (Alt+Tab focus loss). Things the AI flagged: the Unity splash screen is on, so it shows before the main menu; Run In Background is on, so the game keeps running while Alt+Tabbed away; the folder `DASHBLADE_BurstDebugInformation_DoNotShip` next to the exe is not for shipping; and the build itself rewrote four settings files (`ProjectSettings/ProjectSettings.asset`, `Assets/Settings/UniversalRP.asset`, `UniversalRenderPipelineGlobalSettings.asset`, `DefaultVolumeProfile.asset`).
   - My commits during the build: `7477af4 "F06 Done"` and `5eec0ab "F07"`. I made the F07 commit about a minute after the build finished, before the AI had reviewed the last subagent's report; it contains the HUD, the two fixes and the four settings files the build rewrote. This paragraph and the two above were written after that commit. When this entry was last updated, the pause menu (F11) code, scene changes and spec, the note in the F06 spec and the later updates to this entry were not committed yet.
   - F11 Pause menu: built and reviewed by the AI. Rules in `PauseFlow` and the scene component `RunPause` in `Assets/_Game/Scripts/Flow/`, the panel listener `PauseMenuView` in `Assets/_Game/Scripts/UI/`, and two new objects in `Arena.unity`: "Run Pause" and a "Pause Canvas" (order 90, above the HUD at 50 and under the ending layer at 100). Small additions to earlier code: an `IsPaused` flag on `PlayerDash`, `PlayerMovement` and `PlayerAim` (the pause never switches them off, so a paused dash finishes after resuming), and `DashStartLockout.Restart()` for the double-click rule on Resume. No new tuning number. AI checks: 444 Edit Mode tests passed (re-run by the orchestrator, 34 of them new); the subagent measured criteria 1–12 in Play Mode with injected input, for example a wave pause stopped at 1.2028 s that finished 0.7984 s after resuming, a dash paused part-way that ended at the same point as an unpaused one, a miss cooldown with 0.3969 s left kept through a 30-second pause, presses 0.10 s and 0.36 s after the Resume button dropped and a press at 0.50 s dashing, and Esc doing nothing during the ending delay, on both ending panels, on the main menu and in the test scenes; the orchestrator read `RunPause` and looked at a capture of the panel. The Windows build was rebuilt through the open Editor (Succeeded, 0 errors, 0 warnings, about 98 MB) and run once headless for 15 seconds with a clean log. Not checked by the AI, left for me: criterion 13 (the pause menu in the real build), focus loss while paused, and how the panel looks in a real 1920 × 1080 or 1024 × 768 Game view (measured rectangles only). Details the AI decided without asking me, listed in its report for me to accept or change: the titles "PAUSED" and "CONTROLS", Esc on the Controls view resumes directly, the 0.5-second Start Lockout after the Resume button (none after Esc), and the layout (panel 1000 × 770, buttons 400 × 90 spaced 120 apart). Reported behaviour to know: Esc takes effect at the end of its frame, so the game finishes that one frame before it freezes; with the Pause Canvas switched off, Esc still freezes the game with no panel shown. After my eighth prompt the AI checked the exe and did not build it again: no file under `Assets/_Game` or `ProjectSettings` was newer than the build's data (written at 19:31), and the built `Dashblade.dll` and `Dashblade.UI.dll` contain the pause code.
+
+## 2026-12-13 · Session 4 · Home Assignment 03 audit and Phase 1 agentic workflow
+
+> AI-drafted during the session, at my request ("reminder, always log to devlog.md , including this session"). I still have to check and correct every line. "How I verified it" and "Time spent" are left for me.
+
+- Goal: Start Home Assignment 03 (Agentic Workflow). First a read-only audit of the repository, then agree a Phase 1 plan (a fixed workflow in `CLAUDE.md`, four assignment skills plus `/devlog`, three hooks, permission changes, a plan template and a pull request template) before any project file is changed.
+- Model: Claude Opus 5.5 in Claude Code 2.1.346 (desktop app, Code tab) as the main session. Two research subagents: a Claude Code documentation agent that checked the current hooks, skills and permissions docs (its model was not shown in the session [?]), and a Sonnet subagent that summarised Lessons 1–4.
+- Key prompts:
+  - First prompt (audit):
+
+    > We are starting Home Assignment 03 : Agentic Workflow for the AI Driven Development course, continuing our existing Unity project from Home Assignment 02.
+    > For now, perform a read-only audit of the repository.
+    > Inspect:
+    >
+    > * CLAUDE.md and existing project instructions.
+    > * The .claude directory, including skills, hooks and permissions.
+    > * Docs, including HLD, Backlog, Specs, Plans and DevLog.
+    > * Existing game features and remaining backlog items.
+    > * Existing automated tests.
+    > * Git status, branches and recent commits.
+    > * Current Unity project structure.
+    >
+    > Homework 03 requires:
+    >
+    > 1. A fixed development workflow in CLAUDE.md: plan, implement, review and pull request.
+    > 2. Three reusable skills: planning, implementation and review.
+    > 3. One additional custom skill or project-specific tool.
+    > 4. Development of new features using this workflow.
+    > 5. Human approval of every commit and merge.
+    >
+    > Report:
+    >
+    > * What is already completed.
+    > * What is partially completed.
+    > * What is missing.
+    > * Which existing files can be reused.
+    > * Which small remaining game features would be suitable for demonstrating the workflow.
+    > * A proposed plan for completing Homework 03.
+    >
+    > Do not create, modify or delete any files.
+    > Do not commit, push or merge anything.
+    > Wait for my approval before making changes.
+
+  - Second prompt (my corrections, with the Lesson 01, 02, 03, 04, 06 and 07 decks attached from my Downloads folder):
+
+    > I approve the proposed direction, with the following corrections based on Lessons 1–7 and the Homework 03 requirements.
+    >
+    > 1. Git operations
+    >
+    > You may commit, push feature branches and create pull requests only after my explicit approval for each operation. Never merge pull requests yourself. I retain ownership of all commits and merges.
+    >
+    > 2. Features
+    >
+    > Approved: F09 Dash Impact Polish first, followed by run-length tuning toward 3–5 minutes.
+    >
+    > 3. Skills
+    >
+    > Create the following four assignment skills:
+    >
+    > * /plan-feature
+    > * /implement-feature
+    > * /review-feature
+    > * /debug-feature
+    >
+    > The debug-feature skill must follow the debugging methodology taught in Lesson 6: reproduce, isolate, hypothesize, fix and verify. Require evidence before proposing fixes.
+    > Additionally, create /devlog as a fifth convenience skill. Do not count it toward the four assignment skills.
+    > Each skill should have one clearly defined responsibility, explicit inputs, ordered procedures, expected outputs, restrictions and human approval checkpoints.
+    >
+    > 4. Hooks
+    >
+    > Include the three hook types taught in Lesson 7:
+    >
+    > * PreToolUse: protect Unity scene, prefab and serialized asset files from inappropriate direct text edits.
+    > * PostToolUse: check compilation after relevant code changes.
+    > * Stop: run automated tests before implementation is considered complete.
+    >
+    > Investigate the appropriate implementation for this project, including performance, error handling and avoiding infinite hook loops. Do not silently skip failed checks.
+    >
+    > 5. Documentation
+    >
+    > Approved: keep F11 as the pause menu and resolve the documentation conflict.
+    > Create the plan template and pull request template.
+    > Preserve existing project architecture, conventions, specifications and functionality.
+    >
+    > 6. Workflow
+    >
+    > Every new feature must follow:
+    > Planning -> Human approval -> Feature branch -> Implementation -> Verification -> Independent review -> Human verification -> Approved commit -> Pull request -> Human merge.
+    > The agent writes all code. I make design decisions, review changes, verify gameplay and approve commits and merges.
+    >
+    > 7. Implementation scope
+    >
+    > For now, prepare Phase 1 only, on the proposed chore/hw03-workflow branch.
+    > Before modifying anything, show me:
+    >
+    > * The exact files you intend to create or modify.
+    > * The responsibilities of each skill.
+    > * The proposed CLAUDE.md workflow.
+    > * The proposed hooks and their triggers.
+    > * The permission changes.
+    > * The acceptance criteria for Phase 1.
+    >
+    > Do not implement F09 or run-length tuning yet. Do not commit, push or merge anything without approval.
+
+  - Third prompt (sent while the AI was still researching): "reminder, always log to devlog.md , including this session"
+  - Fourth prompt (approval of Phase 1 with final corrections):
+
+    > I approve Phase 1 with the following final corrections:
+    >
+    > 1. Dev Log automation:
+    >
+    > * Keep disable-model-invocation: true for the four development skills, but allow automatic invocation of /devlog.
+    > * Permanently require Dev Log updates in CLAUDE.md for every substantive development session, including audits, planning, implementation, debugging and reviews.
+    > * Update the current session entry at meaningful milestones so information is not lost if a session ends unexpectedly.
+    > * Never fabricate human verification. Leave my personal verification fields for me to complete.
+    >
+    > 2. Resolve the planning and branch contradiction:
+    >
+    > * The planning skill creates specification and plan files, but the implementation skill requires a clean working tree before creating the feature branch.
+    > * Create the appropriate feature branch before writing those files, or establish an equally safe process that keeps all feature-related changes off main.
+    > * Implementation must still wait for my explicit plan approval.
+    >
+    > 3. Testing quality gate:
+    >
+    > * Prevent infinite Stop hook loops as proposed.
+    > * If compilation or tests fail or cannot run, explicitly mark verification as incomplete or failed.
+    > * Do not allow the feature to advance to a successful review or pull request until the required verification passes.
+    > * Intentional red tests during test-driven development are allowed but must be clearly identified.
+    >
+    > 4. Independent review:
+    >
+    > * Explicitly include correctness, performance, security, maintainability, scope and test quality in the review checklist.
+    > * Findings must include evidence and relevant file and line references.
+    >
+    > 5. Preserve human ownership:
+    >
+    > * Separate explicit approval for every commit, push and pull request creation.
+    > * I perform all merges.
+    > * Do not implement F09 or run-length tuning during Phase 1.
+    >
+    > With those corrections, proceed with Phase 1 on chore/hw03-workflow.
+    > Keep the Dev Log updated, verify every acceptance criterion, and present the implementation and independent review results before requesting permission to commit.
+  - Fifth prompt (my choice of which review findings to fix, from the options the AI offered): "Blocker + should-fix"
+  - Sixth prompt (my choice after the second review, from the options the AI offered): "Allowlist + N2"
+  - Seventh prompt (my choice after the third review): "Yes, close R1–R5"
+  - Eighth prompt (after the fourth review), "Narrow the guard", with this text pasted below it:
+
+    > Narrow the guard as proposed.
+    >
+    > This is the final guard-hardening iteration. Evaluate it against the original Lesson 7 objectives rather than adversarial shell security.
+    >
+    > Unless the next review identifies a problem affecting normal development, accept and document the remaining security limitations.
+    >
+    > Verify the original acceptance criteria, run all tests, update the DevLog and prepare Phase 1 for commit approval.
+    >
+    > We need to prioritize completing Homework 03 and demonstrating the workflow through actual game features.
+  - Ninth prompt (commit approval): "Commit the working tree changes with a sensible message."
+- What the AI produced:
+  - A read-only audit. Done: F01–F07 and F11 (pause menu) built and committed on `main` (tag `v0.1.0`), a spec for every feature, 444 Edit Mode tests, `CLAUDE.md`, `.claude/settings.json` with deny and ask rules, Dev Log sessions 1–3. Missing: a workflow in `CLAUDE.md`, any skills or hooks, `Docs/Plans/`, feature branches and pull requests (`gh pr list --state all` was empty; every commit went straight to `main`), a rule against merges. Found: branch protection on `main` blocks force pushes and deletion but does not require a pull request; F11 is used both for the pause menu (spec) and for "Excluded expansions" (HLD and Backlog); the HLD and Backlog do not list the pause menu or F05's pillars; `DashHitQueue.cs` and its tests are unused; two Windows builds on disk (`Builds/Windows/`, 24 Nov, and `Builds/`, 29 Nov). It also proposed four decisions with defaults.
+  - After my second prompt: extracted the text of the six decks into a temporary folder outside the project with a small script (python-pptx was not installed, so nothing was installed), read Lessons 6 and 7 in full, had the Sonnet subagent summarise Lessons 1–4, had the documentation subagent check the current Claude Code docs (hook fields, exit codes, `stop_hook_active`, the cap of eight Stop blocks in a row, hooks running inside subagents, `onFailure`, skill frontmatter, permission rule syntax), and inspected the Unity CLI 1.3.0 commands for recompiling, running tests and setting fields on ScriptableObject assets.
+  - Checks and measurements the AI ran (the AI's checks, not my verification), with the Editor open: `unity command test run --mode editor --json` returned 444 passed, 0 failed, in about 7.9 s wall time, exit code 0, and `git status` was still clean afterwards; `unity command script recompile` with nothing changed answered `up_to_date` at once; PowerShell 5.1 took about 0.9–1.1 s to start; `unity command editor status` took 0.9 s and reports Play Mode; `unity status` took about 4 s.
+  - A Phase 1 proposal shown for my approval: the files to create and modify, the responsibility of each skill, the `CLAUDE.md` workflow, the three hooks and their triggers, the permission changes and the acceptance criteria. Nothing from Phase 1 is implemented yet.
+  - After my fourth prompt (Phase 1 build, on `chore/hw03-workflow`):
+    - Four hook scripts in `.claude/hooks/`: a guard that blocks text edits to Unity scenes, prefabs, serialized assets, `.meta` files and the hooks' own verification record; a compile check after every C# or asmdef edit; a test run when the agent tries to finish (at most one retry, then a visible warning); and a gate that blocks commit, push and pull request creation until compile and Edit Mode tests have passed for the current files. The gate is the AI's way of meeting my correction 3.
+    - Five skills in `.claude/skills/` (`/plan-feature`, `/implement-feature`, `/review-feature` with its review checklist, `/debug-feature`, `/devlog`), `Docs/Plans/PLAN-template.md`, `.github/pull_request_template.md`, and a plan record for this branch, `Docs/Plans/chore-hw03-workflow.md`, with 16 acceptance criteria.
+    - AI checks of the hook scripts with recorded inputs, using a throwaway test file that is deleted afterwards: guard 24 of 24 cases as expected; compile errors come back with file, line and CS code; Editor unreachable and Play Mode are reported as NOT RUN; a planted failing test stops the agent once with the test name, and the retry ends with a warning; a test declared as intentionally red does not stop the agent but still blocks commits; 445/445 tests passed with the throwaway passing test. Timings: guard about 1.6 s per file edit, compile check about 6.4 s per C# edit, test run 11–34 s, no-change exit about 2 s.
+    - Problems the AI found in its own hooks during those checks and fixed: the Unity CLI waits for stdin to close; a helper process of the CLI keeps its output pipe open about 2 s after it exits (each call went from about 2.7 s to about 0.9 s once the hook stopped waiting for it); the CLI reports "Editor not running" with exit code 0; Unity briefly reports a stale compile failure right after a fixed compile, which first produced a false FAILED.
+    - Live checks in this session after `.claude/settings.json` registered the hooks: the guard blocked a Write, a Bash `sed -i` and a PowerShell `Set-Content` aimed at protected files (so the `if` filters with wildcards in the middle work); the gate blocked `git commit --dry-run` and `git push --dry-run` while a test failed; ending a turn with the failing throwaway test made the Stop hook send the AI back once with the test's name. The first live compile check was refused by Claude Code ("refusing to honor the suspect capture") because the Unity CLI's helper process had inherited the hook's stdout; the hooks now start the Unity CLI through `cmd.exe` with no handles passed on, and the next live compile checks reported the error with file, line and CS code, then passed silently once it was removed.
+    - Clean-up: the throwaway test was deleted with `unity command asset delete`; afterwards the AI's test run gave 444 passed, 0 failed, and `git status` lists only Phase 1 files.
+    - `CLAUDE.md` (now 54 lines) with the 10-step workflow, the Dev Log rule, the verification gate and the separate approvals; the F11 conflict fixed in `Docs/HLD.md` and `Docs/Backlog.md` (F11 is the pause menu, "Excluded expansions" lost its number, the Backlog effort for F11 is left as `[?]` for me); `.claude/settings.json` keeps its 49 rules and adds 12 deny, 8 ask and 20 allow rules plus the four hooks.
+    - Independent review by a fresh Opus subagent (given only file paths, criteria, checklist and diff commands), every finding re-checked by the main session: verdict "Changes needed". One blocker: the guard can still be bypassed by shell commands (for example a pipe into `Remove-Item`, `xargs rm`, `find -delete`, `New-Item -Force`, a redirect to a quoted path with a space) and wrongly blocks some reads; criterion 5 not met because no skill points to the pull request template; nine should-fix and seven nit findings (listed in the plan's Review section). The guard also blocked one of the AI's own test commands because it only mentioned such a command as text.
+  - After my fifth prompt (review fixes, still on `chore/hw03-workflow`, nothing committed):
+    - The guard's shell check rewritten: once any part of a command names a protected file, every part of it is checked for the program it runs (deleting, moving, copying or writing programs and their PowerShell aliases, also behind `xargs`), `find -delete`, `sed -i`, redirects and output options such as `git diff --output` (quoted paths with spaces included), and file-writing calls inside Python, Node or PowerShell code. Words like "move" inside a search no longer block a read.
+    - The gate now also catches `git -C . commit`, `git -c key=value commit` and `git add -A && git commit` (wider `if` filters, and a regex that skips git's own options); the Stop hook timeout went from 300 to 480 s and the compile hook's from 120 to 180 s, so the scripts' own time limits fit inside them; skipped, ignored or inconclusive tests now make verification FAILED; `run-tests.ps1 -Manual -Force` checks the base of a new branch.
+    - Skill text fixes: /implement-feature runs that base check and logs the red run as well as the green run; /debug-feature creates the fix branch before writing a reproduction test; /review-feature names the pull request template; the plan template asks for the base check, red run and green run.
+    - `.claude/hooks/tests/`: 60 recorded hook cases, a runner and a README, so the hook checks can be repeated.
+    - AI checks after the fixes: 48 of 48 recorded cases as expected (the first run found 2 misses in the new guard, fixed); the reviewer's 17 inputs all answered correctly; base check 444/444 passed; a throwaway test with one `[Ignore]`d test gave FAILED, exit 1; with that unverified change present, 12 of 12 gate cases as expected; live on the AI's own calls, a compound `git add ... && git commit --dry-run` and `git -C . push --dry-run` were blocked by the gate, and a `find ... -delete` and a pipe into `Remove-Item` on `.meta` names were blocked by the guard; the throwaway test was deleted through the Unity CLI and the AI's final run gave 444/444 passed. The new timeouts were not reached in any check.
+  - After my sixth prompt (second round of fixes, nothing committed):
+    - The guard's shell rule became an allowlist: a command that names a scene, prefab, serialized asset, `.meta` file or the verification record may only run read-only programs from a fixed list (plus git and `unity command` with their writing options refused); brackets, loops, `$( )`, backticks, a single `&`, inline scripts and redirects into such files are refused. Harmless commands of those shapes are refused too; the message says to use a simple read or run the rest separately.
+    - /implement-feature, /debug-feature and the plan template now say to write compiling stubs first, so tests written before their code compile and fail on their assertions.
+    - AI checks: 95 of 95 recorded cases as expected on the first run (35 new must-deny forms, 12 new reads); the first reviewer's 17 inputs unchanged; live, a `(rm ...)` in Bash and a `ForEach-Object { Remove-Item ... }` in PowerShell were blocked (aimed at files that don't exist), and two plain reads of `Arena.unity` ran.
+- Accepted (my decisions in the second prompt): Claude may commit, push feature branches and create pull requests only after my explicit approval of each operation, and never merges; F09 Dash Impact Polish first, then run-length tuning toward 3–5 minutes; the four assignment skills `/plan-feature`, `/implement-feature`, `/review-feature` and `/debug-feature`, with `/devlog` as an extra convenience skill that does not count; the three Lesson 7 hooks; F11 stays the pause menu and the documents are corrected; a plan template and a pull request template; the ten-step workflow from planning to my merge.
+- Changed (and why): my reason for all of these, in my words: "with the following corrections based on Lessons 1–7 and the Homework 03 requirements".
+  - The AI first proposed three assignment skills with `/devlog` as the fourth, custom one. I made `/debug-feature` the fourth assignment skill, following Lesson 6, and kept `/devlog` as an extra that does not count.
+  - The AI first proposed that it could commit, push and open pull requests behind permission prompts. I made every commit, push and pull request need my explicit approval for that operation: "I retain ownership of all commits and merges."
+  - Hooks were not in the AI's first proposal (it offered a guard hook only as an alternative to the fourth skill). I asked for all three Lesson 7 hook types.
+  - My fourth prompt approved Phase 1 with five final corrections (quoted above): `/devlog` may be invoked automatically while the four development skills may not; the feature branch is created before the spec and plan files are written; failed or skipped verification must be marked FAILED or INCOMPLETE and must stop a positive review or pull request, with intentional red tests named; the review checklist must name correctness, performance, security, maintainability, scope and test quality, with evidence and file and line references; separate approval for every commit, push and pull request, and I perform all merges.
+  - After the review, I chose which findings get fixed: the blocker and the nine should-fix findings, not the seven nits ("Blocker + should-fix").
+  - After the second review, the AI recommended changing the guard's shell rule from a list of dangerous commands to a list of allowed read-only commands, because two rounds of adding dangerous forms still left gaps. I chose that and the N2 fix, not the three nits ("Allowlist + N2").
+  - After the third review, I chose to close R1–R5 the way the AI recommended (refuse more rather than read more), and not the nits or the extra reads ("Yes, close R1–R5").
+  - After the fourth review, I chose the AI's proposal to narrow the guard to one plain line, and made it the last hardening round: the final review was to judge the guard against the Lesson 7 purpose and normal development, not adversarial shell security, and the remaining limits are accepted and documented (eighth prompt).
+- Rejected (and why): `/devlog` as the counted custom skill (see Changed).
+- How I verified it: TODO (mine to write).
+- Time spent: TODO (mine to write).
+- Status (updated by the AI at each milestone):
+  - I approved Phase 1 with five corrections (fourth prompt). The AI created the branch `chore/hw03-workflow` from `main` at `c700e25` (equal to `origin/main` after a fetch); this Dev Log entry moved onto that branch, still uncommitted. Phase 1 work started. Nothing was committed, pushed or merged.
+  - Hook scripts written and checked with recorded inputs; skills, templates and the branch plan written (see What the AI produced). Next: `CLAUDE.md`, HLD and Backlog fix, `settings.json` hooks and permissions, live hook checks, independent review. A throwaway test file `Assets/_Game/Tests/EditMode/HookProbeTests.cs` exists for the live checks and will be deleted. Nothing committed, pushed or merged.
+  - `CLAUDE.md`, HLD, Backlog and `settings.json` done; live hook checks passed after one fix (see What the AI produced); throwaway test deleted; the AI's test run: 444 passed. Next: independent review by a fresh subagent, then the results go to me before any commit. Nothing committed, pushed or merged.
+  - Independent review done: "Changes needed" (see the plan's Review section). The findings go to me to choose which get fixed; nothing is committed until the review is "Ready" and I approve the commit. Nothing committed, pushed or merged.
+  - I chose "Blocker + should-fix". All ten fixes made and checked by the AI (see What the AI produced and the plan's Review section); the throwaway test is deleted. Next: a fresh review of the changed parts, then the results go to me before any commit. Nothing committed, pushed or merged.
+  - Re-review of the changed parts by a new fresh Opus subagent: "Changes needed". Nine of the ten findings fixed, C1 only partly: the guard still misses writes inside brackets, loops, `ForEach-Object`, after a single `&`, and some other forms (11 of them re-checked by the main session, all allowed). One new should-fix (tests written before their code usually don't compile in C#, which the skills don't handle) and three nits. The findings go to me to choose; nothing committed, pushed or merged.
+  - I chose "Allowlist + N2". The guard now allows a command that names a protected file only when it is a plain read; the skills now say to write compiling stubs before the tests. AI checks: 95 of 95 recorded cases as expected (every bypass from the second review now refused, 12 new read cases still allowed), the first reviewer's inputs unchanged, two live bypass attempts blocked and two live reads allowed. Next: a fresh review of the changed parts, then the results go to me before any commit. Nothing committed, pushed or merged.
+  - Third review of the changed parts by a new fresh Opus subagent: "Changes needed". N2 fixed. The allowlist still has gaps: a `#` comment with an apostrophe can hide the next line (blocker), and Bash `$'...'` quoting, `GIT_...=` prefixes, git options before the subcommand and shortened git options can still run a program (10 of the reviewer's inputs re-checked by the main session, all allowed). The findings go to me to choose; nothing committed, pushed or merged.
+  - I chose "Yes, close R1–R5". The guard now also refuses `#` comments, `$'...'` quoting, `NAME=value` settings, unlisted git options before the subcommand, shortened dangerous git options, and `git grep`/`fetch`/`pull`/`push` in a command that names a protected file. AI checks: 116 of 116 recorded cases as expected (one miss on the first run, fixed); the reviewer's R1–R5 inputs all denied; live, a comment-then-delete form and a `GIT_EXTERNAL_DIFF=` setting were blocked (aimed at a file that doesn't exist) and a plain `git log` of `Arena.unity` ran. Next: a fourth fresh review of the guard, then the results go to me before any commit. Nothing committed, pushed or merged.
+  - Fourth review of the guard by a new fresh Opus subagent: "Changes needed". R1, R4 and R5 fixed; six new ways around the guard (`+=` settings, a variable as the program name, Bash `>&file`, a line continuation, here-documents, curly quotes in PowerShell), 7 of them re-checked by the main session, all allowed. The plan wrongly said here-documents were refused; corrected. The findings go to me to choose; nothing committed, pushed or merged.
+  - Guard narrowed (eighth prompt): when a command names a protected file it must be one line of plain ASCII (inside single quotes any plain character, so JSON values for `unity command component set_field` still work), with a bare program name, no settings before it, and redirects only discarding output or writing a non-protected plain path; `git stash` left the git list. AI checks: 143 of 143 recorded cases as expected (one case corrected: it never named a protected file); all seven round-4 inputs denied; live, plain reads in Bash and PowerShell ran and a `+=` setting and curly quotes were blocked. Final review by a new fresh Opus subagent, judged against the Lesson 7 purpose as I asked: "ready, once the limits are documented", no blocker for normal development; one should-fix (a commit message or pull request body that names a scene or asset is refused without saying how to write it), fixed with one sentence in the block message. The known limits in the plan were rewritten from that review.
+  - Final verification (AI checks): live, a C# file created with the Write tool was not compile-checked, because the compile hook's `if` filters only matched Edit; the AI added `Write(**/*.cs)` and `Write(**/*.asmdef)` filters, and the next Write with an error came back with `error CS0029`. A failing probe test gave "Verification FAILED: 1 of 445". The gate cases first gave 8 of 12: four harmless commands were blocked through the gate's error branch while the reviewer was running at the same time; 10 of 10 on their own; cause not found, accepted as a known limit (it blocks, never allows). Probe deleted with `unity command asset delete`; `run-tests.ps1 -Manual -Force`: 444/444 passed; all 16 acceptance criteria checked. Phase 1 was then committed on `chore/hw03-workflow` with my approval (ninth prompt); this entry is part of that commit. Push and the pull request each still need my own yes.
