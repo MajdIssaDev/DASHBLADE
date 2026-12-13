@@ -2,7 +2,7 @@
 
 ## Backlog (MoSCoW)
 
-Planned work for one student and one semester. No implementation or playtest is claimed here.
+Planned work for one student and one semester. No implementation or playtest is claimed here, except where a row says it is completed and verified by me.
 
 - **Must:** needed for the complete game or an explicit course deliverable.
 - **Should:** useful polish, planned only after the Musts are secure.
@@ -21,7 +21,7 @@ Effort is relative, not a time promise: S = small isolated task; M = several con
 | F06 Menus and endings | Must | Main menu provides Play, control instructions and Quit. Victory and defeat each provide Retry from wave 1, Menu and Quit, completing the game flow. | M |
 | F07 Basic HUD and Windows build | Must | Hearts, wave and dash readiness make the rules visible. A Windows build makes the complete game playable outside the editor. | M |
 | F08 AI-made visuals, music, SFX and UI | Must | Lesson 12 requires integration. Keep one small visual set, slash/impact sounds, one combat music loop and readable menu/HUD graphics. Follow the HLD's visual direction and preserve warning clarity. | M |
-| F09 Dash impact polish | Should | A brief hit flash or small impact effect can reinforce successful slashes. Core hit feedback must already be understandable without these effects. | S |
+| F09 Dash impact polish | Should (completed 2026-12-13) | A brief hit flash or small impact effect can reinforce successful slashes. Core hit feedback must already be understandable without these effects. Built: a killed enemy flashes white for 0.2 s, then fades over 0.3 s, with a thin white shockwave ring at the kill; human-verified by me in Play Mode on 2026-12-13. Spec: `Docs/Specs/F09-dash-impact-polish.md`; plan: `Docs/Plans/F09-dash-impact-polish.md`. | S |
 | F10 Extra sound variation | Could | Additional slash or impact variations reduce repetition; one sound for each action already works. | S |
 | F11 Pause menu | Must (added after the prototype, 2026-11-24) | Esc pauses a run in progress; the pause panel offers Resume, Controls, Menu and Quit, so a run can be left without finishing it or closing the window. Spec: `Docs/Specs/F11-pause-menu.md`. | [?] |
 | Excluded expansions | Won't | Multiplayer, open world, procedural levels, bosses, extra weapons, upgrades, branching story, saved progression, extra arenas, enemy types or waves exceed the fixed semester scope. | L |
