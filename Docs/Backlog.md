@@ -23,7 +23,8 @@ Effort is relative, not a time promise: S = small isolated task; M = several con
 | F08 AI-made visuals, music, SFX and UI | Must | Lesson 12 requires integration. Keep one small visual set, slash/impact sounds, one combat music loop and readable menu/HUD graphics. Follow the HLD's visual direction and preserve warning clarity. | M |
 | F09 Dash impact polish | Should | A brief hit flash or small impact effect can reinforce successful slashes. Core hit feedback must already be understandable without these effects. | S |
 | F10 Extra sound variation | Could | Additional slash or impact variations reduce repetition; one sound for each action already works. | S |
-| F11 Excluded expansions | Won't | Multiplayer, open world, procedural levels, bosses, extra weapons, upgrades, branching story, saved progression, extra arenas, enemy types or waves exceed the fixed semester scope. | L |
+| F11 Pause menu | Must (added after the prototype, 2026-11-24) | Esc pauses a run in progress; the pause panel offers Resume, Controls, Menu and Quit, so a run can be left without finishing it or closing the window. Spec: `Docs/Specs/F11-pause-menu.md`. | [?] |
+| Excluded expansions | Won't | Multiplayer, open world, procedural levels, bosses, extra weapons, upgrades, branching story, saved progression, extra arenas, enemy types or waves exceed the fixed semester scope. | L |
 
 F01–F07 form the complete playable game using placeholders. F08 is the minimum course-required presentation pass, not a reason to add systems or elaborate animation. F09–F10 are optional polish.
 
