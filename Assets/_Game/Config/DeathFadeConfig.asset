@@ -13,3 +13,10 @@ MonoBehaviour:
   m_Name: DeathFadeConfig
   m_EditorClassIdentifier: Dashblade::Dashblade.Combat.DeathFadeConfig
   fadeTime: 0.3
+  flashTime: 0.2
+  flashColour: {r: 1, g: 1, b: 1, a: 1}
+  shockwaveTime: 0.25
+  shockwaveStartWidth: 1
+  shockwaveEndWidth: 3
+  shockwaveColour: {r: 1, g: 1, b: 1, a: 1}
+  shockwavePrefab: {fileID: 4040625349412456066, guid: 19345aa7afaf0a74f8ecb3c2efc0e365, type: 3}
