@@ -322,4 +322,4 @@ Dropped findings: none. Main-session addition: none.
 
 - 2026-12-13, my words in chat: "I have completed the Play Mode verification and am satisfied with F09. I accept the remaining documented nits."
 
-[Mine to write: what I checked in Play Mode and what I saw.]
+- 2026-12-14, my notes, given in chat during the Homework 03 finalization: I reviewed the newly implemented code and scripts and tested the game myself in Unity Play Mode, looking for errors, unintended behaviour and visual issues. After testing the first implementation, I asked for changes to the enemy death effect: a longer flash and a shockwave effect (revision 2). I tested the revised implementation and approved the final result.

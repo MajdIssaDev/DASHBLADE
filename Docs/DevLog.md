@@ -259,7 +259,7 @@ Done means (output format):
 > AI-drafted during the session, at my request ("reminder, always log to devlog.md , including this session"). I still have to check and correct every line. "How I verified it" and "Time spent" are left for me.
 
 - Goal: Start Home Assignment 03 (Agentic Workflow). First a read-only audit of the repository, then agree a Phase 1 plan (a fixed workflow in `CLAUDE.md`, four assignment skills plus `/devlog`, three hooks, permission changes, a plan template and a pull request template) before any project file is changed.
-- Model: Claude Opus 5.5 in Claude Code 2.1.346 (desktop app, Code tab) as the main session. Two research subagents: a Claude Code documentation agent that checked the current hooks, skills and permissions docs (its model was not shown in the session [?]), and a Sonnet subagent that summarised Lessons 1–4.
+- Model: Claude Opus 5.5 in Claude Code 2.1.346 (desktop app, Code tab) as the main session. Two research subagents: a Claude Code documentation agent that checked the current hooks, skills and permissions docs (Claude Haiku 5.5: not shown in the chat at the time; recovered on 2026-12-14 from the session's saved subagent record), and a Sonnet subagent that summarised Lessons 1–4.
 - Key prompts:
   - First prompt (audit):
 
@@ -455,8 +455,8 @@ Done means (output format):
   - After the third review, I chose to close R1–R5 the way the AI recommended (refuse more rather than read more), and not the nits or the extra reads ("Yes, close R1–R5").
   - After the fourth review, I chose the AI's proposal to narrow the guard to one plain line, and made it the last hardening round: the final review was to judge the guard against the Lesson 7 purpose and normal development, not adversarial shell security, and the remaining limits are accepted and documented (eighth prompt).
 - Rejected (and why): `/devlog` as the counted custom skill (see Changed).
-- How I verified it: TODO (mine to write).
-- Time spent: TODO (mine to write).
+- How I verified it: I reviewed the new scripts, skills, workflow configuration and implementation. I checked the reported automated verification results, reviewed the independent review findings and decided which issues needed correcting. I accepted the remaining documented limitations and approved the Git operations. Afterwards I verified that the workflow works by using the skills throughout the development of F09 and the run-length tuning.
+- Time spent: about 1 hour.
 - Status (updated by the AI at each milestone):
   - I approved Phase 1 with five corrections (fourth prompt). The AI created the branch `chore/hw03-workflow` from `main` at `c700e25` (equal to `origin/main` after a fetch); this Dev Log entry moved onto that branch, still uncommitted. Phase 1 work started. Nothing was committed, pushed or merged.
   - Hook scripts written and checked with recorded inputs; skills, templates and the branch plan written (see What the AI produced). Next: `CLAUDE.md`, HLD and Backlog fix, `settings.json` hooks and permissions, live hook checks, independent review. A throwaway test file `Assets/_Game/Tests/EditMode/HookProbeTests.cs` exists for the live checks and will be deleted. Nothing committed, pushed or merged.
@@ -518,8 +518,8 @@ Done means (output format):
 - Accepted: all five recommended or chosen options above; for revision 2, the four recommended ring options (thin ring outline, 1 → 3 units in 0.25 s, white, at the hit with the flash) and the AI's proposal to reuse the Turret warning ring's look.
 - Changed (and why): the AI proposed a 0.05 s flash; I chose 0.1 s, then the full fade. After my first Play Mode check the flash was too quick, so I doubled it to 0.2 s and asked for a mini-shockwave with the flash (revision 2).
 - Rejected (and why): a hit pause (not chosen), a flash material now (left for F08). In revision 1 I also left out an impact burst; revision 2 added the mini-shockwave ring at my request. Review nits N1–N5 (revision 1) and M1–M4, M7–M9 (revision 2) left as they are.
-- How I verified it: TODO (mine to write).
-- Time spent: TODO (mine to write).
+- How I verified it: I reviewed the newly implemented code and scripts and tested the game myself in Unity Play Mode, looking for errors, unintended behaviour and visual issues. After testing the first implementation, I asked for changes to the enemy death effect: a longer flash and a shockwave effect. I tested the revised implementation and approved the final result.
+- Time spent: about 1 hour.
 - Status (updated by the AI at each milestone):
   - Spec and plan written, plan `Status: Draft`, nothing committed. Waiting for my plan approval; implementation (`/implement-feature F09`) only after it.
   - I approved the plan ("Approved"); the plan now says `Status: Approved` with my words. Next: `/implement-feature F09`. Nothing committed.
@@ -541,7 +541,7 @@ Done means (output format):
   - I approved committing and pushing this Dev Log record ("Yes, commit and push"). It goes to `feature/F09-dash-impact-polish` as a second commit, "Dev Log: record F09 commit, push and pull request", so pull request #2 contains it. Merge: by me only.
   - I merged pull request #2 on GitHub: MERGED by MajdIssaDev at 2026-12-13T21:39:38Z, merge commit `f1ad871` "Merge pull request #2 from MajdIssaDev/feature/F09-dash-impact-polish", parents `70a161f` and `39e5bb0`. AI checks after the merge: switched to `main` and pulled (fast-forward to `f1ad871`); `main` matches `origin/main`; working tree clean; the tree of `main` is identical to the F09 branch; Editor ready. F09 is done. This line was written on `fix/run-length-tuning` (Session 6), because the Dev Log is never edited on `main`; it goes into that branch's first approved commit.
 
-## 2026-12-13 · Session 6 · Run-length tuning (fix under F05): planning
+## 2026-12-13 · Session 6 · Run-length tuning (fix under F05): planning, implementation and review
 
 - Goal: Plan run-length tuning toward the F05 target of 3–5 minutes with `/plan-feature`, as the next item after F09 in the order I approved in Session 3.
 - Model: Claude Opus 5.5 in Claude Code (desktop app, Code tab) as the main session; for implementation, one build subagent with the `opus` model setting at high effort.
@@ -564,6 +564,8 @@ Done means (output format):
   - Push approval: "Yes, push"
   - Pull request approval: "Yes, open PR"
   - Dev Log commit approval: "Yes, commit the Dev Log update"
+  - Push of the Dev Log commit: "Yes, push"
+  - Merge: "I merged the PR"
 - What the AI produced:
   - Scope check: no Backlog row is named run-length-tuning, so the AI stopped and asked before creating anything; it quoted F05's "Target approximately 3–5 minutes, to be tested rather than promised" and `Docs/Backlog.md:49` ("remains an untested target"). It noted that extra waves are a Backlog Won't, so only config numbers and in-wave changes were offered.
   - Finding by the AI while reading: no run has ever been timed; the F05 spec's own mistake-free estimate is about 70 s, far below 3–5 minutes.
@@ -576,8 +578,8 @@ Done means (output format):
 - Accepted: the five options above (four recommended, plus "A clean win: ~4 min"); for the amendment, three recommended options plus "Start at 3, 3, 4".
 - Changed (and why): the AI recommended about 3 minutes for a clean win; I chose about 4. For the amendment, the AI recommended starting every wave's first group at 2 to keep about 30 enemies; I kept F05's 3, 3 and 4 (39–48 enemies), so the run is timed again.
 - Rejected (and why): more enemies at once and a slower enemy rhythm (not chosen); a new Backlog row or a chore (not chosen).
-- How I verified it: TODO (mine to write).
-- Time spent: TODO (mine to write).
+- How I verified it: I reviewed the new code and scripts and tested the game, looking for errors, unintended behaviour and gameplay issues. I completed three successful runs, all within 220–260 seconds. I accepted the resulting gameplay balance and the final configuration. I reviewed the findings from the independent reviewers, approved the necessary corrections and accepted the remaining non-blocking limitations.
+- Time spent: about 1 hour.
 - Status (updated by the AI at each milestone):
   - Spec and plan written, plan `Status: Draft`, nothing committed. Waiting for my answers to the two [?] and my plan approval; implementation only after that.
   - I approved the plan ("Approved"), leaving both [?] open for Task 4; the plan says `Status: Approved` with my words. Next: `/implement-feature run-length-tuning`. Nothing committed.
@@ -596,3 +598,27 @@ Done means (output format):
   - I approved the push ("Yes, push"). The AI pushed `fix/run-length-tuning` (commit `cc5126b`) to `origin` as a new branch with upstream tracking. The Dev Log lines for the commit and push are uncommitted. The pull request waits for its own yes; I do the merge.
   - I approved the pull request ("Yes, open PR"). The AI opened PR #3 (https://github.com/MajdIssaDev/DASHBLADE/pull/3), `fix/run-length-tuning` into `main`, with the body from `.github/pull_request_template.md` filled from the plan; its Human verification section is left for me. The Dev Log lines for the commit, push and pull request are uncommitted. I do the merge.
   - I approved committing the Dev Log update ("Yes, commit the Dev Log update"). The AI committed it as "Dev Log: record run-length fix commit, push and pull request" on `fix/run-length-tuning`. Pushing that commit to the PR branch waits for its own yes; I do the merge.
+  - Post-merge record (written after the merge; the Dev Log is never edited on `main`, so this line is committed on the next branch): I approved the push ("Yes, push") and the AI pushed `1ede1ed` to the PR branch. I merged PR #3 myself on GitHub (my words: "I merged the PR"); the AI checked with `gh pr view 3`: MERGED at 2026-12-14T10:36:29Z by MajdIssaDev, merge commit `17bb709` "Merge pull request #3 from MajdIssaDev/fix/run-length-tuning". The AI did not switch branches or pull `main`.
+
+## 2026-12-14 · Session 7 · Home Assignment 03 finalization
+
+> AI-drafted during the session (Dev Log rule in `CLAUDE.md`). "How I verified it" and "Time spent" are my own words, given in chat.
+
+- Goal: Finish the Home Assignment 03 documentation for submission: find every open human field, record my answers, run a final audit against the Homework 03 requirements, and prepare a documentation-only branch, commit and pull request for my approval.
+- Model: Claude Opus 5.5 in Claude Code (desktop app, Code tab) as the main session; no subagents.
+- Key prompts:
+  - First prompt (excerpt): "We are now finalizing Homework 03 for submission. I want you to interview me to complete all remaining human verification fields, rather than asking me to edit the documents manually." It also said: "never fabricate verification, measurements or decisions" and "Do not implement additional features, fix optional nits, refactor existing code or repeat automated tests whose inputs have not changed."
+  - Second prompt (excerpt): "Use the following consolidated answers to complete the remaining Homework 03 documentation instead of continuing the 12-question interview." My answers on time spent and verification for Sessions 4–7 are recorded word for word, lightly edited, in each session's fields. On F11: "I do not remember the original effort. Record it as not recorded rather than inventing an estimate." On the documentation agent: "recover it from the available session records if possible. Otherwise, mark it as unknown."
+- What the AI produced:
+  - An audit of the Dev Log, plans, specs, Backlog and pull requests #1–#3 for open human fields: "How I verified it" and "Time spent" in Sessions 4–6; the empty Human verification section in `Docs/Plans/chore-hw03-workflow.md`; "[Mine to write…]" in the F09 and run-length plans; the F11 effort `[?]` in `Docs/Backlog.md`; the Session 4 model `[?]`; the Human verification sections of pull requests #1–#3. It then asked the first of 12 questions; my second prompt replaced the interview.
+  - The Session 4 documentation agent's model, from the session's saved subagent record (the agent's own replies were made by `claude-haiku-5-5`): Claude Haiku 5.5.
+  - Branch `chore/hw03-finalization` from `main` at `17bb709` (the PR #3 merge). Git refused to switch to `main` with the pending Dev Log change, so the AI fast-forwarded local `main` with `git fetch origin main:main` and created the branch from it; the Session 6 post-merge record came along uncommitted.
+  - My answers written into Sessions 4–6 and this entry, and into the Human verification sections of the three plans; the Phase 1 plan's status updated to its merged state; the Session 6 heading widened to "planning, implementation and review" (it covered all three); the F11 effort recorded as "Not recorded".
+  - A final audit against the five Homework 03 requirements quoted in Session 4 (see the pull request for this branch).
+- Accepted: the audit list; recording F11's effort as not recorded; Claude Haiku 5.5 for the documentation agent.
+- Changed (and why): the AI planned a 12-question interview; I gave consolidated answers instead, to finish faster.
+- Rejected (and why): none.
+- How I verified it: I reviewed the homework's completion status and provided the missing human verification information to finalize the documentation.
+- Time spent: about 1 hour.
+- Status (updated by the AI at each milestone):
+  - Documentation filled on `chore/hw03-finalization`; no code, test, scene or asset changed, so no test run was repeated. Commit, push and pull request each wait for my own yes. Nothing committed.
