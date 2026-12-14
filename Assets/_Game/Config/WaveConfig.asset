@@ -13,7 +13,18 @@ MonoBehaviour:
   m_Name: WaveConfig
   m_EditorClassIdentifier: Dashblade::Dashblade.Waves.WaveConfig
   wavePause: 2
+  groupPause: 2
   spawnFadeTime: 0.5
+  extraPerGroupMin: 1
+  extraPerGroupMax: 2
+  spawnMinX: -14
+  spawnMaxX: 14
+  spawnMinY: -7
+  spawnMaxY: 7
+  spawnMinDistanceFromPlayer: 6
+  spawnMinOffsetFromPillars: 3
+  spawnMinGapBetweenEnemies: 3
+  spawnGridStep: 0.5
   waves:
   - enemies:
     - kind: 0
@@ -22,6 +33,7 @@ MonoBehaviour:
       position: {x: 10, y: -6}
     - kind: 0
       position: {x: 13, y: 0}
+    groupCount: 3
   - enemies:
     - kind: 1
       position: {x: 12, y: 5}
@@ -29,6 +41,7 @@ MonoBehaviour:
       position: {x: 12, y: -5}
     - kind: 1
       position: {x: 0, y: -7}
+    groupCount: 3
   - enemies:
     - kind: 0
       position: {x: 8, y: 6}
@@ -38,3 +51,4 @@ MonoBehaviour:
       position: {x: 13, y: 3}
     - kind: 1
       position: {x: 13, y: -3}
+    groupCount: 3

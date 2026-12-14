@@ -27,7 +27,7 @@ WASD: move. Mouse: aim. Left-click: dash and slash. Mouse clicks: operate menus.
 - **F02 Dash attack and kill recharge:** One successful dash kills an ordinary enemy. A kill readies the next dash when the current dash finishes. A miss causes a short cooldown with normal movement available. Dashing grants invulnerability; walls stop it.
 - **F03 Hearts and damage protection:** Three hearts, restored between waves; brief protection after damage prevents overlapping hits.
 - **F04 Charger and Turret:** Charger warns along a straight lane, then charges. Stationary Turret warns, then fires slow, visible projectiles. Orange danger warnings use shapes and motion too.
-- **F05 Arena and three fixed waves:** One arena: chargers, then turrets, then both. Clearing each wave advances the run. Target 3–5 minutes, to be tested.
+- **F05 Arena and three fixed waves:** One arena with hand-made pillar layouts: chargers, then turrets, then both; the three waves and their enemy kinds stay fixed. Each wave arrives in groups that grow by 1 or 2 enemies at random and appear at random safe positions; clearing a wave's last group advances the run. A clean win takes about 4 minutes (each timed run 220–260 s).
 - **F06 Menus and endings:** Main menu with Play, control instructions and Quit; victory and defeat screens with Retry, Menu and Quit.
 - **F07 Basic HUD and Windows build:** Show hearts, wave and dash readiness; provide a playable Windows build.
 - **F08 AI-made visuals, music, SFX and UI:** Integrate a minimal set by Lesson 12; use placeholder shapes for the prototype.
