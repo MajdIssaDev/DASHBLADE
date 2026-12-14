@@ -9,30 +9,34 @@ namespace Dashblade.Waves
 {
     /// <summary>
     /// Thin scene wrapper for one run of the arena (F05), the "Run" object in Arena.unity. The wave rules live in
-    /// <see cref="WaveRun"/> and the layout choice in <see cref="LayoutPicker"/>; this component carries them out in
-    /// the scene: it places the run's pillars, creates each wave's enemies fading in (dormant meanwhile), starts their
-    /// attack cycles when the fade-in ends, counts their deaths, removes the projectiles and restores the hearts when
-    /// a wave is cleared, and announces wave changes, victory and defeat.
+    /// <see cref="WaveRun"/>, the layout choice in <see cref="LayoutPicker"/>, the group sizes in <see cref="GroupSizes"/>,
+    /// the kinds in <see cref="GroupKinds"/> and the spawn positions in <see cref="SpawnPositions"/>; this component
+    /// carries them out in the scene: it places the run's pillars, creates each group of each wave's enemies at random
+    /// safe positions, fading in (dormant meanwhile),
+    /// starts their attack cycles when the fade-in ends, counts their deaths, removes the projectiles when a group or a
+    /// wave is cleared, restores the hearts when a wave is cleared, and announces wave changes, victory and defeat.
     /// </summary>
     /// <remarks>
     /// <para>
-    /// A fresh run starts whenever the scene loads: the layout is picked and the pillars placed in Awake, and nothing
-    /// is kept in static state, so reloading the scene is a full restart.
+    /// A fresh run starts whenever the scene loads: the layout is picked, the pillars placed and every group's size
+    /// rolled in Awake, and nothing is kept in static state, so reloading the scene is a full restart (with new sizes).
+    /// Positions are rolled when each group starts fading in, from the player's position at that moment.
     /// </para>
     /// <para>
     /// Projectiles: every Turret this run creates reports each shot through <see cref="Turret.Fired"/>, and the run
-    /// keeps those shots in a list. Clearing a wave removes every shot still in the list, including shots from
-    /// Turrets that have died since, without searching the scene.
+    /// keeps those shots in a list. Clearing a group or a wave removes every shot still in the list, including shots
+    /// from Turrets that have died since, without searching the scene.
     /// </para>
     /// <para>
     /// Deaths come from each enemy's <see cref="DashTarget.Killed"/> event and defeat from
     /// <see cref="PlayerHealth.Defeated"/>; both are handled inside the frame they happen. The timers run after the
     /// player, the dash and the damage sources, so a wave spawned or started this frame is first updated next frame,
-    /// and the Wave Pause after a clear counts from the frame after the clear.
+    /// and the Wave Pause or Group Pause after a clear counts from the frame after the clear.
     /// </para>
     /// <para>
     /// The timers run on game time counted from the first frame the run is shown (<see cref="RunClock"/>), so the
-    /// time spent loading the scene never shortens the first Wave Pause.
+    /// time spent loading the scene never shortens the first Wave Pause. Run Time (<see cref="RunTimer"/>) counts the
+    /// same steps, every frame, and stops for good at Victory or Defeat.
     /// </para>
     /// <para>Freezing time (Time.timeScale = 0) freezes the run with everything else.</para>
     /// </remarks>
@@ -58,7 +62,11 @@ namespace Dashblade.Waves
         [ReadOnlyInInspector]
         [SerializeField] private int currentWave;
 
-        [Tooltip("Enemies of the current wave not yet destroyed (0 during a pause). Shown for checking; not editable.")]
+        [Tooltip("The group of the current wave being played or about to appear (1 during the Wave Pause, back to 1 when a wave is cleared). Shown for checking; not editable.")]
+        [ReadOnlyInInspector]
+        [SerializeField] private int currentGroup;
+
+        [Tooltip("Enemies of the current group not yet destroyed (0 during a pause). Shown for checking; not editable.")]
         [ReadOnlyInInspector]
         [SerializeField] private int enemiesLeft;
 
@@ -70,20 +78,30 @@ namespace Dashblade.Waves
         [ReadOnlyInInspector]
         [SerializeField] private ArenaLayout layout;
 
+        [Tooltip("Seconds of game time since the run was first shown; the Esc pause is not counted, and it stops at Victory or Defeat. Shown for checking and tuning; not editable.")]
+        [ReadOnlyInInspector]
+        [SerializeField] private float runTime;
+
         private readonly List<FadingSprite> fadingSprites = new List<FadingSprite>();
         private readonly List<Action> pendingStarts = new List<Action>();
         private readonly List<Projectile> shots = new List<Projectile>();
         private readonly List<SpriteRenderer> spriteBuffer = new List<SpriteRenderer>();
         private readonly RunClock clock = new RunClock();
+        private readonly RunTimer timer = new RunTimer();
+
+        // The random source for the layout, the group sizes and the spawn positions.
+        private static readonly Func<int, int> RandomIndexBelow = n => UnityEngine.Random.Range(0, n);
 
         private WaveRun run;
         private WaveDefinition[] waves;
+        private SpawnRules spawnRules;
+        private ArenaPoint[] pillarPoints;
         private int clearFrame = -1;
 
         /// <summary>The wave being played or about to appear, 1-based (1 during the first pause).</summary>
         public int CurrentWave => run != null ? run.CurrentWave : 0;
 
-        /// <summary>Enemies of the current wave not yet destroyed; 0 during a pause.</summary>
+        /// <summary>Enemies of the current group not yet destroyed; 0 during a pause.</summary>
         public int EnemiesLeft => run != null ? run.EnemiesLeft : 0;
 
         /// <summary>How many waves the run has.</summary>
@@ -93,6 +111,9 @@ namespace Dashblade.Waves
 
         /// <summary>The pillar layout of this run (picked in Awake).</summary>
         public ArenaLayout Layout => layout;
+
+        /// <summary>Seconds of game time since the run was first shown, frozen at Victory or Defeat.</summary>
+        public float RunTime => timer.Elapsed;
 
         /// <summary>
         /// Raised with the new number the moment a wave other than the last is cleared (Current Wave then names the
@@ -116,10 +137,19 @@ namespace Dashblade.Waves
                 return;
             }
 
+            // Once per run, kept for all three waves.
+            layout = LayoutPicker.Pick(arenaConfig.ForceLayout, RandomIndexBelow);
+            pillarPoints = arenaConfig.PillarPoints(layout);
+
             try
             {
                 waves = waveConfig.BuildWaves();
-                run = new WaveRun(waveConfig.WavePause, waveConfig.SpawnFadeTime, waves);
+                run = new WaveRun(waveConfig.WavePause, waveConfig.GroupPause, waveConfig.SpawnFadeTime, RollGroupSizes(waves));
+                spawnRules = waveConfig.BuildSpawnRules();
+
+                // No enemies placed: only checks that some grid point is clear of this layout's pillars, so a config
+                // that could never place an enemy is reported now rather than when the first group appears.
+                SpawnPositions.Pick(0, PlayerPoint(), pillarPoints, spawnRules, RandomIndexBelow);
             }
             catch (ArgumentException exception)
             {
@@ -133,14 +163,13 @@ namespace Dashblade.Waves
             run.FadeInFinished += OnFadeInFinished;
             run.ClearProjectilesRequested += ClearProjectiles;
             run.RestoreHeartsRequested += OnRestoreHeartsRequested;
+            run.GroupCleared += OnGroupCleared;
             run.WaveCleared += OnWaveCleared;
             run.CurrentWaveChanged += OnCurrentWaveChanged;
             run.VictoryReached += OnVictoryReached;
             run.DefeatReached += OnDefeatReached;
             player.Defeated += OnPlayerDefeated;
 
-            // Once per run, kept for all three waves.
-            layout = LayoutPicker.Pick(arenaConfig.ForceLayout, n => UnityEngine.Random.Range(0, n));
             PlacePillars();
             ShowState();
         }
@@ -159,6 +188,9 @@ namespace Dashblade.Waves
             // Wave Pause (F06). Stepped every frame, so the clock never falls behind.
             float step = clock.Step(Time.timeAsDouble);
 
+            // Run Time counts every frame's step, the frame of a clear included; it stops at Victory or Defeat.
+            timer.Step(step);
+
             // This frame's time passed before the wave was cleared (kills happen in the dash's and the enemies'
             // Updates, which run first), so the Wave Pause starts counting on the next frame.
             if (Time.frameCount != clearFrame)
@@ -168,6 +200,29 @@ namespace Dashblade.Waves
 
             ApplyFade();
             ShowState();
+        }
+
+        /// <summary>Every group's size for every wave, rolled once for the whole run (group 1 = the wave's enemy entries).</summary>
+        private IReadOnlyList<int>[] RollGroupSizes(WaveDefinition[] definitions)
+        {
+            var sizes = new IReadOnlyList<int>[definitions.Length];
+            for (int i = 0; i < definitions.Length; i++)
+            {
+                sizes[i] = GroupSizes.Roll(
+                    definitions[i].Count,
+                    definitions[i].GroupCount,
+                    waveConfig.ExtraPerGroupMin,
+                    waveConfig.ExtraPerGroupMax,
+                    RandomIndexBelow);
+            }
+
+            return sizes;
+        }
+
+        private ArenaPoint PlayerPoint()
+        {
+            Vector3 position = player.transform.position;
+            return new ArenaPoint(position.x, position.y);
         }
 
         private void PlacePillars()
@@ -181,10 +236,16 @@ namespace Dashblade.Waves
 
         private void OnWaveSpawning(int wave)
         {
-            foreach (WaveEnemy entry in waves[wave - 1].Enemies)
+            // The group's size was rolled in Awake; its kinds follow the wave's entries and its positions are rolled
+            // now, away from where the player stands at this moment.
+            int size = run.CurrentGroupSize;
+            EnemyKind[] kinds = GroupKinds.For(waves[wave - 1].Enemies, size);
+            ArenaPoint[] points = SpawnPositions.Pick(size, PlayerPoint(), pillarPoints, spawnRules, RandomIndexBelow);
+
+            for (int i = 0; i < size; i++)
             {
-                var position = new Vector3(entry.X, entry.Y, 0f);
-                switch (entry.Kind)
+                var position = new Vector3(points[i].X, points[i].Y, 0f);
+                switch (kinds[i])
                 {
                     case EnemyKind.Charger:
                         Charger charger = Instantiate(chargerPrefab, position, Quaternion.identity);
@@ -290,6 +351,12 @@ namespace Dashblade.Waves
             player.RestoreHearts();
         }
 
+        private void OnGroupCleared(int wave, int group)
+        {
+            // Like a wave clear: the Group Pause starts counting on the next frame.
+            clearFrame = Time.frameCount;
+        }
+
         private void OnWaveCleared(int wave)
         {
             clearFrame = Time.frameCount;
@@ -309,12 +376,14 @@ namespace Dashblade.Waves
 
         private void OnVictoryReached()
         {
+            timer.Stop();
             ShowState();
             VictoryReached?.Invoke();
         }
 
         private void OnDefeatReached()
         {
+            timer.Stop();
             ShowState();
             DefeatReached?.Invoke();
         }
@@ -327,8 +396,10 @@ namespace Dashblade.Waves
             }
 
             currentWave = run.CurrentWave;
+            currentGroup = run.CurrentGroup;
             enemiesLeft = run.EnemiesLeft;
             runState = run.RunState;
+            runTime = timer.Elapsed;
         }
 
         /// <summary>One sprite fading in: its alpha goes from 0 to its own alpha.</summary>
