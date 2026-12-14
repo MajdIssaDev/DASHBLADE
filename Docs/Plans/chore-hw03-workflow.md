@@ -1,6 +1,6 @@
 # Plan: HW03 Phase 1 · Agentic development workflow
 
-- **Status:** Committed on `chore/hw03-workflow` with my approval on 2026-12-13 ("Commit the working tree changes with a sensible message."); push and pull request still need my yes
+- **Status:** Merged (PR #1, merged by me on 2026-12-13, merge commit `70a161f`). Committed with my approval on 2026-12-13 ("Commit the working tree changes with a sensible message."); push and pull request each had their own yes
 - **Approved:** 2026-12-13, "With those corrections, proceed with Phase 1 on chore/hw03-workflow."
 - **Branch:** `chore/hw03-workflow` (from `main` at `c700e25`)
 - **Spec:** none. Workflow work for Home Assignment 03, defined by the approved Phase 1 proposal and my five final corrections (quoted in `Docs/DevLog.md`, Session 4).
@@ -291,3 +291,5 @@ My decision, 2026-12-13: "Narrow the guard as proposed. This is the final guard-
 Known limits were rewritten from this review (see the verification log).
 
 ## Human verification
+
+- 2026-12-14, my notes, given in chat during the Homework 03 finalization: I reviewed the new scripts, skills, workflow configuration and implementation. I checked the reported automated verification results, reviewed the independent review findings and decided which issues needed correcting. I accepted the remaining documented limitations and approved the Git operations. Afterwards I verified that the workflow works by using the skills throughout the development of F09 and the run-length tuning.

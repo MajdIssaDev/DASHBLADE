@@ -261,4 +261,4 @@ No findings: security and safety, project rules (`CLAUDE.md`), serialized files 
 
 - 2026-12-14, my words in chat: "Human verification is complete, and I am satisfied with the gameplay." "I accept the remaining documented nits. No further improvements are required for Homework 03."
 
-[Mine to write: what I checked in Play Mode and what I saw.]
+- 2026-12-14, my notes, given in chat during the Homework 03 finalization: I reviewed the new code and scripts and tested the game, looking for errors, unintended behaviour and gameplay issues. I completed three successful runs, all within 220–260 seconds. I accepted the resulting gameplay balance and the final configuration. I reviewed the findings from the independent reviewers, approved the necessary corrections and accepted the remaining non-blocking limitations.
