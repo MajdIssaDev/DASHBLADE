@@ -609,6 +609,11 @@ Done means (output format):
 - Key prompts:
   - First prompt (excerpt): "We are now finalizing Homework 03 for submission. I want you to interview me to complete all remaining human verification fields, rather than asking me to edit the documents manually." It also said: "never fabricate verification, measurements or decisions" and "Do not implement additional features, fix optional nits, refactor existing code or repeat automated tests whose inputs have not changed."
   - Second prompt (excerpt): "Use the following consolidated answers to complete the remaining Homework 03 documentation instead of continuing the 12-question interview." My answers on time spent and verification for Sessions 4–7 are recorded word for word, lightly edited, in each session's fields. On F11: "I do not remember the original effort. Record it as not recorded rather than inventing an estimate." On the documentation agent: "recover it from the available session records if possible. Otherwise, mark it as unknown."
+  - Commit approval: "Yes, commit"
+  - Push approval: "Yes, push"
+  - Pull request approval: "Yes, open PR"
+  - My choice of follow-up after PR #4: "Dev Log branch"
+  - Dev Log commit approval: "Yes, commit"
 - What the AI produced:
   - An audit of the Dev Log, plans, specs, Backlog and pull requests #1–#3 for open human fields: "How I verified it" and "Time spent" in Sessions 4–6; the empty Human verification section in `Docs/Plans/chore-hw03-workflow.md`; "[Mine to write…]" in the F09 and run-length plans; the F11 effort `[?]` in `Docs/Backlog.md`; the Session 4 model `[?]`; the Human verification sections of pull requests #1–#3. It then asked the first of 12 questions; my second prompt replaced the interview.
   - The Session 4 documentation agent's model, from the session's saved subagent record (the agent's own replies were made by `claude-haiku-5-5`): Claude Haiku 5.5.
@@ -622,3 +627,8 @@ Done means (output format):
 - Time spent: about 1 hour.
 - Status (updated by the AI at each milestone):
   - Documentation filled on `chore/hw03-finalization`; no code, test, scene or asset changed, so no test run was repeated. Commit, push and pull request each wait for my own yes. Nothing committed.
+  - I approved the commit ("Yes, commit"). The AI committed the 5 files as `bb7a583` "Homework 03 finalization: human verification notes and Dev Log" on `chore/hw03-finalization`. This Dev Log line is uncommitted. Push and pull request each wait for their own yes; I do the merge.
+  - I approved the push ("Yes, push"). The AI pushed `chore/hw03-finalization` (commit `bb7a583`) to `origin` as a new branch with upstream tracking. The Dev Log lines for the commit and push are uncommitted. The pull request waits for its own yes; I do the merge.
+  - I approved the pull request ("Yes, open PR"). The AI's `gh pr create` was refused ("No commits between main and chore/hw03-finalization"): GitHub showed I had already opened pull request #4 (https://github.com/MajdIssaDev/DASHBLADE/pull/4) myself at 2026-12-14T12:33:53Z and merged it at 12:34:16Z, merge commit `c1d0c3b`. Its body is the commit message above GitHub's unfilled template; the AI's drafted body (with the final audit) was not used. The Dev Log lines for the commit, push and pull request are uncommitted, so they are not in `main`.
+  - I chose "Dev Log branch" (not the PR #4 body or the PR #1–#3 notes). The AI fast-forwarded local `main` to `c1d0c3b` with `git fetch origin main:main` and created `chore/hw03-devlog-final` from it, carrying these uncommitted Dev Log lines. Commit, push and pull request each wait for my own yes; I do the merge.
+  - I approved the commit ("Yes, commit"). The AI committed these Dev Log lines on `chore/hw03-devlog-final` as "Dev Log: record Homework 03 finalization commit, push and PR #4"; this line is part of that commit. Push and pull request each wait for my own yes; I do the merge.
