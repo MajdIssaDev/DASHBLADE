@@ -39,6 +39,41 @@
 - Identify the player and enemies by component (`TryGetComponent<...>()`), never by tag or GameObject name.
 - No singletons and no `Find*` calls at runtime. Wire references via Inspector or collision.
 
+## Assets
+- The style guide is `Docs/ArtStyle.md`. Anything you make as code (SVG, shaders, textures, sounds) uses only its
+  palette's hex codes and its sizes: character sprites 192 x 192 px, 128 pixels per unit.
+- You write every prompt for an image, sound or 3D tool, from `Docs/ArtStyle.md`: the subject, then the style block
+  and the tech block word for word, and which reference image to attach. Save it under Prompts in ArtStyle.md with
+  the style version before I use it. I paste it as it is.
+- When I tell you what's wrong with a result, change one thing in the saved prompt and add a line to Prompt notes
+  saying what fixed it. Don't write a whole new prompt.
+- Every asset in the asset list says how it's made: generate (only what needs detail), code or pack. Before I
+  generate anything, tell me how many generations the list needs.
+- `ArtSource/` holds the originals from image and sound tools. It is committed and sits outside `Assets`, so Unity
+  never imports it. Never edit, move or delete a file there.
+- I copy the files I keep from `ArtSource/` into the folders below, under their names from the asset list, and set
+  their import settings by hand in the Inspector, one folder at a time. When I ask, check the new files' import
+  settings against this table and tell me what differs. Don't change import settings yourself.
+- When an original isn't in its listed size or format, you make a resized, cropped or converted copy outside `Assets`
+  and `ArtSource/`, tell me where it is, and I copy that one instead. Log the change under "Your changes".
+
+  | Folder | Settings |
+  |---|---|
+  | `Assets/_Game/Art/Sprites/` | Sprite (Single) · 128 PPU · Bilinear · no compression · alpha is transparency · mip maps on for characters · max size 2048 (4096 for the arena background) · Mesh Type Full Rect for tiled sprites |
+  | `Assets/_Game/Art/UI/` | Sprite (Single) · 128 PPU · Bilinear · no compression · alpha is transparency · no mip maps · borders for 9-slice panels and buttons |
+  | `Assets/_Game/Art/Fonts/`, `Assets/_Game/Art/Shaders/` | Unity's defaults |
+  | `Assets/_Game/Audio/SFX/` | mono · Decompress On Load · ADPCM |
+  | `Assets/_Game/Audio/Music/` | Streaming · Vorbis |
+
+- Scene and prefab changes go through Unity CLI commands, then `scene save`. Never edit `.unity` or `.prefab` files
+  as text.
+- After you set up assets in a scene, show me a capture of the Game view.
+- Every new file in `Assets/_Game/Art` or `Assets/_Game/Audio` gets a line in `Docs/AssetLog.md`. For a
+  generated asset, copy the prompt and its style version from ArtStyle.md. Don't guess the tool, the prompt or the
+  licence: write `[?]` and ask me.
+- Don't add assets from a site, pack or tool I haven't named, and don't tell me a licence lets me ship unless I've
+  shown you its terms.
+
 ## Verified API notes (Unity 6.3 LTS, 6000.3.29f1, checked 2026-11-24)
 - `Rigidbody2D.linearVelocity`, not `velocity`. `linearDamping`, not `drag`.
 - Input: `UnityEngine.InputSystem` (`Keyboard.current`, `Mouse.current`). Legacy `UnityEngine.Input` (e.g., `Input.GetAxis`) throws `InvalidOperationException` in this project.
