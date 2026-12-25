@@ -28,6 +28,11 @@ namespace Dashblade.Enemies
         [Min(0f)]
         [SerializeField] private float restTime = 1.5f;
 
+        [Tooltip("Seconds the lane's picture takes to appear when the warning starts, and to disappear after it ends (F08b). It never changes when the charge starts. How far the lane fades at its two ends is set in units on Assets/_Game/Art/Shaders/LaneFade.mat.")]
+        [Min(0f)]
+        [SerializeField] private float laneFadeTime = 0.15f;
+
+        public float LaneFadeTime => laneFadeTime;
         public float FirstAttackDelay => firstAttackDelay;
         public float WarningTime => warningTime;
         public float LockTime => Mathf.Min(lockTime, warningTime);

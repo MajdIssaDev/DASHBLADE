@@ -3,15 +3,19 @@ using UnityEngine;
 namespace Dashblade.Enemies
 {
     /// <summary>
-    /// Placeholder Turret warning (until F08): an orange ring outline (not a filled disc) around the Turret, drawn as
-    /// a closed line. Its outer edge is the given width. Colour, line thickness, material and draw order are set on
-    /// the LineRenderer; draw order keeps it above the floor and under the enemies and the player.
+    /// The Turret's warning: an orange ring outline (not a filled disc) around the Turret, drawn as a closed line. Its
+    /// outer edge is the given width; the ink edge (F08b) is a thicker line behind it on the same path. Colour, line
+    /// thickness, material and draw order are set on the LineRenderers; draw order keeps them above the floor and the
+    /// dash effects, and under the enemies and the player.
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(LineRenderer))]
     public sealed class TurretRingView : MonoBehaviour
     {
         private const int Segments = 64;
+
+        [Tooltip("The ink edge: a slightly thicker line behind the ring, on the same path.")]
+        [SerializeField] private LineRenderer edge;
 
         private readonly Vector3[] points = new Vector3[Segments];
         private LineRenderer line;
@@ -23,9 +27,16 @@ namespace Dashblade.Enemies
         private void Awake()
         {
             line = GetComponent<LineRenderer>();
-            line.useWorldSpace = false;
-            line.loop = true;
-            line.positionCount = Segments;
+            Prepare(line);
+            if (edge != null)
+            {
+                Prepare(edge);
+            }
+            else
+            {
+                Debug.LogError($"{nameof(TurretRingView)} on '{name}' has no Edge line assigned; the ring shows without it.", this);
+            }
+
             Hide();
         }
 
@@ -50,17 +61,37 @@ namespace Dashblade.Enemies
                 }
 
                 line.SetPositions(points);
+                if (edge != null)
+                {
+                    edge.SetPositions(points);
+                }
             }
 
-            line.enabled = true;
+            SetShown(true);
         }
 
         public void Hide()
         {
             if (line != null)
             {
-                line.enabled = false;
+                SetShown(false);
             }
+        }
+
+        private void SetShown(bool shown)
+        {
+            line.enabled = shown;
+            if (edge != null)
+            {
+                edge.enabled = shown;
+            }
+        }
+
+        private static void Prepare(LineRenderer ring)
+        {
+            ring.useWorldSpace = false;
+            ring.loop = true;
+            ring.positionCount = Segments;
         }
     }
 }
