@@ -1,6 +1,6 @@
 # Plan: HW04 Phase 0 · Art direction
 
-- **Status:** Reviewed
+- **Status:** Reviewed and human-verified (2026-12-25)
 - **Approved:** 2026-12-25, "I approve proceeding with Phase 0 only."
 - **Branch:** `chore/hw04-art-direction` (from `main` at `b4cdaa8`)
 - **Spec:** none. Documentation work for Home Assignment 04; the style guide `Docs/ArtStyle.md` is its result.
@@ -119,4 +119,4 @@ None.
 
 ## Human verification
 
-[Mine to write.]
+2026-12-25, my words: "I manually reviewed the art style guide, asset inventory, generation budget, updated project documentation and pull request. I also tested the game in Unity to check for errors or unintended behaviour."
