@@ -13,11 +13,11 @@ namespace Dashblade.Combat
         [Min(1)]
         [SerializeField] private int maxHearts = 3;
 
-        [Tooltip("Seconds after a hit during which further hits are ignored. The circle blinks for this long.")]
+        [Tooltip("Seconds after a hit during which further hits are ignored. The hero's body blinks for this long.")]
         [Min(0f)]
         [SerializeField] private float protectionTime = 0.75f;
 
-        [Tooltip("Seconds between the circle switching between half-transparent and solid while protected.")]
+        [Tooltip("Seconds between the hero's body switching between half-transparent and solid while protected.")]
         [Min(0f)]
         [SerializeField] private float blinkInterval = 0.1f;
 

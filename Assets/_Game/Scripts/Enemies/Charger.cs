@@ -44,7 +44,7 @@ namespace Dashblade.Enemies
         [Tooltip("The player to attack, for a Charger placed in a scene. A spawner calls Initialise instead.")]
         [SerializeField] private PlayerHealth player;
 
-        [Tooltip("The triangle. It is turned so its tip (the sprite's +Y) points along the lane.")]
+        [Tooltip("The body picture. It is turned so its tip (the sprite's +Y) points along the lane.")]
         [SerializeField] private Transform tip;
 
         [SerializeField] private ChargerLaneView lane;

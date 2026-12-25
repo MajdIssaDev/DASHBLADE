@@ -8,9 +8,9 @@ namespace Dashblade.Combat
 {
     /// <summary>
     /// Thin scene wrapper for the player's hearts (F03). Damage sources such as <see cref="DamagesPlayerOnOverlap"/>
-    /// call <see cref="TryHit"/>; the rules live in <see cref="HeartsRules"/>. While protected only the white circle
-    /// blinks. On the last heart the player stops, its walking, aim and dash are turned off, its collision goes, and
-    /// the body and nose fade out. Listeners (HUD, ending screen, enemies) use <see cref="HeartsChanged"/> and
+    /// call <see cref="TryHit"/>; the rules live in <see cref="HeartsRules"/>. While protected only the body blinks,
+    /// not the dash gem. On the last heart the player stops, its walking, aim and dash are turned off, its collision
+    /// goes, and the body and gem fade out. Listeners (HUD, ending screen, enemies) use <see cref="HeartsChanged"/> and
     /// <see cref="Defeated"/>; this component knows nothing about them.
     /// </summary>
     /// <remarks>
@@ -33,10 +33,10 @@ namespace Dashblade.Combat
 
         [SerializeField] private HealthConfig config;
 
-        [Tooltip("The white circle: blinks while protected and fades out on defeat.")]
+        [Tooltip("The hero's body: blinks while protected and fades out on defeat.")]
         [SerializeField] private SpriteRenderer bodySprite;
 
-        [Tooltip("The nose: never blinks (it keeps showing dash readiness), but fades out with the body on defeat.")]
+        [Tooltip("The dash gem: never blinks (it keeps showing dash readiness), but fades out with the body on defeat.")]
         [SerializeField] private SpriteRenderer noseSprite;
 
         [Tooltip("Hearts left. Shown for checking; set by the hearts rules, not editable.")]
@@ -91,7 +91,7 @@ namespace Dashblade.Combat
 
             if (bodySprite == null || noseSprite == null)
             {
-                Debug.LogError($"{nameof(PlayerHealth)} on '{name}' needs its body and nose {nameof(SpriteRenderer)}s assigned.", this);
+                Debug.LogError($"{nameof(PlayerHealth)} on '{name}' needs its Body Sprite and Nose Sprite (the dash gem) assigned.", this);
             }
 
             rules = new HeartsRules(config.MaxHearts, config.ProtectionTime);
@@ -123,7 +123,7 @@ namespace Dashblade.Combat
             }
             else
             {
-                // Only the circle; the nose's colour belongs to the dash-readiness display.
+                // Only the body; the gem's colour belongs to the dash-readiness display.
                 SetAlpha(bodySprite, rules.BodyAlpha(config.BlinkInterval));
             }
         }

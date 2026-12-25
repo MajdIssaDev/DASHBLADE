@@ -731,3 +731,48 @@ Done means (output format):
   - I approved the pull request ("Yes, open PR"). The AI opened pull request #6 (https://github.com/MajdIssaDev/DASHBLADE/pull/6) into `main`, with my verification section marked as still to fill in. I do the merge.
   - I gave my verification for Phase 0 (above). The AI recorded it here, in the plan and in pull request #6. I gave the time spent in my next message.
   - I approved the second commit ("Yes, commit"): this Dev Log and the plan, with my verification and time. This line is part of that commit. Its push waits for my own yes; I do the merge.
+
+## 2026-12-25 · Session 9 · F08a Actors: planning and implementation
+
+> AI-drafted during the session (Dev Log rule in `CLAUDE.md`). I still have to check it. "How I verified it" and "Time spent" are mine to write.
+
+- Goal: Compare the official Home Assignment 04 file with the approved plan, then plan F08a (hero, Charger, Turret, shot, dash gem, white flash) with `/plan-feature` and build it with `/implement-feature`.
+- Model: Claude Opus 5.6 in Claude Code 2.1.358 (the version the `claude` command reports; desktop app, Code tab). One Claude Opus subagent, only for the independent review.
+- Key prompts:
+  - First prompt ([...] replaces a personal folder path):
+
+    > @"[...]\Home Assignment 04 - Generative Assets.docx"
+    > /plan-feature F08a
+
+  - My interview answers (options I picked): Charger "Armoured ram machine (Recommended)"; Turret "Octagon with core (Recommended)"; dash gem "On the mask (Recommended)"; projectile "Outlined orb (Recommended)".
+  - `/implement-feature F08a`
+  - "Give me the exact full generation prompts for the Charger and Turret, ready to copy and paste into ChatGPT, including the style and technical blocks. Do not modify the approved prompts."
+  - "Sprites ready. I copied the selected originals, imported the five processed sprites and configured the Unity import settings as requested. Verify the settings and continue implementation. Record my actions in the DevLog."
+  - `/review-feature F08a`
+- What the AI produced:
+  - AI check: the official assignment against the approved plan. The asset split, backgrounds, sounds, variants and Credits match. New for us: turning off training on prompts where the tool allows it. To note: the assignment says "on free plans" and I use ChatGPT Plus.
+  - AI check: the character scripts and prefabs, read-only. The white tint of the F09 flash would not show on coloured art, and the nose is scaled to 0.25.
+  - `Docs/Specs/F08a-actors.md` (14 criteria, and the Charger and Turret image subjects) and `Docs/Plans/F08a-actors.md` (5 tasks, 8 planned images).
+  - Task 2: `SpriteFlash.shader` and its material, a Flash Material field in `DeathFadeConfig`, and the material swap in `DashTarget`, with one new test (red first, then green).
+  - Task 3: `Tools/AssetGen/actors.py`, which drew the dash gem and the shot. The two images are not in the game yet.
+  - The Charger and Turret prompts, saved in `Docs/ArtStyle.md`, and the first two lines of `Docs/AssetLog.md`.
+  - Tasks 1 and 4: measurements and side-by-side sheets of my 12 images, one correction in each enemy prompt, and the three game-size copies.
+  - Task 5: `ActorArtAssetTests` (14 cases, 10 of them red first), the sprites on the four prefabs, the gem's new colours and place, and five new lines in `Docs/AssetLog.md`.
+- Accepted: the recommended option in all four interview questions; the F08a plan, including the flash material, mip maps on all five sprites, the helper script and the size tolerance; the dash gem and the shot, from the preview ("Accept both"); hero candidate 2; Charger 3 at 160 px and Turret 3 ("Accept both").
+- Changed (and why): the dash gem moves from the old nose place to the mask's forehead, 0.19 units from the centre ("Use the forehead"), so the "eyes and mask point stay visible".
+- Rejected (and why): the first two Charger and two Turret images as they are, because of their cyan eyes and vents. They stay in `ArtSource/candidates/`.
+- How I verified it: "Done, tested, everything is as intended."
+- Time spent: around an hour
+- Status (updated by the AI at each milestone):
+  - From Session 8, after its last commit: commit `da6ac4b`; I approved its push ("Yes, push"), and the AI pushed it and updated the text of pull request #6. I merged pull request #6 on GitHub at 2026-12-25T18:21:23Z (merge commit `3466c2e`). Phase 0 is complete.
+  - Branch `feature/F08a-actors` created from `main` at `3466c2e`. Spec and plan written; the plan is a Draft and waits for my approval. No image generated, no code, prefab or scene changed. Tests NOT RUN: no Unity file changed. Nothing is committed.
+  - I approved the plan ("Approved"). Its status is now Approved. Implementation starts when I run `/implement-feature F08a`. Nothing is committed.
+  - I ran `/implement-feature F08a`. Base check: 528/528 Edit Mode tests passed. Tasks 2 and 3 are done. AI checks: Verification PASSED, 529/529 Edit Mode tests; in Play Mode a many-coloured test enemy turned fully white during the flash. Task 1 waits for my four hero images; Tasks 4 and 5 follow. Nothing is committed.
+  - I made the four hero images in ChatGPT with the saved prompt and saved them in `ArtSource/candidates/` ("All four untouched candidates"), with training turned off. The AI measured them and showed them side by side with the gem (results in the plan). The AI recommended candidate 2 for its even mask and shading, and I chose it ("Candidate 2"). The AI made the 192 px copy and previewed the gem in three places on it.
+  - I made two Charger and two Turret images with the saved prompts and saved them in `ArtSource/candidates/` ("Enemies ready."). 8 of 20 images are used. The AI measured them and compared them with the hero (results in the plan). It found cyan eyes on the Chargers and cyan vents on the Turrets, a colour we keep for the dash. I chose to correct both prompts ("Correct both prompts"); the AI changed only the agreed words. I made two new images of each ("enemies ready"), 12 of 20 in all. AI check: no cyan is left in any of the four. The AI showed them beside the hero, with the Charger at three sizes. I accepted Charger 3 at 160 px and Turret 3 ("Accept both").
+  - The AI made the game-size copies of the Charger and the Turret and wrote `ActorArtAssetTests` (14 cases). Verification FAILED: 10 of 543, all intentional until the art is in the game. Next: I save my picks and copy the five sprites into Unity. Nothing is committed.
+  - What I did by hand: saved my chosen Charger and Turret in `ArtSource/`, renamed the hero original to `player_idle.png`, copied the five sprites into `Assets/_Game/Art/Sprites/`, and set their import settings in the Inspector. AI check: every file is identical to its source and every setting is right.
+  - The AI put the sprites on the four prefabs through the Unity CLI. Its first try left the sprite fields empty, because the command took the texture instead of the sprite; it saw this in the diff and fixed it before testing. AI checks: Verification PASSED, 543/543 Edit Mode tests; in Play Mode all sprites show, enemies flash fully white, the gem changes from cyan to stone, no Console errors. F08a is implemented. Nothing is committed.
+  - I ran `/review-feature F08a`. Verdict: Ready for human verification, with 0 blockers, 1 should-fix and 8 nits (listed in the plan). The AI checked every finding and tested the missing flash material, the hit blink and the defeat fade in Play Mode. Nothing is committed.
+  - I chose six findings to fix ("Fix those six"): 1, 2, 5, 6, 7 and 8. The AI changed only wording and documents. Verification PASSED, 543/543 Edit Mode tests. Findings 3 and 4 wait for my Play Mode check, and 9 stays as it is.
+  - I did my own Play Mode check with the AI's checklist: "Done, tested, everything is as intended." I approved the commit ("Yes, commit"). The push and the pull request each still need my own yes.

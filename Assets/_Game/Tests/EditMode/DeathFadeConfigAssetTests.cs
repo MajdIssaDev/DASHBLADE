@@ -46,6 +46,15 @@ namespace Dashblade.Tests.EditMode
         }
 
         [Test]
+        public void FlashMaterial_IsSet_AndUsesTheSpriteFlashShader()
+        {
+            Material material = Load().FlashMaterial;
+            Assert.That(material != null, Is.True, "Flash Material is empty: coloured sprites would not flash white.");
+            Assert.That(material.shader.name, Is.EqualTo("Dashblade/Sprite Flash"));
+            Assert.That(ShaderUtil.ShaderHasError(material.shader), Is.False, "The flash shader has compile errors.");
+        }
+
+        [Test]
         public void Shockwave_HasTheSpecValues()
         {
             DeathFadeConfig config = Load();
