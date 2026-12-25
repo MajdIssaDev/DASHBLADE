@@ -30,12 +30,12 @@ WASD: move. Mouse: aim. Left-click: dash and slash. Mouse clicks: operate menus.
 - **F05 Arena and three fixed waves:** One arena with hand-made pillar layouts: chargers, then turrets, then both; the three waves and their enemy kinds stay fixed. Each wave arrives in groups that grow by 1 or 2 enemies at random and appear at random safe positions; clearing a wave's last group advances the run. A clean win takes about 4 minutes (each timed run 220–260 s).
 - **F06 Menus and endings:** Main menu with Play, control instructions and Quit; victory and defeat screens with Retry, Menu and Quit.
 - **F07 Basic HUD and Windows build:** Show hearts, wave and dash readiness; provide a playable Windows build.
-- **F08 AI-made visuals, music, SFX and UI:** Integrate a minimal set by Lesson 12; use placeholder shapes for the prototype.
+- **F08 AI-made visuals, music, SFX and UI:** Integrate a minimal set by Lesson 12; use placeholder shapes for the prototype. Includes a Credits screen in the main menu. Style guide and asset list: `Docs/ArtStyle.md`.
 - **F11 Pause menu:** Esc pauses a run in progress; the pause panel offers Resume, Controls, Menu and Quit. Added on 2026-11-24, after the prototype was playable (spec: `Docs/Specs/F11-pause-menu.md`).
 
 ## Look and sound
 
-Dark stone, warm lanterns, masked hero with red scarf, red machines and cyan dash trails. Orange marks danger with clear shapes and motion. AI-made slash/impact sounds, one combat music loop and readable UI; extra polish stays optional.
+Dark stone, warm lanterns, masked hero with red scarf, red machines and cyan dash trails. Orange marks danger with clear shapes and motion. Bold ink outlines and flat colour (`Docs/ArtStyle.md`). AI-made slash/impact sounds, one combat music loop and readable UI; extra polish stays optional.
 
 ## Out of scope this semester
 

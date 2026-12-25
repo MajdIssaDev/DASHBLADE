@@ -1,5 +1,7 @@
 # DASHBLADE sprite sheets
 
+> **Removed on 2026-12-25 (Home Assignment 04).** The game never used these four sheets. They do not match style v1 in `Docs/ArtStyle.md`, and their untouched originals are not in the repository. The files are still in Git history (added in `ce51af8`). The text below is kept as a record of how they were made.
+
 These sprites are for the F08 visual pass. F01’s Play Mode checklist still uses a white circle, red nose, grey walls, and a brown door marker.
 
 | Sheet | Sprites |

@@ -632,3 +632,102 @@ Done means (output format):
   - I approved the pull request ("Yes, open PR"). The AI's `gh pr create` was refused ("No commits between main and chore/hw03-finalization"): GitHub showed I had already opened pull request #4 (https://github.com/MajdIssaDev/DASHBLADE/pull/4) myself at 2026-12-14T12:33:53Z and merged it at 12:34:16Z, merge commit `c1d0c3b`. Its body is the commit message above GitHub's unfilled template; the AI's drafted body (with the final audit) was not used. The Dev Log lines for the commit, push and pull request are uncommitted, so they are not in `main`.
   - I chose "Dev Log branch" (not the PR #4 body or the PR #1–#3 notes). The AI fast-forwarded local `main` to `c1d0c3b` with `git fetch origin main:main` and created `chore/hw03-devlog-final` from it, carrying these uncommitted Dev Log lines. Commit, push and pull request each wait for my own yes; I do the merge.
   - I approved the commit ("Yes, commit"). The AI committed these Dev Log lines on `chore/hw03-devlog-final` as "Dev Log: record Homework 03 finalization commit, push and PR #4"; this line is part of that commit. Push and pull request each wait for my own yes; I do the merge.
+
+## 2026-12-25 · Session 8 · Home Assignment 04 audit, art direction and Phase 0
+
+> AI-drafted during the session (Dev Log rule in `CLAUDE.md`). I still have to check it. "How I verified it" and "Time spent" are mine to write.
+
+- Goal: Start Home Assignment 04 (Generative Assets): audit the whole game read-only, choose the art direction by interview, approve a style guide and asset plan, and write the Phase 0 documents. No art or sound is made in this session's Phase 0.
+- Model: Claude Opus 5.6 in Claude Code (desktop app, Code tab) as the main session. Two web-fetch subagents read licence and terms pages (model [?]). One general-purpose subagent, launched with the `opus` model setting, did the independent review.
+- Key prompts:
+  - First prompt (excerpts; it was a 15-section brief):
+
+    > We are starting Homework 04 for our existing DASHBLADE
+    > Unity project.
+    >
+    > Continue using the agentic development workflow established
+    > during Homework 03, including our existing skills, hooks,
+    > independent reviews, human approval checkpoints and DevLog.
+
+    > Generate few, multiply with code.
+
+    > For now, perform the read-only audit only.
+
+    > Wait for my approval of the style guide and asset plan
+    > before beginning production.
+
+  - My interview answers (one question at a time; the options I picked): "Bold ink and cel (Recommended)", "Lantern crimson (Recommended)", "Round hero, sharp foes (Recommended)", "Body fits, trim overhangs (Recommended)", "Overhead light (Recommended)", "Swift, fierce, ancient (Recommended)", "Modern technology (Recommended)" as the only extra ban, "ChatGPT (Recommended)", "AI music tool", "Gemini app, Lyria (Recommended)", "Chakra Petch (Recommended)", "Remove from project (Recommended)" for the old sprite sheets.
+  - Approval, in full:
+
+    > I approve the proposed art direction, palette, style v1,
+    > tone calculations and documented exceptions for our
+    > existing white flash effects and black screen overlays.
+    >
+    > I have ChatGPT Plus.
+    >
+    > Before proceeding, make these minor adjustments:
+    >
+    > 1. Ensure the arena background satisfies the official
+    >    Homework 04 requirement for scene backgrounds.
+    >
+    > 2. Consider creating the pillars through code instead
+    >    of image generation, following the generate-few
+    >    principle.
+    >
+    > 3. Verify the chosen music tool's publication rights
+    >    before generating the gameplay soundtrack.
+    >
+    > 4. Verify that the old sprite sheets have no remaining
+    >    references before removing them.
+    >
+    > 5. Treat the final Windows build as optional verification,
+    >    not an additional mandatory assignment requirement.
+    >
+    > I approve proceeding with Phase 0 only.
+    >
+    > Create the official style guide, asset log and asset
+    > instructions using the provided templates.
+    >
+    > Keep the DevLog updated, including our art direction
+    > decisions and approvals.
+    >
+    > After Phase 0, prepare the exact player anchor prompt
+    > and present it to me before we begin image generation.
+    >
+    > Do not change gameplay or rebuild our existing workflow.
+    >
+    > All commit, push, PR and merge approval requirements
+    > remain unchanged.
+
+  - Review request (excerpt):
+
+    > Before committing, follow our existing Homework 03 workflow and conduct a focused independent review of Phase 0.
+
+    > Do not overengineer the review or rerun successful tests if their inputs have not changed.
+
+- What the AI produced:
+  - AI check: a read-only audit from the project files (the Unity Editor was closed, so no Game view capture). It found that the game uses only Unity's built-in shapes and font, has no audio, and does not use the four old sprite sheets.
+  - AI check: limits the code puts on the art. A character is 54 px wide at 1080p; the hero and the Charger rotate; the Charger points up; the Turret never turns; the F09 flash tints the sprite, so it will not show on coloured art without a shader; the walls are stretched squares.
+  - AI check: contrast of the palette against the slate floor (ivory 11.6, cyan 8.8, orange 6.0, crimson 3.3, stone 2.4, ink 1.4).
+  - `Docs/ArtStyle.md` (style v1, asset list, budget, anchor prompt), `Docs/AssetLog.md`, `ArtSource/README.md`, `Docs/Plans/chore-hw04-art-direction.md`, the Assets section in `CLAUDE.md`, rows F08a–F08d in the Backlog, and the F08 and look-and-sound lines in the HLD.
+  - Terms read on 2026-12-25 are recorded in `Docs/AssetLog.md`. Gemini's music is not cleared for publishing yet.
+- Accepted: the recommended option in every interview question except the music source; the style block, tones and palette exceptions.
+- Changed (and why):
+  - The arena background is now one generated image instead of code-made floor tiles, to meet "the official Homework 04 requirement for scene backgrounds".
+  - The pillars are now made by code instead of generated, "following the generate-few principle". The total stays at 5 generated images.
+  - The final Windows build is an optional check, "not an additional mandatory assignment requirement".
+- Rejected (and why): the AI's recommendation of an OpenGameArt drum track; I chose an AI music tool. I gave no reason.
+- How I verified it: I manually reviewed the art style guide, asset inventory, generation budget, updated project documentation and pull request. I also tested the game in Unity to check for errors or unintended behaviour.
+- Time spent: About 1 hour
+- Status (updated by the AI at each milestone):
+  - Branch `chore/hw04-art-direction` created from `main` at `b4cdaa8`. The official assignment file has not been provided yet, so its wording on scene backgrounds is not checked.
+  - Phase 0 documents written. The AI opened the Unity Editor through the Unity CLI and deleted the four old sprite sheets with it, after an AI check found no references outside documents.
+  - Verification PASSED: compile clean, 528/528 Edit Mode tests. No independent review had been run at that point. Nothing is committed; commit, push and pull request each wait for my own yes, and I do the merge.
+  - The exact anchor prompt is saved in `Docs/ArtStyle.md` and was shown to me. No image has been generated.
+  - Independent review done at my request: 0 blockers, 4 should-fix, 8 nits, all confirmed by the AI against the files. The generation budget and the sprite sheet removal had no gaps. Findings and suggested fixes are in the plan's Review section. The tests were not repeated, because nothing they cover changed after the passing run. Nothing had been fixed at that point.
+  - I said "Apply all five fixes" and "leave the anchor prompt and Unity files alone". The AI fixed S1–S4, N1 and N4–N7 in `Docs/ArtStyle.md`, `CLAUDE.md` and `Docs/Backlog.md`; N2 and N8 stay as they are. AI check: the anchor prompt and all Unity files are unchanged, so the tests were not repeated. My own verification and the commit approval are still open. Nothing is committed.
+  - I approved the commit ("Yes, commit"). The AI committed Phase 0 on `chore/hw04-art-direction`; this line is part of that commit. I had not yet given my own verification or time spent, so those fields stay open. Push and pull request each wait for my own yes; I do the merge.
+  - Commit `bb163b5`. I approved the push ("Yes, push"); the AI pushed `chore/hw04-art-direction` to `origin`.
+  - I approved the pull request ("Yes, open PR"). The AI opened pull request #6 (https://github.com/MajdIssaDev/DASHBLADE/pull/6) into `main`, with my verification section marked as still to fill in. I do the merge.
+  - I gave my verification for Phase 0 (above). The AI recorded it here, in the plan and in pull request #6. I gave the time spent in my next message.
+  - I approved the second commit ("Yes, commit"): this Dev Log and the plan, with my verification and time. This line is part of that commit. Its push waits for my own yes; I do the merge.
