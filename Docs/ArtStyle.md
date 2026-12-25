@@ -48,7 +48,7 @@ The hero is mostly ivory and stone, with crimson only on the scarf. Enemies are 
 
 - Pixels per unit: 128 (one number for the whole game).
 - Characters: 192 x 192 px canvas. The solid body fills the 1-unit collision circle (128 px); trim such as the scarf, prongs or feet reaches at most 28 px past it, so it stays 4 px clear of the image edge. The Charger is a wedge, so it is measured by its length: 160 px (my choice, 2026-12-25). Colliders do not change.
-- Pillars: 256 x 256 px (2 x 2 units). Wall tiles: 128 x 128 px. Arena background: 4096 x 2304 px (32 x 18 units).
+- Pillars: 256 x 256 px (2 x 2 units). Wall tiles: 512 x 128 px (four blocks of 1 unit). Arena background: 4096 x 2304 px (32 x 18 units).
 - The player is 1 unit tall, which is 54 px on screen at 1080p. Every sprite must read at that size.
 - UI is made at 1920 x 1080 and scales with the screen.
 
@@ -104,14 +104,14 @@ Folders are inside `Assets/_Game/`. "Generate" is only for what needs detail; "c
 | 5 | Main menu background | Flat camera colour | `menu_background.png` | 1920 x 1080 px | `Art/UI/` | generate | ChatGPT | 1 |
 | 6 | Dash-ready gem on the player | Red/grey nose square | `player_gem.png` | 32 x 32 px | `Art/Sprites/` | code | Python | 1 |
 | 7 | Turret projectile | Orange circle | `projectile.png` | 128 x 128 px | `Art/Sprites/` | code | Python | Style v1 |
-| 8 | Charger lane and Turret ring warnings | Flat strip and bar, plain ring | `warning_lane.png`, `warning_bar.png`, ring line | 128 x 128 px, tileable | `Art/Sprites/` | code | Python, Unity | Style v1 |
+| 8 | Charger lane and Turret ring warnings | Flat strip and bar, plain ring | `warning_lane.png`, `warning_bar.png`, `LaneFade.shader`, ring line | 128 x 128 px, tileable | `Art/Sprites/` | code | Python, Unity | Style v1 |
 | 9 | Pillars, three crack patterns | Dark grey square | `pillar_1.png` to `pillar_3.png` | 256 x 256 px | `Art/Sprites/` | code | Python | 4 |
-| 10 | Wall tile and entrance door | Grey and brown blocks | `wall_tile.png`, `door.png` | 128 x 128, 128 x 256 px | `Art/Sprites/` | code | Python | 9 |
+| 10 | Wall tile and entrance door | Grey and brown blocks | `wall_tile.png`, `door.png` | 512 x 128, 128 x 256 px | `Art/Sprites/` | code | Python | 9 |
 | 11 | Wall lantern and its glow | Nothing | `lantern.png`, `lantern_glow.png` | 96 x 96, 384 x 384 px | `Art/Sprites/` | code | Python | 10 |
 | 12 | Panel, buttons, hearts, dash bar, wave pips, title mark | Flat rectangles and squares | `ui_*.png` | 9-slice, or 96 x 96 px | `Art/UI/` | code | SVG or Python | Style v1 |
 | 13 | Font: Chakra Petch, Bold and Medium | Unity's built-in font | `ChakraPetch-Bold.ttf`, `ChakraPetch-Medium.ttf` | n/a | `Art/Fonts/` | pack | Cadson Demak, OFL-1.1 | n/a |
 | 14 | White kill flash for coloured sprites | White tint | `SpriteFlash.shader` | n/a | `Art/Shaders/` | code | Unity shader | 2, 3 |
-| 15 | Dash trail, slash arc, impact sparks | Nothing | `fx_*.png` and scripts | under 0.5 s | `Art/Sprites/` | code | Unity, Python | 1 |
+| 15 | Dash trail, slash arc, impact sparks | Nothing | `fx_slash.png`, `fx_spark.png` and scripts | 192 x 192, 32 x 16 px; under 0.5 s | `Art/Sprites/` | code | Unity, Python | 1 |
 | 16 | App icon | Nothing | `app_icon.png` | 256 x 256 px | `Art/UI/` | code (from 1) | Python | 1 |
 | 17 | 15 sound effects (listed below) | Silence | `sfx_*.wav` | 0.05-1 s | `Audio/SFX/` | code | Python | Style v1 |
 | 18 | Victory and defeat jingles | Silence | `jingle_victory.wav`, `jingle_defeat.wav` | 2-4 s | `Audio/SFX/` | code | Python | Style v1 |
@@ -202,6 +202,14 @@ An ancient octagonal war machine seen from straight overhead. Heavy crimson armo
 Bold ink-and-cel game art for a dark ancient ruin. Thick, even ink outline in #0D0F16, big simple silhouettes, flat colour in two or three tones, no gradients, no texture, no fine ornament. Use only slate #252B3B, stone #5A6480, ivory #F2E8D5, crimson #E23B4A, cyan #2DE2E6 and amber #F6C667, with darker or lighter tones of them; never orange. Seen from straight overhead and lit evenly from directly above, with lighter centres, darker rims and no cast shadows. Mood: swift, fierce, ancient. No modern technology.
 
 One single subject, centred on a square 1024 x 1024 image with a fully transparent background. The solid body fits a circle two thirds of the image width; only thin trim extends past it, and nothing touches the image edge. The outline is about 4% of the image width. No ground, frame, text, particles or other objects.
+
+### arena_background.png · style v1 · attach: player_idle.png (the anchor)
+
+The floor of an ancient stone courtyard seen from straight overhead. Large, equal square slabs of dark slate lie in straight rows, about sixteen across and nine down, with thin ink joints. A few slabs have one short crack or a chipped corner, and the slabs near the middle are slightly lighter than those at the edges. The whole floor is calm, flat and low in contrast, in slate and ink tones only. There is no symbol, ring, hole, rubble, step, wall, pillar, lantern or light. It has the same line style as the attached image, but shows no character.
+
+Bold ink-and-cel game art for a dark ancient ruin. Thick, even ink outline in #0D0F16, big simple silhouettes, flat colour in two or three tones, no gradients, no texture, no fine ornament. Use only slate #252B3B, stone #5A6480, ivory #F2E8D5, crimson #E23B4A, cyan #2DE2E6 and amber #F6C667, with darker or lighter tones of them; never orange. Seen from straight overhead and lit evenly from directly above, with lighter centres, darker rims and no cast shadows. Mood: swift, fierce, ancient. No modern technology.
+
+A wide 16:9 landscape image. The artwork fills the whole image, edge to edge, with straight flush borders. No transparent areas, frame, text, characters or loose objects crossing the edge.
 
 ## Prompt notes
 

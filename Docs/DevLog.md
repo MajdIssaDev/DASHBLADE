@@ -776,3 +776,52 @@ Done means (output format):
   - I ran `/review-feature F08a`. Verdict: Ready for human verification, with 0 blockers, 1 should-fix and 8 nits (listed in the plan). The AI checked every finding and tested the missing flash material, the hit blink and the defeat fade in Play Mode. Nothing is committed.
   - I chose six findings to fix ("Fix those six"): 1, 2, 5, 6, 7 and 8. The AI changed only wording and documents. Verification PASSED, 543/543 Edit Mode tests. Findings 3 and 4 wait for my Play Mode check, and 9 stays as it is.
   - I did my own Play Mode check with the AI's checklist: "Done, tested, everything is as intended." I approved the commit ("Yes, commit"). The push and the pull request each still need my own yes.
+
+## 2026-12-25 · Session 10 · F08b Arena: planning and implementation
+
+> AI-drafted during the session (Dev Log rule in `CLAUDE.md`). I still have to check it. "How I verified it" and "Time spent" are mine to write.
+
+- Goal: Plan F08b (arena floor, walls, door, pillars, lanterns, warnings, dash and hit effects) with `/plan-feature` and build it with `/implement-feature`.
+- Model: Claude Opus 5.6 in Claude Code (desktop app, Code tab). Two Claude Opus subagents, only for the independent review and the review of its fixes.
+- Key prompts:
+  - `/plan-feature F08b`
+  - My interview answers (options I picked): floor "Worn slabs (Recommended)"; warnings "Arrows in the lane (Recommended)"; dash "Afterimages and slash (Recommended)"; sparks "Enemies 8, shots 4 (Recommended)"; lanterns "8, evenly spread (Recommended)".
+  - `/implement-feature F08b`
+  - While it was being built, with a screenshot of the lane: "adjustments while you continue to work on the feature, make the path indicator for the enemy not to be rectangle, as seen in the image. make it has a fade at the start so it doesnt appear as if it is out of a sudden which makes it look weird and buggy." And: "second is make the enemies know how to get to player if they are stuck at a pillar/obstacles, to be able to fix them selves with dashes so their next dashes can get to player."
+  - After that: "by lane fade, i mean the start of it and the end of it. so infront of the enemy, it does not look like smoth transition , it looks like a carpet than a danger indicator. but also yes add the fade in/out for the danger indicator."
+  - "All 11 sprites are imported and configured. Verify their settings and continue implementation while I generate the arena background. Record my actions in the DevLog."
+  - "Give me the exact approved arena background generation prompt from ArtStyle.md, ready to copy into ChatGPT."
+  - "Arena background imported and configured as requested. Verify the settings, finish F08b implementation and update the DevLog."
+  - `/review-feature F08b`
+  - "Fix the six / Fixes the blocker and five nits; leaves the double lane drawing and spark objects"
+  - "works great. except when they are stuck at a pillar/wall, they dont know how to get unstuck"
+  - "Yes, as the next item / The fix gets its own short spec after the merge; F08b stays art only"
+- What the AI produced:
+  - AI check, read-only: the arena scene, the prefabs, and the dash, kill and warning code. The lane stretches its picture, a pillar image would show at twice its size, and an existing test ties the kill ring's material to the Turret's ring. The plan handles all three.
+  - `Docs/Specs/F08b-arena.md` (15 criteria and the floor's image subject) and `Docs/Plans/F08b-arena.md` (6 tasks, 12 images: 11 by code and the floor, with 2 generations planned).
+  - `Tools/AssetGen/arena.py` and 11 code-made images, and the floor prompt in `Docs/ArtStyle.md`.
+  - Tasks 3 to 5, tests first: the lane with chevrons and fades, the ink edge on the Turret's ring, afterimages, slash arc and hit sparks. 27 new test cases.
+  - AI check of the stuck Chargers, read-only: a Charger always aims straight at the hero. Pressed against a pillar its lane has no length, so the charge ends at once, it rests and tries the same again.
+  - Task 6 without the floor: walls, door, lanterns, pillars with random crack patterns, and the new pictures on the lane, slash and sparks. 17 new test cases.
+- Accepted: all 11 code-made images ("Accept all 11"); the recommended option in all five interview questions; the F08b plan, including the AI's proposals in it (decisions 6 to 13).
+- Changed (and why): the Charger's lane, twice. The AI's version with border lines, small arrows and a solid bar started with a hard edge and looked like a carpet, so it is now chevrons that fade at both ends, and the whole lane fades in and out.
+- Rejected (and why): floor candidate 1, which the AI had recommended. I took candidate 2, with thinner joints and light corner chips.
+- How I verified it: TODO (mine to write)
+- Time spent: TODO (mine to write)
+- Status (updated by the AI at each milestone):
+  - From Session 9, after its last commit: commit `cf4cd5f`; I approved its push ("Yes, push") and pull request #7 ("Yes, open PR"). I merged pull request #7 on GitHub at 2026-12-25T19:36:23Z (merge commit `e320771`). F08a is complete.
+  - Branch `feature/F08b-arena` created from `main` at `e320771`. Spec and plan written; the plan is a Draft and waits for my approval. No image generated, no code, prefab or scene changed. Tests NOT RUN: no Unity file changed. Nothing is committed.
+  - I approved the plan ("Approved"). Its status is now Approved. Implementation starts when I run `/implement-feature F08b`. Nothing is committed.
+  - Tasks 3 to 5 are built: "Verification PASSED: compile clean, 570/570 Edit Mode tests passed (17.8 s)." Waiting for me: the two floor images, and my answer on the 11 code-made images. After that Task 6 puts everything into the game. The stuck Chargers become their own item. Nothing is committed.
+  - I accepted the 11 code-made images. Next, by me: copy them into `Assets/_Game/Art/Sprites/`, set their import settings, and make the two floor images. Nothing is committed.
+  - My actions: I copied the 11 sprites into `Assets/_Game/Art/Sprites/` and set their import settings by hand. The AI checked them: all correct. I am making the floor images now.
+  - Everything except the floor is in the game. "Verification FAILED: 3 of 587 Edit Mode tests fail.": two wait for the floor image, one is a test of the AI's that is too exact and needs my decision. Nothing is committed.
+  - I allowed one change to the AI's new test `Arena_ShowsItsArt` ("Allow 0.0001"): the side walls' scale may differ from 1 by up to 0.0001, for Unity's rounding. "Verification FAILED: 2 of 587 Edit Mode tests fail."; both wait for the floor image. Nothing is committed.
+  - I made two floor images in ChatGPT and saved them as `ArtSource/candidates/arena_background_c1.png` and `_c2.png` ("Arena backgrounds ready."); 14 of 20 images are used. AI check: both 1672 x 941 px, no transparent pixel, near the palette everywhere, no loud colour. The AI showed both at game size; I still have to choose. Nothing is committed.
+  - I chose floor candidate 2 ("Candidate 2"); the AI had recommended candidate 1. The AI made the 4096 x 2304 px copy (cropped by 1 px, enlarged 2.45 times, nothing repainted). Next, by me: save the original as `ArtSource/arena_background.png`, copy the large one into `Assets/_Game/Art/Sprites/` and set its import settings. Nothing is committed.
+  - My actions: I saved the original as `ArtSource/arena_background.png`, copied the large floor into `Assets/_Game/Art/Sprites/` and set its import settings. The AI checked them: all correct.
+  - F08b is implemented: "Verification PASSED: compile clean, 587/587 Edit Mode tests passed (13.9 s)." The AI's Play Mode check reached Victory and Defeat without Console errors. Next: `/review-feature F08b`, then my own Play Mode check. Nothing is committed.
+  - `/review-feature F08b`: one independent reviewer (Claude Opus subagent); the AI checked every finding against the code. Verdict: Changes needed. 1 blocker (missing references do not behave as the spec says; it cannot show in the game as it is set up now) and 7 nits. The AI also checked four edge cases in Play Mode, without Console errors. The review is in the plan. Next: I choose which findings get fixed. Nothing is committed.
+  - I chose "Fix the six": findings 1, 2, 3, 4, 7 and 8; 5 and 6 stay as they are. The AI fixed them, tests first (14 of 16 new test cases were red before the code). A second subagent reviewed only the changed parts: all six resolved, 2 nits about tests, one fixed and one open. "Verification PASSED: compile clean, 603/603 Edit Mode tests passed (14.8 s)." Verdict: Ready for human verification. Next: my own Play Mode check. Nothing is committed.
+  - I tested F08b in Play Mode. My words: "works great. except when they are stuck at a pillar/wall, they dont know how to get unstuck". The stuck Chargers become their own item. Nothing is committed.
+  - I approved the commit of F08b ("Yes, as the next item"). The stuck Chargers get their own short spec after the merge. Push and pull request each still need my yes.

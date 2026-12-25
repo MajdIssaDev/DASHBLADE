@@ -21,3 +21,10 @@ MonoBehaviour:
   shockwaveEndWidth: 3
   shockwaveColour: {r: 1, g: 1, b: 1, a: 1}
   shockwavePrefab: {fileID: 4040625349412456066, guid: 19345aa7afaf0a74f8ecb3c2efc0e365, type: 3}
+  sparkTime: 0.3
+  sparkDistance: 1.5
+  enemySparkCount: 8
+  shotSparkCount: 4
+  enemySparkLength: 0.25
+  shotSparkLength: 0.125
+  sparksPrefab: {fileID: 8059290115951836812, guid: f6ff3313843021841b99b40d19246b95, type: 3}

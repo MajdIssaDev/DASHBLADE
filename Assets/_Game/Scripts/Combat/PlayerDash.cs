@@ -95,6 +95,12 @@ namespace Dashblade.Combat
             remove => rules.ReadinessChanged -= value;
         }
 
+        /// <summary>Raised when a dash starts, before the player moves (F08b: the dash effects listen).</summary>
+        public event Action DashStarted;
+
+        /// <summary>Raised when the dash destroys something, enemy or projectile (F08b: the slash arc).</summary>
+        public event Action TargetStruck;
+
         /// <summary>
         /// Starts the Start Lockout again from now, counted in game time (F11: after the pause panel's Resume button).
         /// Left-clicks are dropped meanwhile; readiness, walking and aim are not affected.
@@ -179,6 +185,8 @@ namespace Dashblade.Combat
             body.linearVelocity = Vector2.zero;
             body.bodyType = RigidbodyType2D.Kinematic;
 
+            DashStarted?.Invoke();
+
             // Frame zero of the dash: targets touching the hit area at the start die now; a zero-length dash ends now.
             StepDash();
         }
@@ -216,6 +224,7 @@ namespace Dashblade.Combat
                 rules.RegisterKill();
             }
 
+            TargetStruck?.Invoke();
             return true;
         }
 

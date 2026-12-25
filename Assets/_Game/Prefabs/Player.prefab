@@ -124,6 +124,7 @@ GameObject:
   - component: {fileID: 6594321366910149010}
   - component: {fileID: 5010637433054865840}
   - component: {fileID: 7000177549953197027}
+  - component: {fileID: 6533386016913160403}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -328,3 +329,16 @@ MonoBehaviour:
   currentHearts: 0
   protected: 0
   defeated: 0
+--- !u!114 &6533386016913160403
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7609992109846283220}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c91d66fef5337424497c5f8257bf03ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Dashblade::Dashblade.Combat.DashEffectsView
+  config: {fileID: 11400000, guid: 7990d587f669c404caf7690463a39cc2, type: 2}

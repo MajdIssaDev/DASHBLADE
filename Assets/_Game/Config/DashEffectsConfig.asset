@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f6f2f66d259c514ba8a2a792db88c9f, type: 3}
+  m_Name: DashEffectsConfig
+  m_EditorClassIdentifier: Dashblade::Dashblade.Combat.DashEffectsConfig
+  afterimageSpacing: 1
+  afterimageTime: 0.25
+  afterimageColour: {r: 0.1764706, g: 0.8862745, b: 0.9019608, a: 1}
+  afterimagePrefab: {fileID: 8255293086883404331, guid: 4afd0353a2f7adc429e5afc1fa63200b, type: 3}
+  slashTime: 0.15
+  slashPrefab: {fileID: 133375208077797537, guid: 25edb016ca3edbf4f96ad7b681b54cdc, type: 3}

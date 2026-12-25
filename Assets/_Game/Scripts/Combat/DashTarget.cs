@@ -12,6 +12,7 @@ namespace Dashblade.Combat
     /// from its alive colour to transparent over the shared Fade Time, then the GameObject is removed. The timing
     /// rules live in <see cref="KillFlashTimeline"/>. At the hit an enemy also spawns the shared shockwave ring
     /// (<see cref="KillShockwaveView"/>, rules in <see cref="ShockwaveTimeline"/>); a projectile never does.
+    /// Both throw hit sparks (F08b, <see cref="HitSparksView"/>): more and longer ones for an enemy.
     /// A dead target cannot be killed again.
     /// Destroying an enemy is a kill for the dash; destroying a projectile is not (<see cref="CountsAsKill"/>).
     /// </summary>
@@ -74,6 +75,11 @@ namespace Dashblade.Combat
                 Debug.LogError($"The {nameof(DeathFadeConfig)} of {nameof(DashTarget)} on '{name}' has no Flash Material assigned.", this);
             }
 
+            if (fadeConfig != null && fadeConfig.SparksPrefab == null)
+            {
+                Debug.LogError($"The {nameof(DeathFadeConfig)} of {nameof(DashTarget)} on '{name}' has no Sparks Prefab assigned.", this);
+            }
+
             if (sprite != null)
             {
                 aliveColor = sprite.color;
@@ -104,6 +110,7 @@ namespace Dashblade.Combat
             ColliderBuffer.Clear();
 
             SpawnShockwave();
+            SpawnSparks();
             Killed?.Invoke(this);
             ApplyFade();
             return true;
@@ -142,6 +149,24 @@ namespace Dashblade.Combat
 
             KillShockwaveView ring = Instantiate(fadeConfig.ShockwavePrefab, transform.position, Quaternion.identity);
             ring.Play(shockwave, fadeConfig.ShockwaveColour);
+        }
+
+        /// <summary>
+        /// Spawns the config's hit sparks at this position, unless there is no config or prefab. They live on their own,
+        /// like the ring; their first direction is random.
+        /// </summary>
+        private void SpawnSparks()
+        {
+            if (fadeConfig == null || fadeConfig.SparksPrefab == null)
+            {
+                return;
+            }
+
+            SparkBurst burst = SparkBurst.ForTarget(
+                countsAsKill, fadeConfig.EnemySparkCount, fadeConfig.ShotSparkCount,
+                fadeConfig.SparkTime, fadeConfig.SparkDistance, UnityEngine.Random.Range(0f, 360f));
+            HitSparksView sparks = Instantiate(fadeConfig.SparksPrefab, transform.position, Quaternion.identity);
+            sparks.Play(burst, countsAsKill ? fadeConfig.EnemySparkLength : fadeConfig.ShotSparkLength);
         }
 
         /// <summary>Shows the flash or fade colour for the time since the kill, and removes the target when done.</summary>

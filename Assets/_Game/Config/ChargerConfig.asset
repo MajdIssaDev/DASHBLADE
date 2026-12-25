@@ -17,3 +17,4 @@ MonoBehaviour:
   lockTime: 0.4
   chargeSpeed: 15
   restTime: 1.5
+  laneFadeTime: 0.15

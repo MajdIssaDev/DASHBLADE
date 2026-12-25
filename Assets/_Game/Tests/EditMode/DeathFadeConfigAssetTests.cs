@@ -95,6 +95,23 @@ namespace Dashblade.Tests.EditMode
             Assert.That(config.ShockwavePrefab, Is.SameAs(view));
         }
 
+        [Test]
+        public void Sparks_HaveTheSpecValues()
+        {
+            DeathFadeConfig config = Load();
+            Assert.That(config.SparkTime, Is.EqualTo(0.3f), "Spark Time");
+            Assert.That(config.SparkDistance, Is.EqualTo(1.5f), "Spark Distance");
+            Assert.That(config.EnemySparkCount, Is.EqualTo(8), "Enemy Spark Count");
+            Assert.That(config.ShotSparkCount, Is.EqualTo(4), "Shot Spark Count");
+            Assert.That(config.EnemySparkLength, Is.EqualTo(0.25f), "Enemy Spark Length");
+            Assert.That(config.ShotSparkLength, Is.EqualTo(0.125f), "Shot Spark Length");
+
+            Assert.That(config.SparksPrefab != null, Is.True, "Sparks Prefab is empty.");
+            var shard = config.SparksPrefab.GetComponentInChildren<SpriteRenderer>(true);
+            Assert.That(shard.sortingOrder, Is.EqualTo(-3), "Sparks are under the warnings");
+            Assert.That(config.SparksPrefab.GetComponentsInChildren<Collider2D>(true), Is.Empty, "The sparks must only be a picture.");
+        }
+
         private static void AssertProperty(SerializedObject serialized, string name, string displayName)
         {
             SerializedProperty property = serialized.FindProperty(name);
