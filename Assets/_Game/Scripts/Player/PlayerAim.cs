@@ -5,7 +5,7 @@ namespace Dashblade.Player
 {
     /// <summary>
     /// Thin scene wrapper: turns the player to face the mouse cursor every frame.
-    /// Rotation Z = 0 means the nose points +X. The current aim is exposed through <see cref="AimDirection"/>.
+    /// Rotation Z = 0 means the mask's point faces +X. The current aim is exposed through <see cref="AimDirection"/>.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class PlayerAim : MonoBehaviour
@@ -59,7 +59,7 @@ namespace Dashblade.Player
                 return;
             }
 
-            // Recalculated every frame, so the nose keeps pointing at a still cursor while the player moves.
+            // Recalculated every frame, so the mask's point keeps pointing at a still cursor while the player moves.
             RefreshFacing();
         }
 

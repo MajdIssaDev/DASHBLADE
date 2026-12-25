@@ -151,7 +151,7 @@ namespace Dashblade.Combat
             return true;
         }
 
-        /// <summary>The circle's opacity this frame: blinking while protected (see <see cref="ProtectionBlink"/>), otherwise solid.</summary>
+        /// <summary>The body's opacity this frame: blinking while protected (see <see cref="ProtectionBlink"/>), otherwise solid.</summary>
         public float BodyAlpha(float blinkInterval)
         {
             return IsProtected ? ProtectionBlink.Alpha(ProtectionElapsed, ProtectionTime, blinkInterval) : ProtectionBlink.SolidAlpha;

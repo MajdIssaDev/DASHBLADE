@@ -3,7 +3,7 @@ using System;
 namespace Dashblade.Enemies
 {
     /// <summary>
-    /// Keeps the direction of the Charger's lane (and of the triangle's tip) as a unit vector.
+    /// Keeps the direction of the Charger's lane (and of its ram point) as a unit vector.
     /// While the lane is tracking it points from the Charger's centre to the player's centre;
     /// if the player is on top of the Charger (centres closer than the on-top distance) the last
     /// direction is kept; while the lane is locked (or no lane is shown) the direction never changes.

@@ -47,7 +47,7 @@ The hero is mostly ivory and stone, with crimson only on the scarf. Enemies are 
 ## 3. Size and scale
 
 - Pixels per unit: 128 (one number for the whole game).
-- Characters: 192 x 192 px canvas. The solid body fills the 1-unit collision circle (128 px); trim such as the scarf, prongs or feet reaches at most 28 px past it, so it stays 4 px clear of the image edge. Colliders do not change.
+- Characters: 192 x 192 px canvas. The solid body fills the 1-unit collision circle (128 px); trim such as the scarf, prongs or feet reaches at most 28 px past it, so it stays 4 px clear of the image edge. The Charger is a wedge, so it is measured by its length: 160 px (my choice, 2026-12-25). Colliders do not change.
 - Pillars: 256 x 256 px (2 x 2 units). Wall tiles: 128 x 128 px. Arena background: 4096 x 2304 px (32 x 18 units).
 - The player is 1 unit tall, which is 54 px on screen at 1080p. Every sprite must read at that size.
 - UI is made at 1920 x 1080 and scales with the screen.
@@ -187,6 +187,25 @@ Bold ink-and-cel game art for a dark ancient ruin. Thick, even ink outline in #0
 
 One single subject, centred on a square 1024 x 1024 image with a fully transparent background. The solid body fits a circle two thirds of the image width; only thin trim extends past it, and nothing touches the image edge. The outline is about 4% of the image width. No ground, frame, text, particles or other objects.
 
+### enemy_charger.png · style v1 · attach: player_idle.png (the anchor)
+
+An ancient armoured ram machine seen from straight overhead, pointing straight up. Its body is a sharp wedge of heavy crimson plates, narrow at the front and widest at the back. One ivory ram point forms the tip at the top. Two short stone-grey fins stick out at the back, one on each side. It has the same line thickness, colours and shading as the attached image, but it is a machine, not a person, with no eyes and no cyan.
+
+Bold ink-and-cel game art for a dark ancient ruin. Thick, even ink outline in #0D0F16, big simple silhouettes, flat colour in two or three tones, no gradients, no texture, no fine ornament. Use only slate #252B3B, stone #5A6480, ivory #F2E8D5, crimson #E23B4A, cyan #2DE2E6 and amber #F6C667, with darker or lighter tones of them; never orange. Seen from straight overhead and lit evenly from directly above, with lighter centres, darker rims and no cast shadows. Mood: swift, fierce, ancient. No modern technology.
+
+One single subject, centred on a square 1024 x 1024 image with a fully transparent background. The solid body fits a circle two thirds of the image width; only thin trim extends past it, and nothing touches the image edge. The outline is about 4% of the image width. No ground, frame, text, particles or other objects.
+
+### enemy_turret.png · style v1 · attach: player_idle.png (the anchor)
+
+An ancient octagonal war machine seen from straight overhead. Heavy crimson armour plates form a regular octagon on a stone-grey rim, with eight short, equal vents of solid dark ink with no cyan or light in them, one in the middle of each side. One round ivory core sits exactly in the centre. It looks the same from every side and has no barrel. It has the same line thickness, colours and shading as the attached image, but it is a machine, not a person.
+
+Bold ink-and-cel game art for a dark ancient ruin. Thick, even ink outline in #0D0F16, big simple silhouettes, flat colour in two or three tones, no gradients, no texture, no fine ornament. Use only slate #252B3B, stone #5A6480, ivory #F2E8D5, crimson #E23B4A, cyan #2DE2E6 and amber #F6C667, with darker or lighter tones of them; never orange. Seen from straight overhead and lit evenly from directly above, with lighter centres, darker rims and no cast shadows. Mood: swift, fierce, ancient. No modern technology.
+
+One single subject, centred on a square 1024 x 1024 image with a fully transparent background. The solid body fits a circle two thirds of the image width; only thin trim extends past it, and nothing touches the image edge. The outline is about 4% of the image width. No ground, frame, text, particles or other objects.
+
 ## Prompt notes
 
-- None yet. When a result drifts, one thing changes in the saved prompt, and what fixed it is written here, per tool.
+When a result drifts, one thing changes in the saved prompt, and what fixed it is written here, per tool.
+
+- **ChatGPT, `enemy_charger.png`, 2026-12-25:** candidates c1 and c2 had cyan eyes that nobody asked for; cyan is kept for the dash. Changed: "not a person." became "not a person, with no eyes and no cyan." Result: no cyan at all in c3 and c4.
+- **ChatGPT, `enemy_turret.png`, 2026-12-25:** candidates c1 and c2 had glowing cyan vents instead of dark ones. Changed: "eight short, equal, dark vents" became "eight short, equal vents of solid dark ink with no cyan or light in them". Result: no cyan at all in c3 and c4.

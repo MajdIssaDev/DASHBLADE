@@ -7,7 +7,8 @@ namespace Dashblade.Combat
     /// <summary>
     /// Marks something the dash can destroy: the F02 dummies, F04's Charger and Turret, and Turret projectiles.
     /// When killed it turns off its collision at once and raises <see cref="Killed"/>. An enemy's sprite then shows the
-    /// shared Flash Colour for Flash Time (F09); after that (at once for a projectile, which never flashes) it fades
+    /// shared Flash Colour, drawn over its whole shape by the shared Flash Material (F08a), for Flash Time (F09); after
+    /// that, with its own material back (at once for a projectile, which never flashes), it fades
     /// from its alive colour to transparent over the shared Fade Time, then the GameObject is removed. The timing
     /// rules live in <see cref="KillFlashTimeline"/>. At the hit an enemy also spawns the shared shockwave ring
     /// (<see cref="KillShockwaveView"/>, rules in <see cref="ShockwaveTimeline"/>); a projectile never does.
@@ -30,6 +31,7 @@ namespace Dashblade.Combat
         private readonly DeathFadeTimer fade = new DeathFadeTimer();
         private KillFlashTimeline timeline;
         private Color aliveColor;
+        private Material aliveMaterial;
         private int killFrame = -1;
 
         /// <summary>True from the moment this target is destroyed, through its flash and fade.</summary>
@@ -54,6 +56,8 @@ namespace Dashblade.Combat
 
         private Color FlashColour => fadeConfig != null ? fadeConfig.FlashColour : Color.white;
 
+        private Material FlashMaterial => fadeConfig != null ? fadeConfig.FlashMaterial : null;
+
         private void Reset()
         {
             TryGetComponent(out sprite);
@@ -65,10 +69,15 @@ namespace Dashblade.Combat
             {
                 Debug.LogError($"{nameof(DashTarget)} on '{name}' has no {nameof(DeathFadeConfig)} assigned.", this);
             }
+            else if (countsAsKill && fadeConfig.FlashMaterial == null)
+            {
+                Debug.LogError($"The {nameof(DeathFadeConfig)} of {nameof(DashTarget)} on '{name}' has no Flash Material assigned.", this);
+            }
 
             if (sprite != null)
             {
                 aliveColor = sprite.color;
+                aliveMaterial = sprite.sharedMaterial;
             }
         }
 
@@ -142,6 +151,7 @@ namespace Dashblade.Combat
             if (sprite != null)
             {
                 sprite.color = timeline.SpriteColour(elapsed, aliveColor, FlashColour);
+                sprite.sharedMaterial = timeline.IsFlashing(elapsed) && FlashMaterial != null ? FlashMaterial : aliveMaterial;
             }
 
             if (timeline.IsFinished(elapsed))

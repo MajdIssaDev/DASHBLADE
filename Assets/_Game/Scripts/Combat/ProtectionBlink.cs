@@ -3,7 +3,7 @@ using System;
 namespace Dashblade.Combat
 {
     /// <summary>
-    /// The protection blink: the circle alternates between half-transparent and solid every blink interval,
+    /// The protection blink: the hero's body alternates between half-transparent and solid every blink interval,
     /// starting half-transparent the moment protection starts (so the hit shows at once), and is solid again
     /// from the moment protection ends.
     /// </summary>

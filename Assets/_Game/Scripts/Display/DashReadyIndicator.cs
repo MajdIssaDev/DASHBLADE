@@ -4,17 +4,19 @@ using UnityEngine;
 namespace Dashblade.Display
 {
     /// <summary>
-    /// Placeholder dash-readiness display (until the F07 HUD): tints a sprite, the player's nose, red while the dash
-    /// is ready and grey while it is not. It only listens to <see cref="PlayerDash.ReadinessChanged"/>; the dash
-    /// knows nothing about it.
+    /// Shows dash readiness on the hero: tints the white gem on the mask's forehead cyan while the dash is ready and
+    /// stone grey while it is not. It only listens to <see cref="PlayerDash.ReadinessChanged"/>; the dash knows
+    /// nothing about it.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class DashReadyIndicator : MonoBehaviour
     {
         [SerializeField] private PlayerDash dash;
         [SerializeField] private SpriteRenderer target;
-        [SerializeField] private Color readyColor = new Color(0.85f, 0.1f, 0.1f, 1f);
-        [SerializeField] private Color notReadyColor = new Color(0.55f, 0.55f, 0.55f, 1f);
+
+        // Cyan #2DE2E6 and stone #5A6480 from Docs/ArtStyle.md.
+        [SerializeField] private Color readyColor = new Color32(0x2D, 0xE2, 0xE6, 0xFF);
+        [SerializeField] private Color notReadyColor = new Color32(0x5A, 0x64, 0x80, 0xFF);
 
         private void OnEnable()
         {

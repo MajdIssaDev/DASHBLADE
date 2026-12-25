@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Dashblade.Combat
 {
     /// <summary>
-    /// Placeholder kill shockwave (F09, until F08): a thin ring outline that a killed enemy's <see cref="DashTarget"/>
+    /// The kill shockwave (F09): a thin ring outline that a killed enemy's <see cref="DashTarget"/>
     /// spawns at the kill position. It grows and fades out on game time following a <see cref="ShockwaveTimeline"/>,
     /// independent of the enemy, then removes its own GameObject. Line thickness, material and draw order are set on
     /// the LineRenderer (like the Turret warning ring); it has no collider, so it is only a picture.

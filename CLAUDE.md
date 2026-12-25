@@ -59,7 +59,7 @@
 
   | Folder | Settings |
   |---|---|
-  | `Assets/_Game/Art/Sprites/` | Sprite (Single) · 128 PPU · Bilinear · no compression · alpha is transparency · mip maps on for characters · max size 2048 (4096 for the arena background) · Mesh Type Full Rect for tiled sprites |
+  | `Assets/_Game/Art/Sprites/` | Sprite (Single) · 128 PPU · Bilinear · no compression · alpha is transparency · mip maps on for characters, the dash gem and shots · max size 2048 (4096 for the arena background) · Mesh Type Full Rect for tiled sprites |
   | `Assets/_Game/Art/UI/` | Sprite (Single) · 128 PPU · Bilinear · no compression · alpha is transparency · no mip maps · borders for 9-slice panels and buttons |
   | `Assets/_Game/Art/Fonts/`, `Assets/_Game/Art/Shaders/` | Unity's defaults |
   | `Assets/_Game/Audio/SFX/` | mono · Decompress On Load · ADPCM |

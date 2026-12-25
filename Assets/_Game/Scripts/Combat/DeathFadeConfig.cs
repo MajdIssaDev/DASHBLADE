@@ -20,6 +20,9 @@ namespace Dashblade.Combat
         [Tooltip("Colour a destroyed enemy's sprite turns during the flash (F09).")]
         [SerializeField] private Color flashColour = Color.white;
 
+        [Tooltip("Material a destroyed enemy's sprite uses during the flash (F08a): Assets/_Game/Art/Shaders/SpriteFlash.mat. It fills the whole sprite with the Flash Colour; a tint alone cannot turn a coloured sprite white.")]
+        [SerializeField] private Material flashMaterial;
+
         [Tooltip("Seconds a destroyed enemy's shockwave ring takes to grow from Start Width to End Width and fade out, from the hit (F09). 0 = no ring. Projectiles never get a ring.")]
         [Min(0f)]
         [SerializeField] private float shockwaveTime = 0.25f;
@@ -45,6 +48,9 @@ namespace Dashblade.Combat
 
         /// <summary>Sprite colour during the flash (F09).</summary>
         public Color FlashColour => flashColour;
+
+        /// <summary>Material a destroyed enemy's sprite uses during the flash (F08a).</summary>
+        public Material FlashMaterial => flashMaterial;
 
         /// <summary>Seconds a kill's shockwave ring grows and fades out (F09).</summary>
         public float ShockwaveTime => shockwaveTime;

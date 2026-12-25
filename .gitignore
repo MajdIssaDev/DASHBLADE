@@ -155,3 +155,6 @@ crashlytics-build.properties
 # OS clutter
 .DS_Store
 Thumbs.db
+
+# Images made or resized by Tools/AssetGen (I copy the ones I keep into Assets)
+/Tools/AssetGen/output/

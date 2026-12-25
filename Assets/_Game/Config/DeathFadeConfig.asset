@@ -15,6 +15,7 @@ MonoBehaviour:
   fadeTime: 0.3
   flashTime: 0.2
   flashColour: {r: 1, g: 1, b: 1, a: 1}
+  flashMaterial: {fileID: 2100000, guid: 44c07cba05f1fb148b6636bce60dd4ac, type: 2}
   shockwaveTime: 0.25
   shockwaveStartWidth: 1
   shockwaveEndWidth: 3
