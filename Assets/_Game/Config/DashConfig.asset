@@ -17,3 +17,5 @@ MonoBehaviour:
   missCooldown: 1
   hitWidth: 1.25
   startLockout: 0.5
+  speedOverBody: 0.333
+  earlyClickTime: 0.1

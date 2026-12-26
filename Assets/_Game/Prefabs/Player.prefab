@@ -125,6 +125,7 @@ GameObject:
   - component: {fileID: 5010637433054865840}
   - component: {fileID: 7000177549953197027}
   - component: {fileID: 6533386016913160403}
+  - component: {fileID: 7464091751036537874}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -342,3 +343,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Dashblade::Dashblade.Combat.DashEffectsView
   config: {fileID: 11400000, guid: 7990d587f669c404caf7690463a39cc2, type: 2}
+--- !u!114 &7464091751036537874
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7609992109846283220}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3929b87907f5e6c44954dddd37c0fc4a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Dashblade::Dashblade.Combat.BodyDrag
+  config: {fileID: 11400000, guid: 1a091536d09775a4190c7b38b9057b1c, type: 2}

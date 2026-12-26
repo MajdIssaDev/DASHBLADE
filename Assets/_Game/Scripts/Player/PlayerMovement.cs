@@ -31,6 +31,9 @@ namespace Dashblade.Player
         /// </summary>
         public bool IsPaused { get; set; }
 
+        /// <summary>Share of the walking speed that is left, normally 1 (F12: less over a killed enemy's body).</summary>
+        public float SpeedFactor { get; set; } = 1f;
+
         private void Awake()
         {
             body = GetComponent<Rigidbody2D>();
@@ -66,10 +69,10 @@ namespace Dashblade.Player
                 return;
             }
 
-            Vector2 velocity = direction * config.MoveSpeed;
+            Vector2 velocity = direction * (config.MoveSpeed * SpeedFactor);
             if (velocity != desiredVelocity)
             {
-                // Apply on the frame the input changes, so start and stop are instant.
+                // Apply on the frame the input or the speed changes, so start and stop are instant.
                 desiredVelocity = velocity;
                 body.linearVelocity = velocity;
             }

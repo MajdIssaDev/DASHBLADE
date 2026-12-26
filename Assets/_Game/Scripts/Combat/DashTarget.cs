@@ -41,6 +41,14 @@ namespace Dashblade.Combat
         /// <summary>True if destroying this target counts as a kill for the dash (enemies); false for projectiles.</summary>
         public bool CountsAsKill => countsAsKill;
 
+        /// <summary>Centre of the body, alive or dead.</summary>
+        public Vector2 Centre => transform.position;
+
+        /// <summary>
+        /// Radius of the body as a circle, in world units, measured at the kill (F12: it slows the hero). 0 while alive.
+        /// </summary>
+        public float BodyRadius { get; private set; }
+
         /// <summary>
         /// While false, <see cref="Kill"/> does nothing: the dash passes through without destroying it (for example an
         /// enemy that has not started yet, such as one still fading in). On by default.
@@ -104,6 +112,9 @@ namespace Dashblade.Combat
             GetComponents(ColliderBuffer);
             foreach (Collider2D hitbox in ColliderBuffer)
             {
+                // Before it goes: a collider that is off has no size.
+                Vector2 halfSize = hitbox.bounds.extents;
+                BodyRadius = Mathf.Max(BodyRadius, Mathf.Min(halfSize.x, halfSize.y));
                 hitbox.enabled = false;
             }
 
