@@ -635,7 +635,7 @@ Done means (output format):
 
 ## 2026-12-25 · Session 8 · Home Assignment 04 audit, art direction and Phase 0
 
-> AI-drafted during the session (Dev Log rule in `CLAUDE.md`). I still have to check it. "How I verified it" and "Time spent" are mine to write.
+> AI-drafted during the session (Dev Log rule in `CLAUDE.md`). I reviewed this entry on 2026-12-26. "How I verified it" and "Time spent" are my own.
 
 - Goal: Start Home Assignment 04 (Generative Assets): audit the whole game read-only, choose the art direction by interview, approve a style guide and asset plan, and write the Phase 0 documents. No art or sound is made in this session's Phase 0.
 - Model: Claude Opus 5.6 in Claude Code (desktop app, Code tab) as the main session. Two web-fetch subagents read licence and terms pages (model [?]). One general-purpose subagent, launched with the `opus` model setting, did the independent review.
@@ -734,7 +734,7 @@ Done means (output format):
 
 ## 2026-12-25 · Session 9 · F08a Actors: planning and implementation
 
-> AI-drafted during the session (Dev Log rule in `CLAUDE.md`). I still have to check it. "How I verified it" and "Time spent" are mine to write.
+> AI-drafted during the session (Dev Log rule in `CLAUDE.md`). I reviewed this entry on 2026-12-26. "How I verified it" and "Time spent" are my own.
 
 - Goal: Compare the official Home Assignment 04 file with the approved plan, then plan F08a (hero, Charger, Turret, shot, dash gem, white flash) with `/plan-feature` and build it with `/implement-feature`.
 - Model: Claude Opus 5.6 in Claude Code 2.1.358 (the version the `claude` command reports; desktop app, Code tab). One Claude Opus subagent, only for the independent review.
@@ -779,7 +779,7 @@ Done means (output format):
 
 ## 2026-12-25 · Session 10 · F08b Arena: planning and implementation
 
-> AI-drafted during the session (Dev Log rule in `CLAUDE.md`). I still have to check it. "How I verified it" and "Time spent" are mine to write.
+> AI-drafted during the session (Dev Log rule in `CLAUDE.md`). I reviewed this entry on 2026-12-26. "How I verified it" and "Time spent" are my own.
 
 - Goal: Plan F08b (arena floor, walls, door, pillars, lanterns, warnings, dash and hit effects) with `/plan-feature` and build it with `/implement-feature`.
 - Model: Claude Opus 5.6 in Claude Code (desktop app, Code tab). Two Claude Opus subagents, only for the independent review and the review of its fixes.
@@ -828,7 +828,7 @@ Done means (output format):
 
 ## 2026-12-25 · Session 11 · Stuck Chargers: planning, implementation and review
 
-> AI-drafted during the session (Dev Log rule in `CLAUDE.md`). I still have to check it. "How I verified it" and "Time spent" are mine to write.
+> AI-drafted during the session (Dev Log rule in `CLAUDE.md`). I reviewed this entry on 2026-12-26. "How I verified it" and "Time spent" are my own.
 
 - Goal: Plan the fix for Chargers that get stuck at a pillar, with `/plan-feature`, build it with `/implement-feature`, and have it reviewed with `/review-feature`.
 - Model: Claude Opus 5.6 in Claude Code (desktop app, Code tab). Two Claude Opus subagents, one for each independent review.
@@ -870,7 +870,7 @@ Done means (output format):
 
 ## 2026-12-26 · Session 12 · F08c UI and credits: planning and implementation
 
-> AI-drafted during the session (Dev Log rule in `CLAUDE.md`). I still have to check it. "How I verified it" and "Time spent" are mine to write.
+> AI-drafted during the session (Dev Log rule in `CLAUDE.md`). I reviewed this entry on 2026-12-26. "How I verified it" and "Time spent" are my own.
 
 - Goal: Plan the new look of the menus, HUD and endings, the font, the app icon, the menu background and the Credits screen, with `/plan-feature`, and build it with `/implement-feature`.
 - Model: Claude Opus 5.6 in Claude Code (desktop app, Code tab). Two Claude Opus subagents did the independent reviews (the whole change, then only the fixes).
@@ -916,7 +916,7 @@ Done means (output format):
 
 ## 2026-12-26 · Session 13 · F08d Audio: planning and implementation
 
-> AI-drafted during the session (Dev Log rule in `CLAUDE.md`). I still have to check it. "How I verified it" and "Time spent" are mine to write.
+> AI-drafted during the session (Dev Log rule in `CLAUDE.md`). I reviewed this entry on 2026-12-26. "How I verified it" and "Time spent" are my own.
 
 - Goal: Plan the sound effects, the jingles and the combat music with `/plan-feature`, and build them with `/implement-feature`.
 - Model: Claude Opus 5.6 in Claude Code. Claude subagents read the terms pages of Google and Suno.
@@ -1011,3 +1011,39 @@ Done means (output format):
   - I tested the game and named no problem with the audio. For later I want stronger combat impact feedback; the AI added it to `Docs/Backlog.md` as F12, outside F08d. Still open: whether Gemini's music may be published; I decided to wait with the commit until that is settled. Nothing is committed.
   - Homework 04 audit: all 57 files in the art and audio folders have a log line, no visible placeholder is left, and the import settings of 32 images match the table. Open: the music licence, then commit, push, pull request and merge of F08d, and the final checks in `chore/hw04-finalization`. Nothing is committed.
   - I decided to keep the Gemini track. The AI read both Google pages again and recorded what they say, and that neither mentions commercial use or publishing in a game. Next: commit, push and pull request, each with my own yes, then the final Homework 04 audit after my merge.
+
+## 2026-12-26 · Session 14 · Home Assignment 04: final audit and finalization
+
+> AI-drafted during the session (Dev Log rule in `CLAUDE.md`). I still have to check it. "How I verified it" and "Time spent" are mine to write.
+
+- Goal: Check the merged game against the official Home Assignment 04 file, line by line, and close what is left.
+- Model: Claude Opus 5.6 in Claude Code.
+- Key prompts:
+  - "Merged. Proceed with the final Homework 04 audit against the official assignment."
+  - "I've done the checks"
+  - Pasted (my answers to the AI's seven questions):
+
+    > 1. I configured the Unity import settings during asset integration.
+    > 2. The assets have a consistent visual style, color palette and theme. I am satisfied with the final appearance.
+    > 3. I previously tested the entire game. Gameplay feels good and the sound effects are catchy. I suggested stronger combat impact feedback as a future improvement. I did not perform another complete run specifically for this final audit.
+    > 4. I have reviewed the DevLog for Sessions 8–13 and confirmed that the human verification and time fields are complete.
+    > 5. Gemini training settings: Unknown. I did not specifically change the privacy settings before generating the music..
+    > 6. Session 14 time spent: 30 min.
+    > 7. I accept the audit results and the documented limitations. No additional features or changes are requested. Finalize the documentation and proceed with the final commit, push and pull request.
+- What the AI produced:
+  - The audit of `main` at `19edb02` (given in chat). 57 files in the art and audio folders and 57 log lines; the six prompts are word for word in the asset log; the six originals are identical to the chosen candidates and were never changed; 32 images match the import table and the 18 sounds match theirs in the tests; no visible placeholder; no branch or commit missing on GitHub.
+  - A sheet with the generated images next to the anchor and the code-made art (not in the repository).
+  - `Docs/Backlog.md`: F08a to F08d marked as completed.
+- Accepted: the audit results and the documented limitations.
+- Changed (and why): nothing ("No additional features or changes are requested.")
+- Rejected (and why): nothing.
+- How I verified it: I configured the Unity import settings during asset integration. The assets have a consistent visual style, color palette and theme. I am satisfied with the final appearance. I previously tested the entire game. I did not perform another complete run specifically for this final audit. I have reviewed the DevLog for Sessions 8–13 and confirmed that the human verification and time fields are complete.
+- Time spent: 30 min
+- Status (updated by the AI at each milestone):
+  - From Session 13, after its last entry: commit `d9f8f8f` ("Yes, commit"); I approved its push ("Yes, push") and pull request #11 ("Yes, open PR"). I merged pull request #11 on GitHub at 2026-12-26T15:52:58Z (merge commit `19edb02`). F08d is complete.
+  - `main` is identical to the tested commit `d9f8f8f`, so its result still counts: "Verification PASSED: compile clean, 773/773 Edit Mode tests passed (30.1 s)." The same goes for the AI's last full run in Play Mode.
+  - Documented, but not confirmed: whether Google's terms let me publish the Gemini track in a game (`Docs/AssetLog.md`). I decided to keep the track.
+  - Branch `chore/hw04-finalization` created from `main`. Only documents changed, so no tests were run again.
+  - The import settings I configured are those of the images and the 17 sounds; the AI set those of `music_combat.ogg` at my request (Session 13).
+  - Gemini's training setting is unknown: I did not change it before making the music.
+  - I approved the commit, the push and the pull request of this branch in one message ("proceed with the final commit, push and pull request"). I merge it myself on GitHub.
