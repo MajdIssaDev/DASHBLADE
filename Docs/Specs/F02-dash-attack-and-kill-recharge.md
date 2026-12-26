@@ -1,5 +1,7 @@
 # Spec: F02 Dash attack and kill recharge
 
+> **Changed by F12 (2026-12-26, spec: `Docs/Specs/F12-combat-impact.md`):** the dash is slower while the hero overlaps an enemy this dash killed, so a dash with a kill takes longer (0.27 s through one dummy); where it ends stays the same. A click in the last 0.1 s of a dash with a kill is remembered and starts the next dash. A dash without a kill is exactly as written here.
+
 ## Goal
 
 The HLD's target experience is to "feel fast, precise and powerful while chaining kills", and its core loop ends in dash → chain: "a kill readies the next dash; a miss requires dodging until it recharges". F02 is that mechanic. A left-click throws the player 5 units along the facing in 0.15 seconds, destroying every enemy the body sweeps through. A kill makes the next dash ready the moment the current one ends, so kills can be chained; a miss costs 1 second on foot. The dash works out its whole path at the click, so it can never skip an enemy or a wall however fast it moves. This is the riskiest Must in the backlog and it is proven here on four placeholder dummies and the arena walls before any real enemy exists.

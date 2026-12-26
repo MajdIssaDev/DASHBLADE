@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Dashblade::Dashblade.Player.PlayerConfig
   moveSpeed: 6
   aimDeadZone: 0.5
+  speedOverBody: 0.667

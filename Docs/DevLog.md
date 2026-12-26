@@ -1047,3 +1047,37 @@ Done means (output format):
   - The import settings I configured are those of the images and the 17 sounds; the AI set those of `music_combat.ogg` at my request (Session 13).
   - Gemini's training setting is unknown: I did not change it before making the music.
   - I approved the commit, the push and the pull request of this branch in one message ("proceed with the final commit, push and pull request"). I merge it myself on GitHub.
+
+## 2026-12-26 · Session 15 · F12 Combat impact feedback: planning, implementation and review
+
+> AI-drafted during the session (Dev Log rule in `CLAUDE.md`). I still have to check it. "How I verified it" and "Time spent" are mine to write.
+
+- Goal: Plan stronger impact feedback for a dash that kills an enemy, with `/plan-feature`, then build it with `/implement-feature`.
+- Model: Claude Opus 5.6 in Claude Code. An Opus subagent at high effort wrote the code and tests of Tasks 1 to 4; the main session reviewed its diff and ran the Play Mode checks.
+- Key prompts:
+  - "merged"
+  - `/plan-feature F12`
+  - Interview answers: my own words for the kind of impact: "simple shakescreen and "sluggish" walk/dash over the body"; then the options "A third of the speed (Recommended)", "Two thirds of the speed (Recommended)", "Medium: 0.2 units, 0.15 s (Recommended)" and "Remember the last 0.1 s (Recommended)"
+  - "Approved" (the plan)
+  - `/implement-feature F12`
+  - `/review-feature F12`
+  - "Fix all five / R1, R2, R5, R6 and R8, tests first; the other nits stay as they are"
+  - "I tested it in Play Mode, keep the current values"
+- What the AI produced:
+  - The spec `Docs/Specs/F12-combat-impact.md` (14 criteria) and the plan `Docs/Plans/F12-combat-impact.md` (5 tasks, six proposals of its own).
+  - The drag during the dash, the slower walk over a killed enemy, early clicks and the screen shake, with 32 new Edit Mode tests (each task's tests red first, then green).
+  - `ShakeConfig.asset`, new values in `DashConfig.asset` and `PlayerConfig.asset`, `BodyDrag` on the `Player` prefab and `CameraShake` on the Main Camera in `Arena`.
+  - Notes in the F02 and F07 specs that point to F12.
+- Accepted: the recommended option in four of the five interview questions, and the plan with the AI's six proposals.
+- Changed (and why): TODO (mine to write)
+- Rejected (and why): the AI's recommended hitstop; I chose a screen shake and a sluggish dash and walk instead. My reason: TODO (mine to write)
+- How I verified it: "I tested it in Play Mode, keep the current values" (my words in chat, 2026-12-26). More detail: TODO (mine to write)
+- Time spent: TODO (mine to write)
+- Status (updated by the AI at each milestone):
+  - From Session 14, after its last entry: commit `3c22cf7`, pushed, pull request #12 opened. I merged it on GitHub at 2026-12-26T16:06:28Z (merge commit `7439882`). Homework 04 is complete.
+  - Branch `feature/F12-combat-impact` created from `main` at `7439882`. Spec and plan written; the plan is a Draft and waits for my approval. No code, test, scene or asset changed. Tests NOT RUN: no Unity file changed. Nothing is committed.
+  - I approved the plan ("Approved"). Implementation starts when I run `/implement-feature F12`. Nothing is committed.
+  - F12 implemented (all 5 tasks). "Verification PASSED: compile clean, 805/805 Edit Mode tests passed (31.7 s)." AI checks in Play Mode passed in `Test_DashAndHearts` and in `Arena` (a run to victory, Retry, defeat, Menu; no Console errors); the numbers are in the plan's verification log. Not measured: criterion 2 (Duration = 2) and criterion 6 with Fade Time = 2. Not reviewed yet, and I have not tested the feel yet. Nothing is committed.
+  - F12 reviewed by a fresh Opus subagent; the main session checked every finding. No blockers, 2 open should-fix findings (the first swing of the picture goes against the dash; one missing test) and 9 nits, listed in the plan. The main session ran the missing Play Mode checks (criteria 2, 5, 6 and 12, a shot only, a dash that ends inside a body); all passed. No code changed. Nothing is committed.
+  - I chose five findings and the AI fixed them: the picture now jolts with the dash, one more test, a comment, a tooltip, and shake values that can be tuned while playing. "Verification PASSED: compile clean, 807/807 Edit Mode tests passed (45.1 s)." The AI's Play Mode checks passed again, and the reviewer confirmed the five fixes. Final files: "Verification PASSED: compile clean, 807/807 Edit Mode tests passed (46.2 s)." Next: my own Play Mode test. Nothing is committed.
+  - I tested F12 in Play Mode and keep the current values. Nothing is committed yet.

@@ -1,6 +1,8 @@
 # Spec: F07 Basic HUD and Windows build
 
 > **Changed by F08c (2026-12-26, spec: `Docs/Specs/F08c-ui-credits.md`):** hearts are 40 px images instead of 34 px squares, three diamonds next to the wave text show the wave, the dash bar is 240 x 24 px in a frame, and each group stands on a small plate. What the HUD shows and when stays as written here.
+>
+> **Changed by F12 (2026-12-26, spec: `Docs/Specs/F12-combat-impact.md`):** a dash with a kill takes longer than 0.15 s, so the dash bar is empty for that long. The rule is the same: empty during the dash, full when it ends.
 
 ## Goal
 
