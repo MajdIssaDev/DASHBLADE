@@ -32,11 +32,16 @@ namespace Dashblade.Enemies
         [Min(0f)]
         [SerializeField] private float laneFadeTime = 0.15f;
 
+        [Tooltip("Shortest charge, in units, a stuck Charger takes to get around a wall or pillar (Docs/Specs/fix-stuck-chargers.md).")]
+        [Min(0.01f)]
+        [SerializeField] private float wayOutMinLength = 1f;
+
         public float LaneFadeTime => laneFadeTime;
         public float FirstAttackDelay => firstAttackDelay;
         public float WarningTime => warningTime;
         public float LockTime => Mathf.Min(lockTime, warningTime);
         public float ChargeSpeed => chargeSpeed;
         public float RestTime => restTime;
+        public float WayOutMinLength => wayOutMinLength;
     }
 }

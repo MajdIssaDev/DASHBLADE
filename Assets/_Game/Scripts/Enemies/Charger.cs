@@ -7,8 +7,9 @@ namespace Dashblade.Enemies
 {
     /// <summary>
     /// Thin scene wrapper for the Charger (F04). The attack cycle lives in <see cref="ChargerAttackCycle"/> and the
-    /// lane's direction in <see cref="ChargerLaneAim"/>; this component reads the player, casts the lane to the wall,
-    /// moves the charge, hurts the player on contact while charging, and draws the lane.
+    /// lane's direction in <see cref="ChargerLaneAim"/>; <see cref="ChargerWayOut"/> picks it when a wall or pillar
+    /// leaves no room towards the player. This component reads the player, casts the lane to the wall, moves the
+    /// charge, hurts the player on contact while charging, and draws the lane.
     /// </summary>
     /// <remarks>
     /// <para>
@@ -50,6 +51,8 @@ namespace Dashblade.Enemies
         [SerializeField] private ChargerLaneView lane;
 
         private readonly List<RaycastHit2D> castHits = new List<RaycastHit2D>();
+        private readonly List<Vector2> wayOutSpots = new List<Vector2>();
+        private Func<Vector2, Vector2, float> laneLength;
 
         private EnemyBody enemy;
         private DashTarget dashTarget;
@@ -79,6 +82,7 @@ namespace Dashblade.Enemies
         {
             enemy = GetComponent<EnemyBody>();
             dashTarget = GetComponent<DashTarget>();
+            laneLength = LaneLength;
 
             if (config == null || tip == null || lane == null)
             {
@@ -200,8 +204,11 @@ namespace Dashblade.Enemies
             switch (phase)
             {
                 case ChargerPhase.Warning:
-                    // A new strip always starts pointing at the player (unless the player is on top of the Charger).
+                    // A new strip always starts pointing at the player (unless the player is on top of the Charger),
+                    // or, if the Charger is stuck, along its way out.
+                    aim.Release();
                     TrackPlayer();
+                    TakeWayOutIfStuck();
                     break;
 
                 case ChargerPhase.Charging:
@@ -230,6 +237,27 @@ namespace Dashblade.Enemies
             ShowTip();
         }
 
+        /// <summary>
+        /// Against a wall or pillar, the Charger may have no room towards the player. Then this whole warning and its
+        /// charge go another way, picked once by <see cref="ChargerWayOut"/>.
+        /// </summary>
+        private void TakeWayOutIfStuck()
+        {
+            Vector2 centre = enemy.Centre;
+            Vector2 playerCentre = target.Centre;
+            float reach = enemy.Radius + target.BodyRadius;
+            if (!ChargerWayOut.IsStuck(LaneLength(centre, LaneDirection), (playerCentre - centre).magnitude, reach))
+            {
+                return;
+            }
+
+            if (ChargerWayOut.TryPick(centre, playerCentre, reach, config.WayOutMinLength, laneLength, out Vector2 wayOut, wayOutSpots))
+            {
+                aim.Hold(wayOut.x, wayOut.y);
+                ShowTip();
+            }
+        }
+
         private void BeginCharge()
         {
             chargeStart = enemy.Centre;
@@ -242,8 +270,8 @@ namespace Dashblade.Enemies
 
             if (chargeLength <= 0f)
             {
-                // Already against the wall it points at: the rest begins at once (this runs inside Tick, so the
-                // leftover of this step goes to the rest).
+                // Already against the wall it points at (the player moved behind it during the warning, or there was no
+                // way out): the rest begins at once (this runs inside Tick, so the leftover of this step goes to the rest).
                 cycle.ReportChargeEnded();
             }
         }

@@ -825,3 +825,45 @@ Done means (output format):
   - I chose "Fix the six": findings 1, 2, 3, 4, 7 and 8; 5 and 6 stay as they are. The AI fixed them, tests first (14 of 16 new test cases were red before the code). A second subagent reviewed only the changed parts: all six resolved, 2 nits about tests, one fixed and one open. "Verification PASSED: compile clean, 603/603 Edit Mode tests passed (14.8 s)." Verdict: Ready for human verification. Next: my own Play Mode check. Nothing is committed.
   - I tested F08b in Play Mode. My words: "works great. except when they are stuck at a pillar/wall, they dont know how to get unstuck". The stuck Chargers become their own item. Nothing is committed.
   - I approved the commit of F08b ("Yes, as the next item"). The stuck Chargers get their own short spec after the merge. Push and pull request each still need my yes.
+
+## 2026-12-25 · Session 11 · Stuck Chargers: planning, implementation and review
+
+> AI-drafted during the session (Dev Log rule in `CLAUDE.md`). I still have to check it. "How I verified it" and "Time spent" are mine to write.
+
+- Goal: Plan the fix for Chargers that get stuck at a pillar, with `/plan-feature`, build it with `/implement-feature`, and have it reviewed with `/review-feature`.
+- Model: Claude Opus 5.6 in Claude Code (desktop app, Code tab). Two Claude Opus subagents, one for each independent review.
+- Key prompts:
+  - `/plan-feature fix-stuck-chargers`
+  - My interview answers (options I picked): "Only when stuck (Recommended)"; "Full charge to a wall (Recommended)"; "The shortest charge (Recommended)"; "Stay still the whole second (Recommended)".
+  - "Approved / I mark the plan approved with your words; no code until you run ／implement-feature"
+  - `/implement-feature fix-stuck-chargers`
+  - "Reloaded the scene. Continue with the baseline verification and implementation."
+  - "Unity has been restarted and is responsive. Run the baseline verification and continue implementation."
+  - `/review-feature fix-stuck-chargers`
+  - "Fix all seven / Tests first; criterion 5 becomes "usually within 8 charges, at most 15""
+  - "Fix the three nits / I correct two wordings, add one test and rerun all tests; no commit"
+  - "Update the plan and DevLog, then proceed with the commit, push and pull request approval workflow." (with my test results, quoted under "How I verified it")
+- What the AI produced:
+  - The cause, from the code: a Charger always aims straight at the hero, so against a pillar its charge has no room and ends at once.
+  - Measurements, with scripts outside the project: how often Chargers get stuck in the three layouts, which ways out exist, and what to do when none gives a clear path. It also corrected its own earlier claim that outer walls cause it too: about 1,400 tries at the real top wall never got stuck.
+  - `Docs/Specs/fix-stuck-chargers.md` and `Docs/Plans/fix-stuck-chargers.md`.
+  - The code, tests first: `ChargerWayOut.cs` (picks the direction), a direction that `ChargerLaneAim.cs` can hold, `Way Out Min Length` in the config, and the change in `Charger.cs`. 13 new test cases.
+  - Short notes in the F04 and F05 specs and the Backlog.
+  - Review 1 in the plan: 1 blocker, 5 should-fix, 1 nit. Its main point: the AI's own rule for "no clear path" can send a Charger back and forth forever, and the AI's test missed it because it never put the hero against a pillar.
+  - The fixes, tests first: a Charger remembers the spots its ways out used, and less than 0.1 units of room counts as stuck. 13 more test cases, the skipped frame-time comparison, and corrected texts in the specs.
+  - Review 2 of these fixes: no blocker. One finding (more than 15 charges in rare spots) was not confirmed with the real physics; three nits were fixed with two corrected wordings and one more test.
+- Accepted: the recommended option in all four interview questions, and the AI's four proposals in the plan.
+- Changed (and why): one start position in a new test, from 10.49 to 10.51 ("Change 10.49 to 10.51 (Recommended)"). The AI had written a point just inside the pillar. Criterion 5, from "within 8 charges" to "usually within 8 charges, at most 15", because the review showed that 8 cannot be kept everywhere.
+- Rejected (and why): nothing yet.
+- How I verified it: I manually tested Chargers around pillars, their movement and attack warnings, dash interactions, and normal gameplay through victory and defeat. The stuck Charger issue is resolved, and I observed no new errors or unintended behaviour.
+- Time spent: TODO (mine to write; my message still had "[actual time]" here)
+- Status (updated by the AI at each milestone):
+  - From Session 10, after its last commit: commit `2628daf`; I approved its push ("Yes, push") and pull request #8 ("Yes, open PR"). I merged pull request #8 on GitHub at 2026-12-25T21:22:26Z (merge commit `10603b0`). F08b is complete.
+  - Branch `fix/stuck-chargers` created from `main` at `10603b0`. Spec and plan written; the plan is a Draft and waits for my approval. No code, test, scene or asset changed. Tests NOT RUN: no Unity file changed. Nothing is committed.
+  - I approved the plan, including the AI's four proposals ("Approved"). Its status is now Approved. Implementation starts when I run `/implement-feature fix-stuck-chargers`. Nothing is committed.
+  - Before the build, Unity waited in a dialog because the branch switch had rewritten the open scene file. I restarted Unity. Base check: "Verification PASSED: compile clean, 603/603 Edit Mode tests passed (18.2 s)."
+  - The fix is implemented: "Verification PASSED: compile clean, 616/616 Edit Mode tests passed (19.4 s)." The AI's Play Mode check matched the spec's three examples, without Console errors. Next: `/review-feature fix-stuck-chargers`, then my own Play Mode check with one full win. Nothing is committed.
+  - Review 1: "Changes needed". The tests pass (616/616), but criterion 5 fails in some spots. I still have to choose what gets fixed. Nothing is committed.
+  - I chose all seven. "Verification PASSED: compile clean, 629/629 Edit Mode tests passed (29.4 s)." Measured by the AI with the real pillars: 0 of 9,000 random starts are never reached (before: 34 of 4,500 with the hero against a pillar). Review 2: "Ready for human verification". Next: my Play Mode check with one full win. Nothing is committed.
+  - The three nits are fixed: "Verification PASSED: compile clean, 630/630 Edit Mode tests passed (29.7 s)." My Play Mode check is still next. Nothing is committed.
+  - I tested the fix in Play Mode and it is resolved (2026-12-26). My words are in the plan. Next: my separate approvals for the commit, the push and the pull request.
