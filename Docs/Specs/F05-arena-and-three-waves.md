@@ -8,6 +8,8 @@ This feature changes two things written in the HLD and backlog, by the student's
 
 **Later change (2026-12-14, `Docs/Specs/fix-run-length-tuning.md`).** Each wave now arrives in groups: group 1 has this spec's size and kinds, each later group of the wave has 1 or 2 more enemies at random, and every group appears at random safe positions instead of the wave positions below. Criteria 7, 9, 10 and 11 apply when a wave's last group is cleared. See that spec for the details and the measured run length.
 
+**Later change (2026-12-26, `Docs/Specs/fix-stuck-chargers.md`).** After a Charger has stopped at a pillar (criterion 13) and has no room towards the player, its next charge goes around the pillar. It then reaches a player who stands still behind a pillar, usually within 8 charges (15 at most in 9,000 measured starts).
+
 ## Acceptance criteria
 
 Everything from F01–F04 still holds, except that `Arena.unity` is now bigger: the inside is 32 × 18, centred on (0, 0) (x from −16 to 16, y from −9 to 9), with walls 1 unit thick (footprint 34 × 20). The door marker is at (−16.5, 0) and the player starts at (−14.5, 0). "Run" is the run component in the Arena scene, which shows Current Wave, Enemies Left, Run State and Layout in the Inspector. Pillars are dark-grey 2 × 2 solid squares. Positions for waves and layouts are in the tables under Examples.

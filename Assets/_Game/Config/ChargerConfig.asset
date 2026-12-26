@@ -18,3 +18,4 @@ MonoBehaviour:
   chargeSpeed: 15
   restTime: 1.5
   laneFadeTime: 0.15
+  wayOutMinLength: 1

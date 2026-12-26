@@ -75,6 +75,36 @@ namespace Dashblade.Tests.EditMode
         }
 
         [Test]
+        public void Held_KeepsItsDirection_WhileTheHeroWalks()
+        {
+            var aim = new ChargerLaneAim(1f, 0f);
+            aim.Update(0f, 0f, -10f, 0f, isTracking: true);
+
+            aim.Hold(0f, 2f);
+            Assert.That(aim.AngleDegrees, Is.EqualTo(90f).Within(AngleTolerance));
+            aim.Update(0f, 0f, -10f, 5f, isTracking: true);
+            aim.Update(0f, 0f, 10f, 5f, isTracking: true);
+
+            Assert.That(aim.AngleDegrees, Is.EqualTo(90f).Within(AngleTolerance));
+            Assert.That(aim.DirectionY, Is.EqualTo(1f).Within(Tolerance), "Unit vector");
+        }
+
+        [Test]
+        public void Released_FollowsTheHeroAgain()
+        {
+            var aim = new ChargerLaneAim(1f, 0f);
+            aim.Hold(0f, 1f);
+            aim.Update(0f, 0f, 10f, 0f, isTracking: true);
+            Assert.That(aim.AngleDegrees, Is.EqualTo(90f).Within(AngleTolerance), "Held");
+
+            aim.Release();
+            Assert.That(aim.AngleDegrees, Is.EqualTo(90f).Within(AngleTolerance), "Releasing alone does not turn it");
+            aim.Update(0f, 0f, 10f, 0f, isTracking: true);
+
+            Assert.That(aim.AngleDegrees, Is.EqualTo(0f).Within(AngleTolerance));
+        }
+
+        [Test]
         public void PlayerOnTop_KeepsLastDirection_UntilOffTop()
         {
             var aim = new ChargerLaneAim(1f, 0f);

@@ -4,6 +4,8 @@
 
 The HLD's target experience says "readable attacks should make mistakes understandable and retries inviting", and its core loop starts with Read. F04 gives the player something to read: two ancient machines whose every attack is announced in orange, with shape and motion, before it can hurt. The Charger draws a lane that fills up, then runs it; the Turret draws a ring that closes, then fires a visible shot. Each dies to one dash (F02), each hit costs one heart (F03), and each has a clear resting moment that invites the dash, which is what makes chaining kills feel earned.
 
+**Later change (2026-12-26, `Docs/Specs/fix-stuck-chargers.md`).** A Charger that touches a wall or pillar and has less than 0.1 units of room along its lane charges another way instead, and that lane does not turn. This is decided when its warning starts. It replaces the edge case "Charge that cannot move" for that Charger (the old rule still applies if the player steps behind a pillar during a normal warning, or if there is no other way) and, for that one charge, the first 0.6 seconds of criterion 2 and the edge case "Player on top of the Charger when a warning starts".
+
 ## Acceptance criteria
 
 Everything from F01–F03 still holds (coordinates, tolerance of 0.05 units and 5 degrees, nose red = dash ready, "Hearts" = Current Hearts in the Inspector). `Arena.unity` holds the walls, door, player, one Charger (red triangle, 1 unit wide) at (6, 3) and one Turret (red hexagon, 1 unit wide) at (6, −3). To test one enemy alone, untick the other in the Hierarchy before entering Play Mode. Times are measured from the moment Play Mode starts unless stated.
