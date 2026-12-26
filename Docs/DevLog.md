@@ -913,3 +913,101 @@ Done means (output format):
   - I had all should-fix findings and nits fixed: "Verification FAILED: 3 of 694 Edit Mode tests fail.", only the three that wait for the background. I confirmed that the font comes from Google Fonts. Nothing is committed.
   - I imported the background. The AI checked my files and settings, connected the image and ran everything again: "Verification PASSED: compile clean, 694/694 Edit Mode tests passed (27.5 s)." Its walk through the game in Play Mode gave no Console errors. The second review found everything fixed and one wording nit in the spec, which is corrected. Verdict: "Ready for human verification". Next: my own Play Mode check. Nothing is committed.
   - I finished my own check and gave the open fields for Sessions 10, 11 and 12 (my message of 2026-12-26). The AI put my words and times into the Dev Log, the plans of F08b and F08c, and the descriptions of the merged pull requests #8 and #9. Next: my yes for the commit. Nothing is committed.
+
+## 2026-12-26 · Session 13 · F08d Audio: planning and implementation
+
+> AI-drafted during the session (Dev Log rule in `CLAUDE.md`). I still have to check it. "How I verified it" and "Time spent" are mine to write.
+
+- Goal: Plan the sound effects, the jingles and the combat music with `/plan-feature`, and build them with `/implement-feature`.
+- Model: Claude Opus 5.6 in Claude Code. Claude subagents read the terms pages of Google and Suno.
+- Key prompts:
+  - `/plan-feature F08d`
+  - Interview answers (options I picked): "Suno Pro (Recommended)"; "Softer, then fades out (Recommended)"; "Warnings and getting hurt (Recommended)"; "8% on actions only (Recommended)"; "Slightly left and right (Recommended)"
+  - "merged"
+  - "Approved" (the plan, including the AI's eight proposals)
+  - `/implement-feature F08d`
+  - "Accept all 17" (the sounds)
+  - "Sounds ready. All 17 sound effects are imported and configured. Verify them and continue integration while I prepare the music."
+  - "i will be using gemini to make music. give me the exact promotes to generate them"
+  - "Accept the track" (the first Gemini track, as a loop)
+  - "gemini pro student / i did paste the exact prompt you sent me"
+  - Pasted:
+
+    > Automate the remaining music import instead of asking me to do it manually.
+    >
+    > * Copy music_combat.ogg from Tools/AssetGen/output/for_unity_Music/ into Assets/_Game/Audio/Music/.
+    > * Configure its AudioImporter through the Unity CLI or Unity Editor API:
+    >    * Load Type: Streaming
+    >    * Compression Format: Vorbis
+    >    * Force To Mono: Off
+    > * Verify the imported file and settings.
+    > * Connect the music, complete implementation and run the tests.
+    > * Update the AssetLog, plan and DevLog, accurately recording which steps were automated.
+    > * Do not modify Unity serialized files directly or bypass existing hooks.
+    > * Do not commit or push without my approval.
+    >
+    > If the assignment explicitly requires me to perform the import manually, tell me before proceeding.
+  - `/review-feature F08d`
+  - "Fix all seven" (findings 1, 2 and 5 to 9, including the DSP Buffer Size setting)
+  - Pasted:
+
+    > I manually tested the entire game. Overall, it feels good, the sound effects are catchy, and gameplay is enjoyable.
+    >
+    > One improvement I would like in the future is stronger combat impact feedback. When the player dashes through an enemy, the attack should feel like it actually makes contact rather than passing through without resistance.
+    >
+    > Consider a very brief hitstop, momentary slowdown or subtle impact recoil. It should make hits and kills feel satisfying without disrupting the dash mechanics, responsiveness or gameplay balance.
+    >
+    > Record this as a future combat polish task in the Backlog. Keep it outside F08d's scope for now.
+    >
+    > Update the human verification section, plan and DevLog with my feedback.
+  - Pasted:
+
+    > I switched from Suno to Gemini because I already have Google AI Pro through my student subscription and wanted to avoid paying for another subscription.
+    >
+    > Time spent on Session 13: 2 hours.
+    >
+    > Keep F12 in the Backlog for future development.
+    >
+    > Wait before committing F08d until we resolve the music licensing question. Prepare a final Homework 04 compliance audit in the meantime, identifying any remaining submission requirements.
+  - Pasted:
+
+    > We will retain the original Gemini-generated music for Homework 04.
+    >
+    > Document its origin as Gemini, Google AI Pro Student subscription, and reference the applicable official terms:
+    >
+    > https://policies.google.com/terms
+    >
+    > https://support.google.com/gemini/answer/16901237
+    >
+    > Google does not claim ownership of original generated content and Gemini supports downloading and sharing generated music. Record this accurately without claiming a CC0 licence or guaranteed unrestricted commercial rights.
+    >
+    > Proceed with the existing commit, push and PR approval workflow, then perform the final Homework 04 compliance audit.
+- What the AI produced:
+  - A check of the music rights. Google's pages neither allow nor forbid publishing a Gemini track in a game, so Gemini is out. Suno's terms give paid plans commercial rights to downloaded songs; they do not mention games or public repositories.
+  - The spec `Docs/Specs/F08d-audio.md` (17 sounds, 16 criteria) and the plan `Docs/Plans/F08d-audio.md` (6 tasks).
+  - The prompt for the music, in `Docs/ArtStyle.md`.
+  - `Tools/AssetGen/audio.py`, which makes and measures the 15 sound effects and 2 jingles, and two files to listen to.
+  - The code, tests first: `Scripts/Audio/` and `ButtonSound.cs`; the arena run, Charger, Turret and shot got events for the sounds to listen to.
+  - Two config assets, and the sounds, the music and the new Credits lines connected in both scenes.
+  - The 17 sounds connected in `SoundConfig` and logged in `Docs/AssetLog.md`, and commands in `audio.py` that measure a song and turn it into a loop.
+  - A compliance audit of the whole project against the official Home Assignment 04 file and Lesson 10 (given in chat, no file).
+  - Mistakes the AI made and fixed: the low hits were almost silent on small speakers, and its levelling squashed every sound twelve times over.
+- Accepted: the recommended option in all five interview questions, and the AI's eight proposals in the plan; all 17 sounds as the AI made them; the first Gemini track.
+- Changed (and why): the music comes from Gemini instead of Suno; I already have Google AI Pro through my student subscription and wanted to avoid paying for another subscription.
+- Rejected (and why): first music from Gemini, because its publishing rights stay unclear; later Suno, when I decided to use Gemini after all.
+- How I verified it: I manually tested the entire game. Overall, it feels good, the sound effects are catchy, and gameplay is enjoyable.
+- Time spent: 2 hours
+- Status (updated by the AI at each milestone):
+  - From Session 12, after its last entry: commit `e2fe550` ("Yes, commit"); I approved its push ("Yes, push") and pull request #10 ("Yes, open PR"). I merged pull request #10 on GitHub at 2026-12-26T11:48:40Z (merge commit `6e52b17`). F08c is complete.
+  - Branch `feature/F08d-audio` created from `main` at `6e52b17`. Spec and plan written; the plan is a Draft and waits for my approval. No code, test, scene or asset changed. Tests NOT RUN: no Unity file changed. Nothing is committed.
+  - I approved the plan ("Approved"). Implementation starts when I run `/implement-feature F08d`. Nothing is committed.
+  - I ran `/implement-feature F08d`. Base check: "Verification PASSED: compile clean, 694/694 Edit Mode tests passed (27.3 s)." With the code: "Verification PASSED: compile clean, 725/725 Edit Mode tests passed (39.8 s)." Configs and scenes are connected: "Verification FAILED: 36 of 772 Edit Mode tests fail." All 36 are listed as intentionally red and wait for my audio files. Next: I judge the sounds, make the music and import the files. Nothing is committed.
+  - I imported the 17 sounds. AI check: files and import settings are right, and all 17 play in Play Mode at the right moment, side, volume and pitch. "Verification FAILED: 2 of 772 Edit Mode tests fail." Both are listed as intentionally red and wait for the music. Next: I make the music. Nothing is committed.
+  - I switched the music to Gemini. The AI rewrote and saved the prompt. No Unity file changed, so the tests were not run again.
+  - I gave the AI the first Gemini track ("here the file."). It measured the track, saved the untouched original as `ArtSource/candidates/music_combat_c1.mp3` and made a loop of 121.6 s. I accepted it ("Accept the track"). Next: I copy the loop into Unity.
+  - I asked the AI to do that import instead. It checked the official assignment first (importing by hand is allowed, not required), then copied the loop, set Streaming, Vorbis and Force To Mono off with the Editor's API, read the settings back and connected the track. I had imported the 17 sounds by hand. "Verification PASSED: compile clean, 772/772 Edit Mode tests passed (30.6 s)." AI check in Play Mode: start, repeat, pause, both endings, Retry and Menu behave as in the spec, with no Console errors. The plan is `Implemented`. Still open: whether Gemini's terms allow publishing the track, the review and my own check. Nothing is committed.
+  - I ran `/review-feature F08d`. A fresh Claude Opus reviewer read the change; the main session checked every finding. Verdict: "Changes needed", 0 blockers, 3 should-fix, 7 nits (list in the plan). Main point: the audio buffer probably delays sounds slightly more than the 0.05 s of the spec. I choose what gets fixed. Nothing is committed.
+  - I had findings 1, 2 and 5 to 9 fixed ("Fix all seven"). "Verification PASSED: compile clean, 773/773 Edit Mode tests passed (30.1 s)." The reviewer checked the changed parts: all fixed. Verdict: "Ready for human verification"; the plan is `Reviewed`. Next: my own Play Mode check, and the open question whether Gemini's music may be published. Nothing is committed.
+  - I tested the game and named no problem with the audio. For later I want stronger combat impact feedback; the AI added it to `Docs/Backlog.md` as F12, outside F08d. Still open: whether Gemini's music may be published; I decided to wait with the commit until that is settled. Nothing is committed.
+  - Homework 04 audit: all 57 files in the art and audio folders have a log line, no visible placeholder is left, and the import settings of 32 images match the table. Open: the music licence, then commit, push, pull request and merge of F08d, and the final checks in `chore/hw04-finalization`. Nothing is committed.
+  - I decided to keep the Gemini track. The AI read both Google pages again and recorded what they say, and that neither mentions commercial use or publishing in a game. Next: commit, push and pull request, each with my own yes, then the final Homework 04 audit after my merge.

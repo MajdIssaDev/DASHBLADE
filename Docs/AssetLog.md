@@ -43,20 +43,37 @@
 | `Assets/_Game/Art/Fonts/ChakraPetch-Bold.ttf` | The Chakra Petch Project Authors | Google Fonts (https://fonts.google.com/specimen/Chakra+Petch), downloaded by me | SIL Open Font License 1.1, "Copyright 2018 The Chakra Petch Project Authors"; the licence is `OFL.txt` in the same folder | n/a | 2026-12-26 |
 | `Assets/_Game/Art/Fonts/ChakraPetch-Medium.ttf` | The Chakra Petch Project Authors | Google Fonts (https://fonts.google.com/specimen/Chakra+Petch), downloaded by me | SIL Open Font License 1.1, "Copyright 2018 The Chakra Petch Project Authors"; the licence is `OFL.txt` in the same folder | n/a | 2026-12-26 |
 | `Assets/_Game/Art/Fonts/OFL.txt` | n/a | Licence text that came with the font | n/a | n/a | 2026-12-26 |
+| `Assets/_Game/Audio/SFX/sfx_dash.wav` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/audio.py make`, style v1. Swish of a dash; made from tones, noise and plucked strings, no recordings | Own project file | n/a | 2026-12-26 |
+| `Assets/_Game/Audio/SFX/sfx_enemy_destroyed.wav` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/audio.py make`, style v1. An enemy breaks; made from tones, noise and plucked strings, no recordings | Own project file | n/a | 2026-12-26 |
+| `Assets/_Game/Audio/SFX/sfx_shot_destroyed.wav` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/audio.py make`, style v1. A shot bursts; made from tones, noise and plucked strings, no recordings | Own project file | n/a | 2026-12-26 |
+| `Assets/_Game/Audio/SFX/sfx_player_hurt.wav` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/audio.py make`, style v1. The player loses a heart; made from tones, noise and plucked strings, no recordings | Own project file | n/a | 2026-12-26 |
+| `Assets/_Game/Audio/SFX/sfx_player_defeated.wav` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/audio.py make`, style v1. The player loses the last heart; made from tones, noise and plucked strings, no recordings | Own project file | n/a | 2026-12-26 |
+| `Assets/_Game/Audio/SFX/sfx_dash_ready.wav` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/audio.py make`, style v1. The dash is ready again; made from tones, noise and plucked strings, no recordings | Own project file | n/a | 2026-12-26 |
+| `Assets/_Game/Audio/SFX/sfx_charger_warning.wav` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/audio.py make`, style v1. A Charger's lane appears; made from tones, noise and plucked strings, no recordings | Own project file | n/a | 2026-12-26 |
+| `Assets/_Game/Audio/SFX/sfx_charger_launch.wav` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/audio.py make`, style v1. A Charger starts to run; made from tones, noise and plucked strings, no recordings | Own project file | n/a | 2026-12-26 |
+| `Assets/_Game/Audio/SFX/sfx_charger_wall_stop.wav` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/audio.py make`, style v1. A Charger hits a wall or pillar; made from tones, noise and plucked strings, no recordings | Own project file | n/a | 2026-12-26 |
+| `Assets/_Game/Audio/SFX/sfx_turret_charge.wav` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/audio.py make`, style v1. A Turret's ring appears; made from tones, noise and plucked strings, no recordings | Own project file | n/a | 2026-12-26 |
+| `Assets/_Game/Audio/SFX/sfx_turret_shot.wav` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/audio.py make`, style v1. A Turret fires; made from tones, noise and plucked strings, no recordings | Own project file | n/a | 2026-12-26 |
+| `Assets/_Game/Audio/SFX/sfx_group_arrives.wav` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/audio.py make`, style v1. A group of enemies appears; made from tones, noise and plucked strings, no recordings | Own project file | n/a | 2026-12-26 |
+| `Assets/_Game/Audio/SFX/sfx_wave_cleared.wav` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/audio.py make`, style v1. The last enemy of a wave is destroyed; made from tones, noise and plucked strings, no recordings | Own project file | n/a | 2026-12-26 |
+| `Assets/_Game/Audio/SFX/sfx_ui_hover.wav` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/audio.py make`, style v1. The cursor comes onto a button; made from tones, noise and plucked strings, no recordings | Own project file | n/a | 2026-12-26 |
+| `Assets/_Game/Audio/SFX/sfx_ui_click.wav` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/audio.py make`, style v1. A button is clicked; made from tones, noise and plucked strings, no recordings | Own project file | n/a | 2026-12-26 |
+| `Assets/_Game/Audio/SFX/jingle_victory.wav` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/audio.py make`, style v1. Jingle of the victory panel; made from tones, noise and plucked strings, no recordings | Own project file | n/a | 2026-12-26 |
+| `Assets/_Game/Audio/SFX/jingle_defeat.wav` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/audio.py make`, style v1. Jingle of the defeat panel; made from tones, noise and plucked strings, no recordings | Own project file | n/a | 2026-12-26 |
+| `Assets/_Game/Audio/Music/music_combat.ogg` | Gemini app (Google AI Pro, student), by me | Style v1, nothing attached. Create an instrumental combat track for a dark ancient ruin, about 2 minutes 45 seconds long. Mood: swift, fierce, ancient. 140 BPM, D minor, steady 4/4. Driving hand drums and deep frame drums from the very first beat, a low cello and double bass ostinato, and fast plucked lute strings playing short repeating phrases. The same high energy all the way through: no intro, no quiet part, no big finale, no fade-out. Dry, close sound with room in the high range for sword swishes and impacts. No vocals, no choir, no synths, no electronic drums, no electric guitar, no brass fanfare, no piano. | AI output; Google claims no ownership; not CC0; the terms do not mention commercial use or games, see below; credited as "Music: made with AI (Gemini)" | Loop made by the AI agent with `Tools/AssetGen/audio.py loop`: 121.6 s from 27.66 s, end blended into the start over 0.4 s, volume adjusted, saved as Ogg Vorbis. Original: `ArtSource/music_combat.mp3` (downloaded as `Steel_Against_Granite.mp3`). The AI agent also copied the loop into Unity and set its import settings, at my request | 2026-12-26 |
 
 The game no longer uses Unity's built-in font (F08c, 2026-12-26).
 
 ## Credits the game must show
 
-The Credits page of the main menu shows these (F08c):
+The Credits page of the main menu shows these (F08c, sounds and music since F08d):
 
 - Design and direction: MajdIssaDev
-- Code and drawn art: Claude Code (Claude Opus)
+- Code, drawn art and sounds: Claude Code (Claude Opus)
 - Hero, enemies and backgrounds: images made with AI (ChatGPT)
+- Music: made with AI (Gemini)
 - Font: Chakra Petch, OFL-1.1, (c) 2018 The Chakra Petch Project Authors
 - Made with Unity
-
-A music credit is added here with the music (F08d).
 
 **Every copy of the game must also contain the font's copyright notice and licence** (condition 2 in `OFL.txt`). A Windows build does not copy `OFL.txt` by itself, so put that file next to the game's `.exe`.
 
@@ -67,7 +84,8 @@ What the AI read, and when. Read the terms again before the final submission.
 | Tool or source | Checked | What its page says |
 |---|---|---|
 | ChatGPT (Plus plan) | 2026-12-25 | OpenAI's Terms of Use, effective 2026-01-01 (https://openai.com/policies/row-terms-of-use/): the user owns the output as far as the law allows; other users may get similar output; output must not be presented as made by a human. Training on my chats: I turned it off before the hero images (my statement, 2026-12-25) |
-| Gemini app, Lyria (plan [?]) | 2026-12-25, **not cleared yet** | Google's Terms of Service, effective 2026-07-30 (https://policies.google.com/terms): Google does not claim ownership of generated content. Music help page (https://support.google.com/gemini/answer/16901237): tracks carry a watermark that marks them as AI-generated. Neither page states whether a track may be published in a game, so no music is generated yet |
+| Gemini app (Google AI Pro, student subscription), for the music | 2026-12-25 and 2026-12-26 | Google's Terms of Service, effective 2026-07-30 (https://policies.google.com/terms): "Google won't claim ownership over that content"; AI content must not be passed off as made by a human; the Generative AI Prohibited Use Policy also applies. Gemini's music help page (https://support.google.com/gemini/answer/16901237): a track can be downloaded (MP3, or MP4 with cover art) and shared by link, and carries an embedded watermark that marks it as AI-generated; creating music needs History switched on. **Not stated on either page:** commercial use, or publishing a track in a game. So this is not a CC0 licence, and no commercial rights are claimed here. The course's Lesson 10 lists the Gemini app among the tools to ship with, but for images; for music it names Stable Audio and Firefly. Knowing this, I decided to keep the track (2026-12-26) |
+| Suno Pro | 2026-12-26, **not used** | Terms of Service, effective 2026-09-03 (https://suno.com/legal/terms; the AI read about the first half word for word and the rest as a summary): paid plans get commercial rights to songs downloaded through Suno within the monthly number, and keep them after cancelling; free songs and remixes do not. Games and public repositories are not mentioned; the AI found no rule against either. Suno does not promise that copyright exists in the track |
 | Chakra Petch | 2026-12-26 | The AI read the `OFL.txt` that came with the font (SIL Open Font License 1.1, "Copyright 2018 The Chakra Petch Project Authors"). The font may be bundled with software if each copy contains the copyright notice and the licence; it may not be sold by itself; it stays under this licence |
 
 ## Removed assets

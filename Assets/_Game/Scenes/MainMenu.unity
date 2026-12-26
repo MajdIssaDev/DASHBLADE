@@ -153,7 +153,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -70}
+  m_AnchoredPosition: {x: 0, y: -116}
   m_SizeDelta: {x: 820, y: 44}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &132965381
@@ -484,6 +484,51 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 263641914}
   m_CullTransparentMesh: 1
+--- !u!1 &356457517
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 356457519}
+  - component: {fileID: 356457518}
+  m_Layer: 0
+  m_Name: Sounds
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &356457518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 356457517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0157a6fc5e36e76419585e0927d793a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Dashblade::Dashblade.Audio.SoundPlayer
+  config: {fileID: 11400000, guid: 7b0682eb9a0e7514981c184e9164358a, type: 2}
+--- !u!4 &356457519
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 356457517}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &360847895
 GameObject:
   m_ObjectHideFlags: 0
@@ -726,6 +771,7 @@ GameObject:
   - component: {fileID: 675776304}
   - component: {fileID: 675776306}
   - component: {fileID: 675776307}
+  - component: {fileID: 675776308}
   m_Layer: 5
   m_Name: Play Button
   m_TagString: Untagged
@@ -851,6 +897,20 @@ MonoBehaviour:
   button: {fileID: 675776306}
   block: {fileID: 675776304}
   label: {fileID: 981527393}
+--- !u!114 &675776308
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 675776302}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1431ab5c49fcb94ba88f1c404a1751f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Dashblade.UI::Dashblade.UI.ButtonSound
+  button: {fileID: 675776306}
+  sounds: {fileID: 356457518}
 --- !u!1 &755992113
 GameObject:
   m_ObjectHideFlags: 0
@@ -864,6 +924,7 @@ GameObject:
   - component: {fileID: 755992116}
   - component: {fileID: 755992118}
   - component: {fileID: 755992115}
+  - component: {fileID: 755992119}
   m_Layer: 5
   m_Name: Credits Button
   m_TagString: Untagged
@@ -989,6 +1050,20 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &755992119
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 755992113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1431ab5c49fcb94ba88f1c404a1751f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Dashblade.UI::Dashblade.UI.ButtonSound
+  button: {fileID: 755992118}
+  sounds: {fileID: 356457518}
 --- !u!1 &854943137
 GameObject:
   m_ObjectHideFlags: 0
@@ -1223,6 +1298,85 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1056297431}
+  m_CullTransparentMesh: 1
+--- !u!1 &1059501227
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1059501228}
+  - component: {fileID: 1059501230}
+  - component: {fileID: 1059501229}
+  m_Layer: 5
+  m_Name: Music
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1059501228
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1059501227}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2022208015}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 22}
+  m_SizeDelta: {x: 820, y: 44}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1059501229
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1059501227}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.9490196, g: 0.9098039, b: 0.8352941, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 12800000, guid: 12e566bbc33a7194ab4920aea7f3b467, type: 3}
+    m_FontSize: 28
+    m_FontStyle: 0
+    m_BestFit: 0
+    m_MinSize: 10
+    m_MaxSize: 40
+    m_Alignment: 4
+    m_AlignByGeometry: 0
+    m_RichText: 0
+    m_HorizontalOverflow: 1
+    m_VerticalOverflow: 1
+    m_LineSpacing: 1
+  m_Text: 'Music: made with AI (Gemini)'
+--- !u!222 &1059501230
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1059501227}
   m_CullTransparentMesh: 1
 --- !u!1 &1075098185
 GameObject:
@@ -1470,6 +1624,7 @@ GameObject:
   - component: {fileID: 1283245759}
   - component: {fileID: 1283245758}
   - component: {fileID: 1283245760}
+  - component: {fileID: 1283245763}
   m_Layer: 5
   m_Name: Back Button
   m_TagString: Untagged
@@ -1595,6 +1750,20 @@ RectTransform:
   m_AnchoredPosition: {x: 308, y: -234}
   m_SizeDelta: {x: 180, y: 84}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1283245763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1283245757}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1431ab5c49fcb94ba88f1c404a1751f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Dashblade.UI::Dashblade.UI.ButtonSound
+  button: {fileID: 1283245758}
+  sounds: {fileID: 356457518}
 --- !u!1 &1417167779
 GameObject:
   m_ObjectHideFlags: 0
@@ -1964,7 +2133,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: 'Code and drawn art: Claude Code (Claude Opus)'
+  m_Text: 'Code, drawn art and sounds: Claude Code (Claude Opus)'
 --- !u!222 &1591343862
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2007,7 +2176,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -1}
+  m_AnchoredPosition: {x: 0, y: -47}
   m_SizeDelta: {x: 820, y: 92}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1609827331
@@ -2146,6 +2315,7 @@ GameObject:
   - component: {fileID: 1668620719}
   - component: {fileID: 1668620718}
   - component: {fileID: 1668620722}
+  - component: {fileID: 1668620723}
   m_Layer: 5
   m_Name: Quit Button
   m_TagString: Untagged
@@ -2271,6 +2441,20 @@ MonoBehaviour:
   button: {fileID: 1668620718}
   block: {fileID: 1668620719}
   label: {fileID: 1417167781}
+--- !u!114 &1668620723
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1668620717}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1431ab5c49fcb94ba88f1c404a1751f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Dashblade.UI::Dashblade.UI.ButtonSound
+  button: {fileID: 1668620718}
+  sounds: {fileID: 356457518}
 --- !u!1 &1771504014
 GameObject:
   m_ObjectHideFlags: 0
@@ -2547,6 +2731,7 @@ RectTransform:
   - {fileID: 1056297432}
   - {fileID: 1591343860}
   - {fileID: 263641915}
+  - {fileID: 1059501228}
   - {fileID: 1609827330}
   - {fileID: 132965380}
   - {fileID: 1283245762}
@@ -2720,3 +2905,4 @@ SceneRoots:
   - {fileID: 360847898}
   - {fileID: 1928109627}
   - {fileID: 1541354385}
+  - {fileID: 356457519}

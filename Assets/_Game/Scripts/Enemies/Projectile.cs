@@ -38,6 +38,9 @@ namespace Dashblade.Enemies
 
         public float Speed => speed;
 
+        /// <summary>The dash target on this shot (its <see cref="DashTarget.Killed"/> event marks its destruction).</summary>
+        public DashTarget Target => dashTarget;
+
         /// <summary>Radius in world units (half the projectile width).</summary>
         public float Radius
         {

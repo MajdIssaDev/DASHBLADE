@@ -152,13 +152,14 @@ namespace Dashblade.Tests.EditMode
             Assert.That(ButtonTexts(credits), Is.EqualTo(new[] { "Back" }));
 
             string[] texts = TextsOutsideButtons(credits).Select(t => t.Replace('\n', ' ')).ToArray();
-            Assert.That(texts.Length, Is.EqualTo(6), "A title and five entries");
+            Assert.That(texts.Length, Is.EqualTo(7), "A title and six entries");
             Assert.That(texts[0], Is.EqualTo("CREDITS"));
             Assert.That(texts.Skip(1), Is.EqualTo(new[]
             {
                 "Design and direction: MajdIssaDev",
-                "Code and drawn art: Claude Code (Claude Opus)",
+                "Code, drawn art and sounds: Claude Code (Claude Opus)",
                 "Hero, enemies and backgrounds: images made with AI (ChatGPT)",
+                "Music: made with AI (Gemini)",
                 "Font: Chakra Petch, OFL-1.1, (c) 2018 The Chakra Petch Project Authors",
                 "Made with Unity",
             }));
