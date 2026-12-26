@@ -26,6 +26,15 @@ namespace Dashblade.UI
         }
 
         /// <summary>
+        /// Whether wave diamond <paramref name="slot"/> (0 = left-most) is filled (F08c): those of the finished waves and
+        /// of the current one are. The number of diamonds never changes.
+        /// </summary>
+        public static bool IsPipFilled(int slot, int currentWave)
+        {
+            return slot >= 0 && slot < currentWave;
+        }
+
+        /// <summary>
         /// Share of the dash bar that is filled, 0 (empty) to 1 (full), from the dash's own recharge progress. The HUD
         /// keeps no timer of its own: this only clamps the value it is given.
         /// </summary>

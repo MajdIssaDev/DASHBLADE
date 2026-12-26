@@ -1,5 +1,7 @@
 # Spec: F06 Menus and endings
 
+> **Changed by F08c (2026-12-26, spec: `Docs/Specs/F08c-ui-credits.md`):** the placeholders are replaced by the final look, the main menu also has a Credits page, buttons turn cyan under the cursor, and "VICTORY" is amber and "DEFEAT" crimson. All texts and what the buttons do stay as written here.
+
 ## Goal
 
 The HLD says either ending "offers retry from wave 1, return to menu or quit", and its target experience wants retries to be "inviting". F06 wraps the run in the complete flow the backlog requires for the prototype: a main menu that shows the controls and starts the game, and a victory or defeat panel that appears 1 second after the run ends and puts Retry one click away. After this feature the game is playable from main menu to victory or defeat and round again without touching the Editor.

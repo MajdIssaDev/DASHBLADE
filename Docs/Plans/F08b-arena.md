@@ -262,4 +262,6 @@ None.
 
 2026-12-25, in my words, after the AI gave me a Play Mode checklist (lane, ring, dash, pause and Retry, pillars and walls, wave 3, and a run to victory and to defeat): "works great. except when they are stuck at a pillar/wall, they dont know how to get unstuck"
 
+2026-12-26, my own words, given in chat later: "I manually tested the arena visuals, attack warnings, combat effects and gameplay, checking for errors and unintended behaviour."
+
 The stuck Chargers are the behaviour from F04, which F08b does not change. They become their own item (see "Not in this plan" above).

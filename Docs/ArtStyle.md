@@ -108,7 +108,7 @@ Folders are inside `Assets/_Game/`. "Generate" is only for what needs detail; "c
 | 9 | Pillars, three crack patterns | Dark grey square | `pillar_1.png` to `pillar_3.png` | 256 x 256 px | `Art/Sprites/` | code | Python | 4 |
 | 10 | Wall tile and entrance door | Grey and brown blocks | `wall_tile.png`, `door.png` | 512 x 128, 128 x 256 px | `Art/Sprites/` | code | Python | 9 |
 | 11 | Wall lantern and its glow | Nothing | `lantern.png`, `lantern_glow.png` | 96 x 96, 384 x 384 px | `Art/Sprites/` | code | Python | 10 |
-| 12 | Panel, buttons, hearts, dash bar, wave pips, title mark | Flat rectangles and squares | `ui_*.png` | 9-slice, or 96 x 96 px | `Art/UI/` | code | SVG or Python | Style v1 |
+| 12 | Panel, buttons, hearts, dash bar, wave pips, title mark | Flat rectangles and squares | `ui_panel` (96 x 96, border 32), `ui_button_normal`, `_hover`, `_pressed`, `_disabled` (64 x 64, border 24), `ui_plate` (48 x 48, border 16), `ui_bar_frame` (48 x 24, border 8), `ui_bar_fill` (16 x 16), `ui_heart_full`, `_empty` (80 x 80), `ui_pip_full`, `_empty` (48 x 48), `ui_title_mark` (900 x 40), all `.png` | see left, in px | `Art/UI/` | code | Python | Style v1 |
 | 13 | Font: Chakra Petch, Bold and Medium | Unity's built-in font | `ChakraPetch-Bold.ttf`, `ChakraPetch-Medium.ttf` | n/a | `Art/Fonts/` | pack | Cadson Demak, OFL-1.1 | n/a |
 | 14 | White kill flash for coloured sprites | White tint | `SpriteFlash.shader` | n/a | `Art/Shaders/` | code | Unity shader | 2, 3 |
 | 15 | Dash trail, slash arc, impact sparks | Nothing | `fx_slash.png`, `fx_spark.png` and scripts | 192 x 192, 32 x 16 px; under 0.5 s | `Art/Sprites/` | code | Unity, Python | 1 |
@@ -206,6 +206,14 @@ One single subject, centred on a square 1024 x 1024 image with a fully transpare
 ### arena_background.png · style v1 · attach: player_idle.png (the anchor)
 
 The floor of an ancient stone courtyard seen from straight overhead. Large, equal square slabs of dark slate lie in straight rows, about sixteen across and nine down, with thin ink joints. A few slabs have one short crack or a chipped corner, and the slabs near the middle are slightly lighter than those at the edges. The whole floor is calm, flat and low in contrast, in slate and ink tones only. There is no symbol, ring, hole, rubble, step, wall, pillar, lantern or light. It has the same line style as the attached image, but shows no character.
+
+Bold ink-and-cel game art for a dark ancient ruin. Thick, even ink outline in #0D0F16, big simple silhouettes, flat colour in two or three tones, no gradients, no texture, no fine ornament. Use only slate #252B3B, stone #5A6480, ivory #F2E8D5, crimson #E23B4A, cyan #2DE2E6 and amber #F6C667, with darker or lighter tones of them; never orange. Seen from straight overhead and lit evenly from directly above, with lighter centres, darker rims and no cast shadows. Mood: swift, fierce, ancient. No modern technology.
+
+A wide 16:9 landscape image. The artwork fills the whole image, edge to edge, with straight flush borders. No transparent areas, frame, text, characters or loose objects crossing the edge.
+
+### menu_background.png · style v1 · attach: player_idle.png (the anchor), enemy_charger.png, enemy_turret.png
+
+The ruins of an ancient stone courtyard seen from straight overhead. The whole middle of the picture is a calm, empty floor of large dark slate slabs with thin ink joints, low in contrast. Only along the outer edges stand broken stone-grey walls and square pillars, a few small amber lanterns, and two wrecked crimson war machines: a sharp wedge split in two near the upper left corner, and a cracked octagon near the lower right corner. The machines are dead, with no light, no eyes and no cyan. It has the same line style as the attached images, but shows no person.
 
 Bold ink-and-cel game art for a dark ancient ruin. Thick, even ink outline in #0D0F16, big simple silhouettes, flat colour in two or three tones, no gradients, no texture, no fine ornament. Use only slate #252B3B, stone #5A6480, ivory #F2E8D5, crimson #E23B4A, cyan #2DE2E6 and amber #F6C667, with darker or lighter tones of them; never orange. Seen from straight overhead and lit evenly from directly above, with lighter centres, darker rims and no cast shadows. Mood: swift, fierce, ancient. No modern technology.
 

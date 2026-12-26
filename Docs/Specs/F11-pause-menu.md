@@ -1,5 +1,7 @@
 # Spec: F11 Pause menu
 
+> **Changed by F08c (2026-12-26, spec: `Docs/Specs/F08c-ui-credits.md`):** the final look replaces the placeholders, and Back in the Controls view stands in the bottom right corner. Before, it was in exactly the same place as Quit, so a double-click on Back could also press Quit. Texts and behaviour stay as written here.
+
 ## Goal
 
 The HLD's target experience wants a run the player can retry and replay without friction. Until now the only ways out of a run were to finish it or to close the window. F11 adds a simple pause: Esc freezes the run and shows a panel from which the player can resume, look up the controls, leave to the main menu or quit the game. Decided on 2026-11-24, after the prototype was playable; it replaces F06's rule that Esc does nothing during a run. It is not in the backlog (F09 and F10 are taken there), so it is numbered F11.

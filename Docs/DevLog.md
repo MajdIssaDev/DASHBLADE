@@ -806,8 +806,8 @@ Done means (output format):
 - Accepted: all 11 code-made images ("Accept all 11"); the recommended option in all five interview questions; the F08b plan, including the AI's proposals in it (decisions 6 to 13).
 - Changed (and why): the Charger's lane, twice. The AI's version with border lines, small arrows and a solid bar started with a hard edge and looked like a carpet, so it is now chevrons that fade at both ends, and the whole lane fades in and out.
 - Rejected (and why): floor candidate 1, which the AI had recommended. I took candidate 2, with thinner joints and light corner chips.
-- How I verified it: TODO (mine to write)
-- Time spent: TODO (mine to write)
+- How I verified it: I manually tested the arena visuals, attack warnings, combat effects and gameplay, checking for errors and unintended behaviour.
+- Time spent: 1 hour
 - Status (updated by the AI at each milestone):
   - From Session 9, after its last commit: commit `cf4cd5f`; I approved its push ("Yes, push") and pull request #7 ("Yes, open PR"). I merged pull request #7 on GitHub at 2026-12-25T19:36:23Z (merge commit `e320771`). F08a is complete.
   - Branch `feature/F08b-arena` created from `main` at `e320771`. Spec and plan written; the plan is a Draft and waits for my approval. No image generated, no code, prefab or scene changed. Tests NOT RUN: no Unity file changed. Nothing is committed.
@@ -856,7 +856,7 @@ Done means (output format):
 - Changed (and why): one start position in a new test, from 10.49 to 10.51 ("Change 10.49 to 10.51 (Recommended)"). The AI had written a point just inside the pillar. Criterion 5, from "within 8 charges" to "usually within 8 charges, at most 15", because the review showed that 8 cannot be kept everywhere.
 - Rejected (and why): nothing yet.
 - How I verified it: I manually tested Chargers around pillars, their movement and attack warnings, dash interactions, and normal gameplay through victory and defeat. The stuck Charger issue is resolved, and I observed no new errors or unintended behaviour.
-- Time spent: TODO (mine to write; my message still had "[actual time]" here)
+- Time spent: 30 mins
 - Status (updated by the AI at each milestone):
   - From Session 10, after its last commit: commit `2628daf`; I approved its push ("Yes, push") and pull request #8 ("Yes, open PR"). I merged pull request #8 on GitHub at 2026-12-25T21:22:26Z (merge commit `10603b0`). F08b is complete.
   - Branch `fix/stuck-chargers` created from `main` at `10603b0`. Spec and plan written; the plan is a Draft and waits for my approval. No code, test, scene or asset changed. Tests NOT RUN: no Unity file changed. Nothing is committed.
@@ -867,3 +867,49 @@ Done means (output format):
   - I chose all seven. "Verification PASSED: compile clean, 629/629 Edit Mode tests passed (29.4 s)." Measured by the AI with the real pillars: 0 of 9,000 random starts are never reached (before: 34 of 4,500 with the hero against a pillar). Review 2: "Ready for human verification". Next: my Play Mode check with one full win. Nothing is committed.
   - The three nits are fixed: "Verification PASSED: compile clean, 630/630 Edit Mode tests passed (29.7 s)." My Play Mode check is still next. Nothing is committed.
   - I tested the fix in Play Mode and it is resolved (2026-12-26). My words are in the plan. Next: my separate approvals for the commit, the push and the pull request.
+
+## 2026-12-26 · Session 12 · F08c UI and credits: planning and implementation
+
+> AI-drafted during the session (Dev Log rule in `CLAUDE.md`). I still have to check it. "How I verified it" and "Time spent" are mine to write.
+
+- Goal: Plan the new look of the menus, HUD and endings, the font, the app icon, the menu background and the Credits screen, with `/plan-feature`, and build it with `/implement-feature`.
+- Model: Claude Opus 5.6 in Claude Code (desktop app, Code tab). Two Claude Opus subagents did the independent reviews (the whole change, then only the fixes).
+- Key prompts:
+  - "Merged, /plan-feature F08c"
+  - My interview answers (options I picked): "Title above, small panel (Recommended)"; "Text plus three pips (Recommended)"; "Cyan fill on hover (Recommended)"; ""Design and direction" + my name (Recommended)"; "Courtyard with broken machines (Recommended)".
+  - "Approved / I mark the plan approved with your words; no code until you run ／implement-feature"
+  - `/implement-feature F08c`
+  - "Accept all 14" (the code-made interface images)
+  - "Give me the exact approved menu background prompt from ArtStyle.md, and specify the three original images I need to attach."
+  - "backgrounds ready"
+  - "Candidate 1 / I use the darker one with the clear title and move the title down a little"
+  - "Use MajdIssaDev" (the name in the Credits)
+  - `/review-feature F08c`
+  - "Fix all of them / Fixes S1 to S5 and N1 to N3; narrows the spec sentence for S1"
+  - "Yes, Google Fonts" (where the font comes from)
+  - "Background imported. Verify the settings, complete F08c integration and review, and update the AssetLog and DevLog."
+  - "Update all outstanding human verification fields in the plans, DevLog and relevant pull requests. Proceed with our normal commit, push and PR approval workflow."
+- What the AI produced:
+  - `Docs/Specs/F08c-ui-credits.md` (16 criteria) and `Docs/Plans/F08c-ui-credits.md` (6 tasks, a Draft).
+  - A finding from reading the scene: on the pause panel, Back is in the same place as Quit, so a double-click on Back can press Quit too. The plan proposes to move Back.
+  - `Tools/AssetGen/ui.py` and the 14 code-made images it draws, with a preview of all screens.
+  - The prompt for the menu background, in `Docs/ArtStyle.md`.
+  - The code, tests first: the Credits page (`MainMenuPages.cs`), one shared button look (`ButtonStyle.cs`, `ButtonLook.cs`), the wave diamonds and the title colours. 26 new test cases, and 17 that wait for the files.
+  - Both scenes in the new look, the button style asset and the app icon, with 14 scene test cases; notes in the specs of F06, F07 and F11, the asset log, the style guide and the HLD.
+  - Mistakes the AI made and fixed: Back covered part of Quit (its preview had the same mistake; a test found it); the Credits line lost "(ChatGPT)" in a small window (seen in a capture); a measuring script crashed Unity (nothing was lost).
+- Accepted: the recommended option in all five interview questions, and the AI's proposals in the plan; all 14 code-made images as shown in the preview; menu background candidate 1.
+- Changed (and why): the title of the main menu stands a little lower, so that it does not touch the lantern in the background.
+- Rejected (and why): menu background candidate 2. I took the darker one with the clear title.
+- How I verified it: I manually verified the main menu, buttons, Credits, HUD, pause menu, victory and defeat screens, navigation, resolution scaling and application icon.
+- Time spent: 2 hours
+- Status (updated by the AI at each milestone):
+  - From Session 11, after its last entry: commit `838d248` ("Yes, commit"); I approved its push ("Yes, push") and pull request #9 ("Yes, open PR"). I merged pull request #9 on GitHub at 2026-12-26T09:23:55Z (merge commit `3638d43`). The Charger fix is complete.
+  - Branch `feature/F08c-ui-credits` created from `main` at `3638d43`. Spec and plan written; the plan is a Draft and waits for my approval. The name for the Credits screen is still open. No code, test, scene or asset changed. Tests NOT RUN: no Unity file changed. Nothing is committed.
+  - I approved the plan, including the AI's proposals ("Approved"). Its status is now Approved. Implementation starts when I run `/implement-feature F08c`. Nothing is committed.
+  - I ran `/implement-feature F08c`. Base check: "Verification PASSED: compile clean, 630/630 Edit Mode tests passed (33.7 s)." The code is written: "Verification PASSED: compile clean, 656/656 Edit Mode tests passed (31.3 s)." After that the AI added 17 tests for the image and font files; they are intentionally red until I copy the files into Unity. Next: I judge the preview, make the background and import the files. Nothing is committed.
+  - I accepted the images, imported them and the font, and chose the background. Both scenes and the icon are done: "Verification FAILED: 4 of 687 Edit Mode tests fail." All four are listed as intentionally red: three wait for the background file in Unity, one for my name in the Credits. The AI's Play Mode check found no errors. Nothing is committed.
+  - My name is in the Credits: "Verification FAILED: 3 of 687 Edit Mode tests fail." All three wait for the background file.
+  - I ran `/review-feature F08c` before the background was in Unity. Verdict: "Not verifiable", because of those three tests. One blocker (the missing background), five should-fix findings and three nits, all confirmed by the AI, nothing fixed yet. Next: I import the background and choose which findings get fixed. Nothing is committed.
+  - I had all should-fix findings and nits fixed: "Verification FAILED: 3 of 694 Edit Mode tests fail.", only the three that wait for the background. I confirmed that the font comes from Google Fonts. Nothing is committed.
+  - I imported the background. The AI checked my files and settings, connected the image and ran everything again: "Verification PASSED: compile clean, 694/694 Edit Mode tests passed (27.5 s)." Its walk through the game in Play Mode gave no Console errors. The second review found everything fixed and one wording nit in the spec, which is corrected. Verdict: "Ready for human verification". Next: my own Play Mode check. Nothing is committed.
+  - I finished my own check and gave the open fields for Sessions 10, 11 and 12 (my message of 2026-12-26). The AI put my words and times into the Dev Log, the plans of F08b and F08c, and the descriptions of the merged pull requests #8 and #9. Next: my yes for the commit. Nothing is committed.

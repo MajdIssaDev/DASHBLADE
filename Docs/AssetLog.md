@@ -25,13 +25,40 @@
 | `Assets/_Game/Art/Sprites/fx_spark.png` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/arena.py draw`, style v1. One ivory shard | Own project file | n/a | 2026-12-25 |
 | `Assets/_Game/Art/Shaders/LaneFade.shader` | Code, written by the AI agent (Claude Opus 5.6) | Based on `Sprite-Unlit-Default` from Unity's installed URP package 17.3.0 | Parts taken from URP: copyright 2020 Unity Technologies ApS, Unity Companion License "for Unity-dependent projects" (the package's `LICENSE.md`); the rest is own project code | n/a | 2026-12-25 |
 | `Assets/_Game/Art/Shaders/LaneFade.mat` | Unity material, made by the AI agent through the Unity CLI | Uses the shader above | Own project file | n/a | 2026-12-25 |
+| `Assets/_Game/Art/UI/menu_background.png` | ChatGPT (Plus plan), by me | Style v1, attached: `player_idle.png`, `enemy_charger.png`, `enemy_turret.png`. The ruins of an ancient stone courtyard seen from straight overhead. The whole middle of the picture is a calm, empty floor of large dark slate slabs with thin ink joints, low in contrast. Only along the outer edges stand broken stone-grey walls and square pillars, a few small amber lanterns, and two wrecked crimson war machines: a sharp wedge split in two near the upper left corner, and a cracked octagon near the lower right corner. The machines are dead, with no light, no eyes and no cyan. It has the same line style as the attached images, but shows no person.<br><br>Bold ink-and-cel game art for a dark ancient ruin. Thick, even ink outline in #0D0F16, big simple silhouettes, flat colour in two or three tones, no gradients, no texture, no fine ornament. Use only slate #252B3B, stone #5A6480, ivory #F2E8D5, crimson #E23B4A, cyan #2DE2E6 and amber #F6C667, with darker or lighter tones of them; never orange. Seen from straight overhead and lit evenly from directly above, with lighter centres, darker rims and no cast shadows. Mood: swift, fierce, ancient. No modern technology.<br><br>A wide 16:9 landscape image. The artwork fills the whole image, edge to edge, with straight flush borders. No transparent areas, frame, text, characters or loose objects crossing the edge. | OpenAI Terms of Use, see the tool checks below. Credit: made with AI (ChatGPT) | Chosen from `ArtSource/candidates/menu_background_c1.png`. 1920 x 1080 px copy made by the AI agent with `Tools/AssetGen/ui.py`: cropped by less than 1 px to 16:9 and enlarged 1.15 times; nothing repainted | 2026-12-26 |
+| `Assets/_Game/Art/UI/ui_panel.png` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/ui.py draw`, style v1. Slate panel with cut corners, an ink outline and a stone line; stretched in 9 parts | Own project file | n/a | 2026-12-26 |
+| `Assets/_Game/Art/UI/ui_plate.png` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/ui.py draw`, style v1. Small slate plate behind the hearts, the wave display and the dash bar | Own project file | n/a | 2026-12-26 |
+| `Assets/_Game/Art/UI/ui_button_normal.png` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/ui.py draw`, style v1. Stone block on an ink edge | Own project file | n/a | 2026-12-26 |
+| `Assets/_Game/Art/UI/ui_button_hover.png` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/ui.py draw`, style v1. The same block in cyan | Own project file | n/a | 2026-12-26 |
+| `Assets/_Game/Art/UI/ui_button_pressed.png` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/ui.py draw`, style v1. The block in darker cyan, sunk by 4 px | Own project file | n/a | 2026-12-26 |
+| `Assets/_Game/Art/UI/ui_button_disabled.png` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/ui.py draw`, style v1. The block in dark slate; no button uses it yet | Own project file | n/a | 2026-12-26 |
+| `Assets/_Game/Art/UI/ui_heart_full.png` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/ui.py draw`, style v1. Crimson heart with a highlight | Own project file | n/a | 2026-12-26 |
+| `Assets/_Game/Art/UI/ui_heart_empty.png` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/ui.py draw`, style v1. The same outline, empty | Own project file | n/a | 2026-12-26 |
+| `Assets/_Game/Art/UI/ui_pip_full.png` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/ui.py draw`, style v1. Amber diamond for a wave | Own project file | n/a | 2026-12-26 |
+| `Assets/_Game/Art/UI/ui_pip_empty.png` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/ui.py draw`, style v1. The same diamond, empty | Own project file | n/a | 2026-12-26 |
+| `Assets/_Game/Art/UI/ui_bar_frame.png` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/ui.py draw`, style v1. Frame of the dash bar | Own project file | n/a | 2026-12-26 |
+| `Assets/_Game/Art/UI/ui_bar_fill.png` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/ui.py draw`, style v1. Cyan fill of the dash bar | Own project file | n/a | 2026-12-26 |
+| `Assets/_Game/Art/UI/ui_title_mark.png` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/ui.py draw`, style v1. Blade under the title | Own project file | n/a | 2026-12-26 |
+| `Assets/_Game/Art/UI/app_icon.png` | Code, written by the AI agent (Claude Opus 5.6) | `Tools/AssetGen/ui.py draw`, style v1. The hero on a slate tile, made from `ArtSource/player_idle.png` (its prompt is above) | Own project file; the hero is AI output (ChatGPT), see below | n/a | 2026-12-26 |
+| `Assets/_Game/Art/Fonts/ChakraPetch-Bold.ttf` | The Chakra Petch Project Authors | Google Fonts (https://fonts.google.com/specimen/Chakra+Petch), downloaded by me | SIL Open Font License 1.1, "Copyright 2018 The Chakra Petch Project Authors"; the licence is `OFL.txt` in the same folder | n/a | 2026-12-26 |
+| `Assets/_Game/Art/Fonts/ChakraPetch-Medium.ttf` | The Chakra Petch Project Authors | Google Fonts (https://fonts.google.com/specimen/Chakra+Petch), downloaded by me | SIL Open Font License 1.1, "Copyright 2018 The Chakra Petch Project Authors"; the licence is `OFL.txt` in the same folder | n/a | 2026-12-26 |
+| `Assets/_Game/Art/Fonts/OFL.txt` | n/a | Licence text that came with the font | n/a | n/a | 2026-12-26 |
 
-Apart from these, on 2026-12-25 the game still uses only Unity's built-in shapes and font.
+The game no longer uses Unity's built-in font (F08c, 2026-12-26).
 
 ## Credits the game must show
 
-- The hero, the Charger, the Turret and the arena floor: images made with AI (ChatGPT).
-- Chakra Petch (OFL-1.1) and any music credit are added here when the files are added.
+The Credits page of the main menu shows these (F08c):
+
+- Design and direction: MajdIssaDev
+- Code and drawn art: Claude Code (Claude Opus)
+- Hero, enemies and backgrounds: images made with AI (ChatGPT)
+- Font: Chakra Petch, OFL-1.1, (c) 2018 The Chakra Petch Project Authors
+- Made with Unity
+
+A music credit is added here with the music (F08d).
+
+**Every copy of the game must also contain the font's copyright notice and licence** (condition 2 in `OFL.txt`). A Windows build does not copy `OFL.txt` by itself, so put that file next to the game's `.exe`.
 
 ## Tool and licence checks
 
@@ -41,7 +68,7 @@ What the AI read, and when. Read the terms again before the final submission.
 |---|---|---|
 | ChatGPT (Plus plan) | 2026-12-25 | OpenAI's Terms of Use, effective 2026-01-01 (https://openai.com/policies/row-terms-of-use/): the user owns the output as far as the law allows; other users may get similar output; output must not be presented as made by a human. Training on my chats: I turned it off before the hero images (my statement, 2026-12-25) |
 | Gemini app, Lyria (plan [?]) | 2026-12-25, **not cleared yet** | Google's Terms of Service, effective 2026-07-30 (https://policies.google.com/terms): Google does not claim ownership of generated content. Music help page (https://support.google.com/gemini/answer/16901237): tracks carry a watermark that marks them as AI-generated. Neither page states whether a track may be published in a game, so no music is generated yet |
-| Chakra Petch | 2026-12-25 | OFL-1.1, "Copyright 2018 The Chakra Petch Project Authors" (https://fontsource.org/fonts/chakra-petch/about) |
+| Chakra Petch | 2026-12-26 | The AI read the `OFL.txt` that came with the font (SIL Open Font License 1.1, "Copyright 2018 The Chakra Petch Project Authors"). The font may be bundled with software if each copy contains the copyright notice and the licence; it may not be sold by itself; it stays under this licence |
 
 ## Removed assets
 

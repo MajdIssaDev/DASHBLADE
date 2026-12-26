@@ -88,6 +88,7 @@ namespace Dashblade.UI
         {
             bool victory = result == EndingResult.Victory;
             title.text = victory ? VictoryTitle : DefeatTitle;
+            title.color = UiPalette.EndingTitle(result);
             message.text = victory ? VictoryMessage : DefeatMessage;
             dim.color = new Color(0f, 0f, 0f, config.DimStrength);
             overlay.SetActive(true);
