@@ -1069,10 +1069,10 @@ Done means (output format):
   - `ShakeConfig.asset`, new values in `DashConfig.asset` and `PlayerConfig.asset`, `BodyDrag` on the `Player` prefab and `CameraShake` on the Main Camera in `Arena`.
   - Notes in the F02 and F07 specs that point to F12.
 - Accepted: the recommended option in four of the five interview questions, and the plan with the AI's six proposals.
-- Changed (and why): TODO (mine to write)
-- Rejected (and why): the AI's recommended hitstop; I chose a screen shake and a sluggish dash and walk instead. My reason: TODO (mine to write)
-- How I verified it: "I tested it in Play Mode, keep the current values" (my words in chat, 2026-12-26). More detail: TODO (mine to write)
-- Time spent: TODO (mine to write)
+- Changed (and why): nothing: "i didnt change because it was similar to my idea". After the review I chose which five findings to fix.
+- Rejected (and why): the AI's recommended hitstop; I chose a screen shake and a sluggish dash and walk instead. My reason: "prefered it because added extra sense of attacking"
+- How I verified it: "I tested it in Play Mode, keep the current values" and "i tested the game and the effects" (my words in chat, 2026-12-26)
+- Time spent: 30 minutes
 - Status (updated by the AI at each milestone):
   - From Session 14, after its last entry: commit `3c22cf7`, pushed, pull request #12 opened. I merged it on GitHub at 2026-12-26T16:06:28Z (merge commit `7439882`). Homework 04 is complete.
   - Branch `feature/F12-combat-impact` created from `main` at `7439882`. Spec and plan written; the plan is a Draft and waits for my approval. No code, test, scene or asset changed. Tests NOT RUN: no Unity file changed. Nothing is committed.
@@ -1081,3 +1081,5 @@ Done means (output format):
   - F12 reviewed by a fresh Opus subagent; the main session checked every finding. No blockers, 2 open should-fix findings (the first swing of the picture goes against the dash; one missing test) and 9 nits, listed in the plan. The main session ran the missing Play Mode checks (criteria 2, 5, 6 and 12, a shot only, a dash that ends inside a body); all passed. No code changed. Nothing is committed.
   - I chose five findings and the AI fixed them: the picture now jolts with the dash, one more test, a comment, a tooltip, and shake values that can be tuned while playing. "Verification PASSED: compile clean, 807/807 Edit Mode tests passed (45.1 s)." The AI's Play Mode checks passed again, and the reviewer confirmed the five fixes. Final files: "Verification PASSED: compile clean, 807/807 Edit Mode tests passed (46.2 s)." Next: my own Play Mode test. Nothing is committed.
   - I tested F12 in Play Mode and keep the current values. Nothing is committed yet.
+  - Commit `6290589` ("Yes, commit"), pushed ("Yes, push"), pull request #13 opened ("Yes, open PR"). I merged it on GitHub at 2026-12-26T17:25:49Z (merge commit `7aaabde`).
+  - Branch `chore/f12-finalization` created from `main` at `7aaabde` for the last documents: F12 is marked as completed in the Backlog. No Unity file changed. Nothing is committed on it yet.
