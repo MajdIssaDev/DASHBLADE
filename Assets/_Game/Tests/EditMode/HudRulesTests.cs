@@ -56,6 +56,27 @@ namespace Dashblade.Tests.EditMode
             Assert.That(HudRules.WaveText(current, count), Is.EqualTo(expected));
         }
 
+        [TestCase(1, new[] { true, false, false })]
+        [TestCase(2, new[] { true, true, false })]
+        [TestCase(3, new[] { true, true, true })]
+        public void WavePips_FillUpToTheCurrentWave(int wave, bool[] expected)
+        {
+            Assert.That(Filled(wave), Is.EqualTo(expected));
+        }
+
+        [Test]
+        public void OutOfRangeWaves_NeverChangeThePipCount()
+        {
+            Assert.That(Filled(0), Is.EqualTo(new[] { false, false, false }));
+            Assert.That(Filled(5), Is.EqualTo(new[] { true, true, true }));
+            Assert.That(HudRules.IsPipFilled(-1, 3), Is.False);
+        }
+
+        private static bool[] Filled(int wave)
+        {
+            return Enumerable.Range(0, 3).Select(slot => HudRules.IsPipFilled(slot, wave)).ToArray();
+        }
+
         [TestCase(0f, 0f)]
         [TestCase(0.5f, 0.5f)]
         [TestCase(1f, 1f)]

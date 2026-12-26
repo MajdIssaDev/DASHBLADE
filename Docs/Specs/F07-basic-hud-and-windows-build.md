@@ -1,5 +1,7 @@
 # Spec: F07 Basic HUD and Windows build
 
+> **Changed by F08c (2026-12-26, spec: `Docs/Specs/F08c-ui-credits.md`):** hearts are 40 px images instead of 34 px squares, three diamonds next to the wave text show the wave, the dash bar is 240 x 24 px in a frame, and each group stands on a small plate. What the HUD shows and when stays as written here.
+
 ## Goal
 
 The backlog says "hearts, wave and dash readiness make the rules visible", and the HLD's target experience needs mistakes to be "understandable": I can only understand a lost run if I could see how many hearts were left, which wave I was in and whether the dash was ready. F07 puts those three things on screen without covering the floor where the fight happens, and then produces the Windows build that makes the complete game, from main menu to victory or defeat, playable outside the Editor.
