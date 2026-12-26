@@ -48,6 +48,9 @@ namespace Dashblade.Enemies
         /// <summary>Raised with each projectile the moment it is fired.</summary>
         public event Action<Projectile> Fired;
 
+        /// <summary>Raised when the warning ring appears (F08d: the sounds).</summary>
+        public event Action<Turret> WarningStarted;
+
         private void Awake()
         {
             enemy = GetComponent<EnemyBody>();
@@ -135,6 +138,7 @@ namespace Dashblade.Enemies
             }
 
             cycle.ShotFired += Fire;
+            cycle.PhaseChanged += OnPhaseChanged;
             target.Health.Defeated += OnPlayerDefeated;
 
             enemy.SetSolidWanted(true);
@@ -156,6 +160,14 @@ namespace Dashblade.Enemies
             // Shots are created by the ShotFired handler, inside Tick.
             cycle.Tick(Time.deltaTime);
             ShowRing();
+        }
+
+        private void OnPhaseChanged(TurretPhase phase)
+        {
+            if (phase == TurretPhase.Warning)
+            {
+                WarningStarted?.Invoke(this);
+            }
         }
 
         private void Fire()

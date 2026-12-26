@@ -211,6 +211,7 @@ GameObject:
   - component: {fileID: 57197432}
   - component: {fileID: 57197431}
   - component: {fileID: 57197435}
+  - component: {fileID: 57197436}
   m_Layer: 5
   m_Name: Quit Button
   m_TagString: Untagged
@@ -336,6 +337,20 @@ MonoBehaviour:
   button: {fileID: 57197431}
   block: {fileID: 57197432}
   label: {fileID: 818993376}
+--- !u!114 &57197436
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 57197430}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1431ab5c49fcb94ba88f1c404a1751f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Dashblade.UI::Dashblade.UI.ButtonSound
+  button: {fileID: 57197431}
+  sounds: {fileID: 350679174}
 --- !u!1 &57268060
 GameObject:
   m_ObjectHideFlags: 0
@@ -875,6 +890,7 @@ GameObject:
   - component: {fileID: 177725396}
   - component: {fileID: 177725398}
   - component: {fileID: 177725399}
+  - component: {fileID: 177725400}
   m_Layer: 5
   m_Name: Menu Button
   m_TagString: Untagged
@@ -1000,6 +1016,20 @@ MonoBehaviour:
   button: {fileID: 177725398}
   block: {fileID: 177725396}
   label: {fileID: 1159754547}
+--- !u!114 &177725400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 177725394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1431ab5c49fcb94ba88f1c404a1751f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Dashblade.UI::Dashblade.UI.ButtonSound
+  button: {fileID: 177725398}
+  sounds: {fileID: 350679174}
 --- !u!1 &203399539
 GameObject:
   m_ObjectHideFlags: 0
@@ -1264,6 +1294,69 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 274177886}
   m_CullTransparentMesh: 1
+--- !u!1 &350679172
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 350679175}
+  - component: {fileID: 350679174}
+  - component: {fileID: 350679173}
+  m_Layer: 0
+  m_Name: Sounds
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &350679173
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 350679172}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f3eb2e0504d05e4cbb694b270185728, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Dashblade::Dashblade.Audio.ArenaSounds
+  sounds: {fileID: 350679174}
+  run: {fileID: 918154555}
+  ending: {fileID: 1507179209}
+  dash: {fileID: 4355121861141931939}
+  health: {fileID: 659144140}
+--- !u!114 &350679174
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 350679172}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0157a6fc5e36e76419585e0927d793a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Dashblade::Dashblade.Audio.SoundPlayer
+  config: {fileID: 11400000, guid: 7b0682eb9a0e7514981c184e9164358a, type: 2}
+--- !u!4 &350679175
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 350679172}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &379218158
 GameObject:
   m_ObjectHideFlags: 0
@@ -2237,6 +2330,7 @@ GameObject:
   - component: {fileID: 649907892}
   - component: {fileID: 649907894}
   - component: {fileID: 649907895}
+  - component: {fileID: 649907896}
   m_Layer: 5
   m_Name: Controls Button
   m_TagString: Untagged
@@ -2362,6 +2456,20 @@ MonoBehaviour:
   button: {fileID: 649907894}
   block: {fileID: 649907892}
   label: {fileID: 274177888}
+--- !u!114 &649907896
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 649907890}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1431ab5c49fcb94ba88f1c404a1751f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Dashblade.UI::Dashblade.UI.ButtonSound
+  button: {fileID: 649907894}
+  sounds: {fileID: 350679174}
 --- !u!114 &659144140 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7000177549953197027, guid: bd6c8143a6250fe40a04a1dc492f026d, type: 3}
@@ -3789,6 +3897,7 @@ GameObject:
   - component: {fileID: 1199295158}
   - component: {fileID: 1199295160}
   - component: {fileID: 1199295161}
+  - component: {fileID: 1199295162}
   m_Layer: 5
   m_Name: Retry Button
   m_TagString: Untagged
@@ -3914,6 +4023,20 @@ MonoBehaviour:
   button: {fileID: 1199295160}
   block: {fileID: 1199295158}
   label: {fileID: 756082413}
+--- !u!114 &1199295162
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1199295156}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1431ab5c49fcb94ba88f1c404a1751f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Dashblade.UI::Dashblade.UI.ButtonSound
+  button: {fileID: 1199295160}
+  sounds: {fileID: 350679174}
 --- !u!1 &1222977434
 GameObject:
   m_ObjectHideFlags: 0
@@ -4203,6 +4326,7 @@ GameObject:
   - component: {fileID: 1230868036}
   - component: {fileID: 1230868035}
   - component: {fileID: 1230868039}
+  - component: {fileID: 1230868040}
   m_Layer: 5
   m_Name: Back Button
   m_TagString: Untagged
@@ -4328,6 +4452,20 @@ MonoBehaviour:
   button: {fileID: 1230868035}
   block: {fileID: 1230868036}
   label: {fileID: 1305568194}
+--- !u!114 &1230868040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1230868034}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1431ab5c49fcb94ba88f1c404a1751f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Dashblade.UI::Dashblade.UI.ButtonSound
+  button: {fileID: 1230868035}
+  sounds: {fileID: 350679174}
 --- !u!1 &1238622017
 GameObject:
   m_ObjectHideFlags: 0
@@ -4891,6 +5029,53 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1305568192}
   m_CullTransparentMesh: 1
+--- !u!1 &1314258096
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1314258098}
+  - component: {fileID: 1314258097}
+  m_Layer: 0
+  m_Name: Music
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1314258097
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1314258096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: becef900474c3524196a176d3b9e7fd0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Dashblade::Dashblade.Audio.CombatMusic
+  config: {fileID: 11400000, guid: f2e9967b6d0128145a6cf973a4ff031c, type: 2}
+  run: {fileID: 918154555}
+  pause: {fileID: 546505193}
+--- !u!4 &1314258098
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1314258096}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1352075092
 GameObject:
   m_ObjectHideFlags: 0
@@ -5070,6 +5255,7 @@ GameObject:
   - component: {fileID: 1411293756}
   - component: {fileID: 1411293758}
   - component: {fileID: 1411293759}
+  - component: {fileID: 1411293760}
   m_Layer: 5
   m_Name: Resume Button
   m_TagString: Untagged
@@ -5195,6 +5381,20 @@ MonoBehaviour:
   button: {fileID: 1411293758}
   block: {fileID: 1411293756}
   label: {fileID: 1615038641}
+--- !u!114 &1411293760
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1411293754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1431ab5c49fcb94ba88f1c404a1751f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Dashblade.UI::Dashblade.UI.ButtonSound
+  button: {fileID: 1411293758}
+  sounds: {fileID: 350679174}
 --- !u!1 &1443678188
 GameObject:
   m_ObjectHideFlags: 0
@@ -5926,6 +6126,7 @@ GameObject:
   - component: {fileID: 1621810938}
   - component: {fileID: 1621810940}
   - component: {fileID: 1621810941}
+  - component: {fileID: 1621810942}
   m_Layer: 5
   m_Name: Quit Button
   m_TagString: Untagged
@@ -6051,6 +6252,20 @@ MonoBehaviour:
   button: {fileID: 1621810940}
   block: {fileID: 1621810938}
   label: {fileID: 465576791}
+--- !u!114 &1621810942
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1621810936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1431ab5c49fcb94ba88f1c404a1751f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Dashblade.UI::Dashblade.UI.ButtonSound
+  button: {fileID: 1621810940}
+  sounds: {fileID: 350679174}
 --- !u!1 &1658523667
 GameObject:
   m_ObjectHideFlags: 0
@@ -6591,6 +6806,7 @@ GameObject:
   - component: {fileID: 1755769852}
   - component: {fileID: 1755769854}
   - component: {fileID: 1755769855}
+  - component: {fileID: 1755769856}
   m_Layer: 5
   m_Name: Menu Button
   m_TagString: Untagged
@@ -6716,6 +6932,20 @@ MonoBehaviour:
   button: {fileID: 1755769854}
   block: {fileID: 1755769852}
   label: {fileID: 848639778}
+--- !u!114 &1755769856
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1755769850}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1431ab5c49fcb94ba88f1c404a1751f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Dashblade.UI::Dashblade.UI.ButtonSound
+  button: {fileID: 1755769854}
+  sounds: {fileID: 350679174}
 --- !u!1 &1761658905
 GameObject:
   m_ObjectHideFlags: 0
@@ -8059,3 +8289,5 @@ SceneRoots:
   - {fileID: 1496345408}
   - {fileID: 8952657}
   - {fileID: 1443678189}
+  - {fileID: 350679175}
+  - {fileID: 1314258098}

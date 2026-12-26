@@ -115,7 +115,7 @@ Folders are inside `Assets/_Game/`. "Generate" is only for what needs detail; "c
 | 16 | App icon | Nothing | `app_icon.png` | 256 x 256 px | `Art/UI/` | code (from 1) | Python | 1 |
 | 17 | 15 sound effects (listed below) | Silence | `sfx_*.wav` | 0.05-1 s | `Audio/SFX/` | code | Python | Style v1 |
 | 18 | Victory and defeat jingles | Silence | `jingle_victory.wav`, `jingle_defeat.wav` | 2-4 s | `Audio/SFX/` | code | Python | Style v1 |
-| 19 | Combat music loop | Silence | `music_combat.ogg` | 2-3 min | `Audio/Music/` | generate | Gemini app (Lyria), after the rights check | Style v1 |
+| 19 | Combat music loop | Silence | `music_combat.ogg` | 2-3 min | `Audio/Music/` | generate | Gemini app (my decision on 2026-12-26, instead of Suno Pro) | Style v1 |
 
 **Sound effects:** dash, enemy destroyed, projectile destroyed, player hurt, player defeated, dash ready, Charger warning, Charger launch, Charger wall stop, Turret charge, Turret shot, group arrives, wave cleared, UI hover, UI click. No footsteps, because walking is constant. The main menu stays silent.
 
@@ -173,9 +173,9 @@ Folders are inside `Assets/_Game/`. "Generate" is only for what needs detail; "c
 | Images: 4 for the anchor, 2 each for assets 2-5 | 12 | 8 | 20 |
 | Music | 2 | 2 | 4 |
 
-ChatGPT plan: Plus. OpenAI publishes no exact image limit for it that the AI could find, so images are made in small batches. Gemini plan: [?].
+ChatGPT plan: Plus. OpenAI publishes no exact image limit for it that the AI could find, so images are made in small batches. Music: Gemini app, Google AI Pro (student) (Suno is not used).
 
-No music is generated until Google's current terms are checked for publishing in a public game and the result is written in `Docs/AssetLog.md`. If the rights stay unclear, no track is made with Lyria and I choose between Suno's paid plan and a CC0 or CC-BY track. The jingles do not wait for this.
+Google's terms were checked twice (2026-12-25 and 2026-12-26) and do not say whether a Gemini track may be published in a game, so I first chose Suno's paid plan. Later that day I decided to use Gemini after all, knowing that this stays open (`Docs/Plans/F08d-audio.md`). The result of both checks is in `Docs/AssetLog.md`.
 
 ## Prompts
 
@@ -218,6 +218,10 @@ The ruins of an ancient stone courtyard seen from straight overhead. The whole m
 Bold ink-and-cel game art for a dark ancient ruin. Thick, even ink outline in #0D0F16, big simple silhouettes, flat colour in two or three tones, no gradients, no texture, no fine ornament. Use only slate #252B3B, stone #5A6480, ivory #F2E8D5, crimson #E23B4A, cyan #2DE2E6 and amber #F6C667, with darker or lighter tones of them; never orange. Seen from straight overhead and lit evenly from directly above, with lighter centres, darker rims and no cast shadows. Mood: swift, fierce, ancient. No modern technology.
 
 A wide 16:9 landscape image. The artwork fills the whole image, edge to edge, with straight flush borders. No transparent areas, frame, text, characters or loose objects crossing the edge.
+
+### music_combat.ogg · style v1 · attach: nothing · Gemini app, Create music: Pro, full length, instrumental
+
+Create an instrumental combat track for a dark ancient ruin, about 2 minutes 45 seconds long. Mood: swift, fierce, ancient. 140 BPM, D minor, steady 4/4. Driving hand drums and deep frame drums from the very first beat, a low cello and double bass ostinato, and fast plucked lute strings playing short repeating phrases. The same high energy all the way through: no intro, no quiet part, no big finale, no fade-out. Dry, close sound with room in the high range for sword swishes and impacts. No vocals, no choir, no synths, no electronic drums, no electric guitar, no brass fanfare, no piano.
 
 ## Prompt notes
 

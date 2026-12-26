@@ -127,6 +127,21 @@ namespace Dashblade.Waves
         /// <summary>Raised once, the moment the player loses the last heart. Run State is Defeat.</summary>
         public event Action DefeatReached;
 
+        /// <summary>Raised when a group starts to fade in (F08d: the sounds listen to this event and the next four).</summary>
+        public event Action GroupArriving;
+
+        /// <summary>Raised when the last enemy of a wave is destroyed, the final wave included.</summary>
+        public event Action WaveCleared;
+
+        /// <summary>Raised with each Charger this run creates, before it starts to attack.</summary>
+        public event Action<Charger> ChargerCreated;
+
+        /// <summary>Raised with each Turret this run creates, before it starts to attack.</summary>
+        public event Action<Turret> TurretCreated;
+
+        /// <summary>Raised with each shot of this run's Turrets, the moment it is fired.</summary>
+        public event Action<Projectile> ShotFired;
+
         private void Awake()
         {
             if (waveConfig == null || arenaConfig == null || player == null
@@ -251,6 +266,7 @@ namespace Dashblade.Waves
                         Charger charger = Instantiate(chargerPrefab, position, Quaternion.identity);
                         charger.Initialise(player);
                         Track(charger.gameObject, charger.Target, charger.StartCycle);
+                        ChargerCreated?.Invoke(charger);
                         break;
 
                     case EnemyKind.Turret:
@@ -258,12 +274,14 @@ namespace Dashblade.Waves
                         turret.Initialise(player);
                         turret.Fired += OnShotFired;
                         Track(turret.gameObject, turret.Target, turret.StartCycle);
+                        TurretCreated?.Invoke(turret);
                         break;
                 }
             }
 
             // Fully transparent at once (or further along, if this frame's step went past the end of the pause).
             ApplyFade();
+            GroupArriving?.Invoke();
         }
 
         /// <summary>
@@ -328,6 +346,7 @@ namespace Dashblade.Waves
         {
             shots.RemoveAll(s => s == null);
             shots.Add(shot);
+            ShotFired?.Invoke(shot);
         }
 
         /// <summary>Removes every projectile at once, with no fade: hidden now, destroyed at the end of the frame.</summary>
@@ -360,6 +379,7 @@ namespace Dashblade.Waves
         private void OnWaveCleared(int wave)
         {
             clearFrame = Time.frameCount;
+            WaveCleared?.Invoke();
         }
 
         private void OnPlayerDefeated()

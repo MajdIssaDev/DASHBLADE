@@ -78,6 +78,15 @@ namespace Dashblade.Enemies
         /// <summary>True while the warning lane is drawn.</summary>
         public bool IsLaneShown => cycle != null && cycle.IsLaneShown;
 
+        /// <summary>Raised when the warning lane appears (F08d: the sounds listen to this event and the next two).</summary>
+        public event Action<Charger> WarningStarted;
+
+        /// <summary>Raised when it starts to run. Not raised when it has no room to run.</summary>
+        public event Action<Charger> ChargeStarted;
+
+        /// <summary>Raised when a charge ends at a wall or pillar.</summary>
+        public event Action<Charger> WallReached;
+
         private void Awake()
         {
             enemy = GetComponent<EnemyBody>();
@@ -209,6 +218,7 @@ namespace Dashblade.Enemies
                     aim.Release();
                     TrackPlayer();
                     TakeWayOutIfStuck();
+                    WarningStarted?.Invoke(this);
                     break;
 
                 case ChargerPhase.Charging:
@@ -273,7 +283,10 @@ namespace Dashblade.Enemies
                 // Already against the wall it points at (the player moved behind it during the warning, or there was no
                 // way out): the rest begins at once (this runs inside Tick, so the leftover of this step goes to the rest).
                 cycle.ReportChargeEnded();
+                return;
             }
+
+            ChargeStarted?.Invoke(this);
         }
 
         private void StepCharge()
@@ -309,6 +322,7 @@ namespace Dashblade.Enemies
 
             if (goal >= chargeLength)
             {
+                WallReached?.Invoke(this);
                 float timePastArrival = speed > 0f ? cycle.TimeInPhase - chargeLength / speed : 0f;
                 cycle.ReportChargeEnded(timePastArrival);
             }
